@@ -12,6 +12,10 @@ on:
         description: 'Images IA sur Kaggle : non / images / images+animation'
         required: true
         default: 'images+animation'
+      moteur:
+        description: 'GPU : kaggle (gratuit) ou modal (demande une carte)'
+        required: true
+        default: 'kaggle'
 permissions:
   contents: write
 jobs:
@@ -43,7 +47,7 @@ jobs:
           git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
           git add episodes work; git commit -m "Épisode $EID : scénario et voix" || true; git push
       - name: 3. Images et animation (GPU Modal)
-        if: inputs.gpu != 'non' && (env.MODAL_TOKEN_ID != '' || env.MODAL_TOKEN != '')
+        if: inputs.gpu != 'non' && inputs.moteur == 'modal'
         run: |
           pip install -q modal
           if [ -n "$MODAL_TOKEN" ]; then
@@ -53,7 +57,7 @@ jobs:
           python -m modal run kaggle/modal_shots.py --eid "$EID" --anim $([ "${{ inputs.gpu }}" = "images" ] && echo 0 || echo 1)
           ls -la work/$EID/*/
       - name: 3. Images et animation (GPU Kaggle)
-        if: inputs.gpu != 'non' && env.MODAL_TOKEN_ID == '' && env.MODAL_TOKEN == ''
+        if: inputs.gpu != 'non' && inputs.moteur != 'modal'
         run: |
           [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY; [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN
           mkdir -p k; ANIM=$([ "${{ inputs.gpu }}" = "images" ] && echo 0 || echo 1)
