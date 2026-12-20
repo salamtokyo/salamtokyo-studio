@@ -12,7 +12,7 @@ STYLE = (' Keep exactly the same flat 2D cartoon style, faces, colors, clothes a
          'Japanese signs only, no logos, no brands, no real people. Vertical 9:16.')
 from diffusers import QwenImageEditPlusPipeline
 import diffusers.pipelines.qwenimage.pipeline_qwenimage_edit_plus as _qe
-_qe.VAE_IMAGE_SIZE = 512 * 512  # références plus petites : moins de mémoire
+_qe.VAE_IMAGE_SIZE = 384 * 384  # références plus petites : moins de mémoire
 ONLY = [x for x in os.environ.get('SALAM_ONLY', '').split(',') if x]
 ep['shots'] = [s for s in ep['shots'] if not ONLY or s['id'] in ONLY]
 NG = torch.cuda.device_count(); print('GPU :', NG, flush=True)
@@ -25,7 +25,7 @@ TE_DEV = 1 if NG > 1 else 0
 te = Qwen2_5_VLForConditionalGeneration.from_pretrained(R, subfolder='text_encoder', torch_dtype=torch.bfloat16, device_map={'': TE_DEV})
 tr = QwenImageTransformer2DModel.from_pretrained(R, subfolder='transformer', torch_dtype=torch.bfloat16, device_map={'': 0})
 pipe = QwenImageEditPlusPipeline.from_pretrained(R, transformer=tr, text_encoder=te, torch_dtype=torch.bfloat16)
-pipe.vae.to('cuda:0')
+pipe.vae.to('cuda:0'); pipe.vae.enable_tiling()
 type(pipe)._execution_device = property(lambda self: torch.device('cuda:0'))  # le dessin se fait sur la carte 1
 if TE_DEV: add_hook_to_module(pipe.text_encoder, AlignDevicesHook(execution_device=f'cuda:{TE_DEV}', io_same_device=True))
 print('mémoire', [round(torch.cuda.memory_allocated(i) / 2**30, 1) for i in range(NG)], flush=True)
@@ -33,7 +33,7 @@ for s in ep['shots']:
     refs = [load_image(f'{REPO}/refs/{c.lower()}.png') for c in s.get('chars', [])[:2]]
     names = ', '.join(f'image {i+1} is {c}' for i, c in enumerate(s.get('chars', [])[:2]))
     t = time.time(); img = pipe(image=refs or None, prompt=f'{names}. {s["image"]}{STYLE}', negative_prompt=' ', true_cfg_scale=4.0,
-                                num_inference_steps=30, height=1024, width=576, generator=torch.manual_seed(7)).images[0]
+                                num_inference_steps=30, height=896, width=512, generator=torch.manual_seed(7)).images[0]
     img.save(f'{OUT}/{s["id"]}.png'); print('image', s['id'], round(time.time() - t), 's', flush=True)
 del pipe, te, tr; gc.collect(); torch.cuda.empty_cache()
 if os.environ.get('SALAM_ANIM', '1') == '1':
