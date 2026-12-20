@@ -1,6 +1,6 @@
 """GPU Modal : images clés (Qwen-Image-Edit-2509, 4 bits) + animation 5 s (Wan 2.2 TI2V-5B) pour chaque plan.
 Lancement : modal run kaggle/modal_shots.py --eid ep_xxx --anim 1   (secrets MODAL_TOKEN_ID / MODAL_TOKEN_SECRET)"""
-import json, pathlib, modal
+import json, os, pathlib, modal
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 image = (modal.Image.debian_slim(python_version='3.11').apt_install('git', 'ffmpeg')
          .pip_install('torch==2.5.1', 'git+https://github.com/huggingface/diffusers', 'transformers>=4.51', 'accelerate',
@@ -12,7 +12,7 @@ STYLE = (' Keep exactly the same flat 2D cartoon style, faces, colors, clothes a
          'Everyone lives their life naturally, nobody looks at the camera. Feet on the ground, correct perspective. Real-looking food. '
          'Japanese signs only, no logos, no brands, no real people. Vertical 9:16.')
 
-@app.function(gpu='L4', memory=32768, timeout=3 * 3600, volumes={'/cache': cache})
+@app.function(gpu=os.environ.get('SALAM_GPU','T4'), memory=32768, timeout=3 * 3600, volumes={'/cache': cache})
 def render(ep_json: str, refs: dict, anim: bool, only: list) -> dict:
     import io, time, gc, torch
     from PIL import Image
