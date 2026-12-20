@@ -46,7 +46,17 @@ if os.environ.get('SALAM_ANIM', '1') in ('1', '2'):
     from diffusers import WanImageToVideoPipeline, AutoencoderKLWan
     mid = 'Wan-AI/Wan2.2-TI2V-5B-Diffusers'
     vae = AutoencoderKLWan.from_pretrained(mid, subfolder='vae', torch_dtype=torch.float32)
-    wan = WanImageToVideoPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.float16); wan.enable_model_cpu_offload(); wan.vae.enable_tiling()  # fp16 : rapide et économe sur T4
+    from transformers import UMT5EncoderModel
+    from diffusers import WanTransformer3DModel
+    from accelerate.hooks import AlignDevicesHook, add_hook_to_module
+    NG2 = torch.cuda.device_count()
+    # encodeur de texte (11 Go) sur la carte 2, animation sur la carte 1, sans va-et-vient
+    wte = UMT5EncoderModel.from_pretrained(mid, subfolder='text_encoder', torch_dtype=torch.float16).to(f'cuda:{1 if NG2 > 1 else 0}')
+    wtr = WanTransformer3DModel.from_pretrained(mid, subfolder='transformer', torch_dtype=torch.float16).to('cuda:0')
+    wan = WanImageToVideoPipeline.from_pretrained(mid, vae=vae, text_encoder=wte, transformer=wtr, torch_dtype=torch.float16)
+    wan.vae.to('cuda:0'); wan.vae.enable_tiling()
+    type(wan)._execution_device = property(lambda self: torch.device('cuda:0'))
+    if NG2 > 1: add_hook_to_module(wan.text_encoder, AlignDevicesHook(execution_device='cuda:1', io_same_device=True))
     for s in ep['shots']:
         t = time.time(); img = load_image(f'{OUT}/{s["id"]}.png').resize((384, 672))
         fr = wan(image=img, prompt=f'Flat 2D cartoon animation, same characters and style as the image. {s.get("motion", "")} Natural, fluid gestures.',
