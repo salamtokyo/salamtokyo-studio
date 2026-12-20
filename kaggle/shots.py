@@ -35,7 +35,7 @@ for s in ep['shots']:
     t = time.time(); img = pipe(image=refs or None, prompt=f'{names}. {s["image"]}{STYLE}', negative_prompt=' ', true_cfg_scale=4.0,
                                 num_inference_steps=30, height=1024, width=576, generator=torch.manual_seed(7)).images[0]
     img.save(f'{OUT}/{s["id"]}.png'); print('image', s['id'], round(time.time() - t), 's', flush=True)
-del pipe; gc.collect(); torch.cuda.empty_cache()
+del pipe, te, tr; gc.collect(); torch.cuda.empty_cache()
 if os.environ.get('SALAM_ANIM', '1') == '1':
     from diffusers import WanImageToVideoPipeline, AutoencoderKLWan
     mid = 'Wan-AI/Wan2.2-TI2V-5B-Diffusers'
