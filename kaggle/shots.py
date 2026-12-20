@@ -22,6 +22,7 @@ te = Qwen2_5_VLForConditionalGeneration.from_pretrained(R, subfolder='text_encod
 tr = QwenImageTransformer2DModel.from_pretrained(R, subfolder='transformer', torch_dtype=torch.bfloat16, device_map={'': 0})
 pipe = QwenImageEditPlusPipeline.from_pretrained(R, transformer=tr, text_encoder=te, torch_dtype=torch.bfloat16)
 pipe.vae.to('cuda:0')
+type(pipe)._execution_device = property(lambda self: torch.device('cuda:0'))  # le dessin se fait sur la carte 1
 if TE_DEV: add_hook_to_module(pipe.text_encoder, AlignDevicesHook(execution_device=f'cuda:{TE_DEV}', io_same_device=True))
 print('mémoire', [round(torch.cuda.memory_allocated(i) / 2**30, 1) for i in range(NG)], flush=True)
 for s in ep['shots']:
