@@ -1,5 +1,8 @@
 # GPU (Kaggle) : pour chaque plan de l'épisode -> image clé (Qwen-Image-Edit-2509, personnages de référence) puis 5 s animées (Wan 2.2 TI2V-5B).
-import os, json, subprocess, sys, time, urllib.request, gc, torch
+import os, json, subprocess, sys, time, urllib.request, gc
+os.environ['PYTORCH_CUDA_ALLOC_CONF']='expandable_segments:True'
+import torch
+print(subprocess.run(['nvidia-smi','-L'],capture_output=True,text=True).stdout, flush=True)
 subprocess.run([sys.executable,'-m','pip','install','-q','git+https://github.com/huggingface/diffusers','bitsandbytes','accelerate','transformers>=4.51','ftfy','imageio-ffmpeg'],check=True)
 from diffusers.utils import load_image, export_to_video
 REPO = os.environ['SALAM_REPO']; EID = os.environ['SALAM_EP']; OUT = '/kaggle/working'
@@ -8,7 +11,11 @@ STYLE = (' Keep exactly the same flat 2D cartoon style, faces, colors, clothes a
          'Everyone lives their life naturally, nobody looks at the camera. Feet on the ground, correct perspective. Real-looking food. '
          'Japanese signs only, no logos, no brands, no real people. Vertical 9:16.')
 from diffusers import QwenImageEditPlusPipeline
-pipe = QwenImageEditPlusPipeline.from_pretrained('ovedrive/Qwen-Image-Edit-2509-4bit', torch_dtype=torch.bfloat16); pipe.enable_model_cpu_offload()
+NG = torch.cuda.device_count(); print('GPU :', NG, flush=True)
+if NG > 1:  # deux T4 : le modèle est réparti sur les deux cartes
+    pipe = QwenImageEditPlusPipeline.from_pretrained('ovedrive/Qwen-Image-Edit-2509-4bit', torch_dtype=torch.bfloat16, device_map='balanced')
+else:
+    pipe = QwenImageEditPlusPipeline.from_pretrained('ovedrive/Qwen-Image-Edit-2509-4bit', torch_dtype=torch.bfloat16, device_map='cpu'); pipe.enable_model_cpu_offload()
 for s in ep['shots']:
     refs = [load_image(f'{REPO}/refs/{c.lower()}.png') for c in s.get('chars', [])[:3]]
     names = ', '.join(f'image {i+1} is {c}' for i, c in enumerate(s.get('chars', [])[:3]))

@@ -8,6 +8,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 W, H, FPS = 1080, 1920, 30
 FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 FONT_B = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
+import os as _os
+if not _os.path.exists(FONT_B): FONT_B = FONT
 NAME = {'YUSUF': ('YUSUF', (120, 200, 150)), 'AMIRA': ('AMIRA', (240, 150, 185)), 'VENDOR': ('SELLER', (255, 200, 120)),
         'WOMAN': ('WOMAN', (170, 200, 255)), 'MAN': ('SALARYMAN', (170, 200, 255)), 'OBAACHAN': ('OBAACHAN', (255, 190, 160)), 'STUDENT': ('STUDENT', (170, 220, 255))}
 GAP, LEAD, TAIL, END = .35, .5, .6, 3.0

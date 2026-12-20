@@ -72,7 +72,12 @@ jobs:
           if grep -qiE "error|too new" /tmp/push.log; then echo "::error::Kaggle a refusé le lancement (voir ci-dessus)"; exit 1; fi
           for i in $(seq 1 165); do sleep 120; S=$(kaggle kernels status $KID || true); echo "$S"; echo "$S" | grep -qiE 'complete|error|cancel' && break; done
           mkdir -p /tmp/gpu work/$EID/keyframes work/$EID/clips; kaggle kernels output $KID -p /tmp/gpu || true
+          python -c "import json,glob;[print(''.join(x.get('data','') for x in json.load(open(f)))[-4000:]) for f in glob.glob('/tmp/gpu/*.log')]" || true
           cp /tmp/gpu/*.png work/$EID/keyframes/ 2>/dev/null || true; cp /tmp/gpu/S*.mp4 work/$EID/clips/ 2>/dev/null || true; ls -la work/$EID/*/
+      - name: Enregistrer les images IA
+        if: always()
+        run: |
+          git add work || true; git -c user.name=studio-bot -c user.email=studio-bot@users.noreply.github.com commit -m "Épisode $EID : images IA" || true; git pull --rebase -q; git push || true
       - name: 4. Montage (sous-titres, son du shotengai, Halal Card)
         run: python studio/assemble.py "$EID"
       - name: Ranger la vidéo
