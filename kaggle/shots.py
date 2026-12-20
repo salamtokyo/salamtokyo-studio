@@ -12,10 +12,18 @@ STYLE = (' Keep exactly the same flat 2D cartoon style, faces, colors, clothes a
          'Japanese signs only, no logos, no brands, no real people. Vertical 9:16.')
 from diffusers import QwenImageEditPlusPipeline
 NG = torch.cuda.device_count(); print('GPU :', NG, flush=True)
-if NG > 1:  # deux T4 : le modèle est réparti sur les deux cartes
-    pipe = QwenImageEditPlusPipeline.from_pretrained('ovedrive/Qwen-Image-Edit-2509-4bit', torch_dtype=torch.bfloat16, device_map='balanced')
-else:
-    pipe = QwenImageEditPlusPipeline.from_pretrained('ovedrive/Qwen-Image-Edit-2509-4bit', torch_dtype=torch.bfloat16, device_map='cpu'); pipe.enable_model_cpu_offload()
+R = 'ovedrive/Qwen-Image-Edit-2509-4bit'
+from transformers import Qwen2_5_VLForConditionalGeneration
+from diffusers import QwenImageTransformer2DModel
+from accelerate.hooks import AlignDevicesHook, add_hook_to_module
+TE_DEV = 1 if NG > 1 else 0
+# Chaque morceau entier sur une seule carte (pas de découpage) : encodeur de texte sur la carte 2, image sur la carte 1
+te = Qwen2_5_VLForConditionalGeneration.from_pretrained(R, subfolder='text_encoder', torch_dtype=torch.bfloat16, device_map={'': TE_DEV})
+tr = QwenImageTransformer2DModel.from_pretrained(R, subfolder='transformer', torch_dtype=torch.bfloat16, device_map={'': 0})
+pipe = QwenImageEditPlusPipeline.from_pretrained(R, transformer=tr, text_encoder=te, torch_dtype=torch.bfloat16)
+pipe.vae.to('cuda:0')
+if TE_DEV: add_hook_to_module(pipe.text_encoder, AlignDevicesHook(execution_device=f'cuda:{TE_DEV}', io_same_device=True))
+print('mémoire', [round(torch.cuda.memory_allocated(i) / 2**30, 1) for i in range(NG)], flush=True)
 for s in ep['shots']:
     refs = [load_image(f'{REPO}/refs/{c.lower()}.png') for c in s.get('chars', [])[:3]]
     names = ', '.join(f'image {i+1} is {c}' for i, c in enumerate(s.get('chars', [])[:3]))

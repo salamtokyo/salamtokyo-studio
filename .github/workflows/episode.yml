@@ -74,6 +74,9 @@ jobs:
           mkdir -p /tmp/gpu work/$EID/keyframes work/$EID/clips; kaggle kernels output $KID -p /tmp/gpu || true
           python -c "import json,glob;[print(''.join(x.get('data','') for x in json.load(open(f)))[-4000:]) for f in glob.glob('/tmp/gpu/*.log')]" || true
           cp /tmp/gpu/*.png work/$EID/keyframes/ 2>/dev/null || true; cp /tmp/gpu/S*.mp4 work/$EID/clips/ 2>/dev/null || true; ls -la work/$EID/*/
+      - name: Vérifier les images IA
+        if: inputs.gpu != 'non'
+        run: ls work/$EID/keyframes/*.png >/dev/null 2>&1 || { echo "::error::Aucune image IA reçue de Kaggle (voir le journal ci-dessus)"; exit 1; }
       - name: Enregistrer les images IA
         if: always()
         run: |
