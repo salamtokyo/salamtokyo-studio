@@ -12,6 +12,10 @@ on:
         description: 'Images IA sur Kaggle : non / images / images+animation'
         required: true
         default: 'images+animation'
+      plans:
+        description: 'Plans à faire (ex. S1,S3 ; vide = tous)'
+        required: false
+        default: ''
       moteur:
         description: 'GPU : kaggle (gratuit) ou modal (demande une carte)'
         required: true
@@ -61,7 +65,7 @@ jobs:
         run: |
           [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY; [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN
           mkdir -p k; ANIM=$([ "${{ inputs.gpu }}" = "images" ] && echo 0 || echo 1)
-          { echo "import os"; echo "os.environ.update(SALAM_REPO='https://raw.githubusercontent.com/${{ github.repository }}/main', SALAM_EP='$EID', SALAM_ANIM='$ANIM')"; cat kaggle/shots.py; } > k/run.py
+          { echo "import os"; echo "os.environ.update(SALAM_REPO='https://raw.githubusercontent.com/${{ github.repository }}/main', SALAM_EP='$EID', SALAM_ANIM='$ANIM', SALAM_ONLY='${{ inputs.plans }}')"; cat kaggle/shots.py; } > k/run.py
           python - <<PY
           import json,os; e=os.environ['EID'].replace('_','-').lower(); u=os.environ['KAGGLE_USERNAME']
           json.dump({"id":f"{u}/salam-{e}","title":f"salam-{e}","code_file":"run.py","language":"python","kernel_type":"script","is_private":True,

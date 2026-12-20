@@ -11,6 +11,10 @@ STYLE = (' Keep exactly the same flat 2D cartoon style, faces, colors, clothes a
          'Everyone lives their life naturally, nobody looks at the camera. Feet on the ground, correct perspective. Real-looking food. '
          'Japanese signs only, no logos, no brands, no real people. Vertical 9:16.')
 from diffusers import QwenImageEditPlusPipeline
+import diffusers.pipelines.qwenimage.pipeline_qwenimage_edit_plus as _qe
+_qe.VAE_IMAGE_SIZE = 512 * 512  # références plus petites : moins de mémoire
+ONLY = [x for x in os.environ.get('SALAM_ONLY', '').split(',') if x]
+ep['shots'] = [s for s in ep['shots'] if not ONLY or s['id'] in ONLY]
 NG = torch.cuda.device_count(); print('GPU :', NG, flush=True)
 R = 'ovedrive/Qwen-Image-Edit-2509-4bit'
 from transformers import Qwen2_5_VLForConditionalGeneration
@@ -26,10 +30,10 @@ type(pipe)._execution_device = property(lambda self: torch.device('cuda:0'))  # 
 if TE_DEV: add_hook_to_module(pipe.text_encoder, AlignDevicesHook(execution_device=f'cuda:{TE_DEV}', io_same_device=True))
 print('mémoire', [round(torch.cuda.memory_allocated(i) / 2**30, 1) for i in range(NG)], flush=True)
 for s in ep['shots']:
-    refs = [load_image(f'{REPO}/refs/{c.lower()}.png') for c in s.get('chars', [])[:3]]
-    names = ', '.join(f'image {i+1} is {c}' for i, c in enumerate(s.get('chars', [])[:3]))
+    refs = [load_image(f'{REPO}/refs/{c.lower()}.png') for c in s.get('chars', [])[:2]]
+    names = ', '.join(f'image {i+1} is {c}' for i, c in enumerate(s.get('chars', [])[:2]))
     t = time.time(); img = pipe(image=refs or None, prompt=f'{names}. {s["image"]}{STYLE}', negative_prompt=' ', true_cfg_scale=4.0,
-                                num_inference_steps=30, height=1280, width=720, generator=torch.manual_seed(7)).images[0]
+                                num_inference_steps=30, height=1024, width=576, generator=torch.manual_seed(7)).images[0]
     img.save(f'{OUT}/{s["id"]}.png'); print('image', s['id'], round(time.time() - t), 's', flush=True)
 del pipe; gc.collect(); torch.cuda.empty_cache()
 if os.environ.get('SALAM_ANIM', '1') == '1':
@@ -41,5 +45,5 @@ if os.environ.get('SALAM_ANIM', '1') == '1':
         t = time.time(); img = load_image(f'{OUT}/{s["id"]}.png').resize((480, 832))
         fr = wan(image=img, prompt=f'Flat 2D cartoon animation, same characters and style as the image. {s.get("motion", "")} Natural, fluid gestures.',
                  negative_prompt='distorted face, extra limbs, morphing, flicker, text artifacts, logo, watermark, looking at camera',
-                 height=832, width=480, num_frames=121, guidance_scale=5.0, num_inference_steps=30, generator=torch.manual_seed(7)).frames[0]
+                 height=832, width=480, num_frames=81, guidance_scale=5.0, num_inference_steps=25, generator=torch.manual_seed(7)).frames[0]
         export_to_video(fr, f'{OUT}/{s["id"]}.mp4', fps=24); print('anim', s['id'], round(time.time() - t), 's', flush=True)
