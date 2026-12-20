@@ -34,7 +34,8 @@ jobs:
            "kernel_type":"script","is_private":true,"enable_gpu":true,"enable_internet":true,
            "dataset_sources":[],"competition_sources":[],"kernel_sources":[],"model_sources":[]}
           JSON
-          kaggle kernels push -p k
+          kaggle kernels push -p k 2>&1 | tee /tmp/push.log
+          if grep -qiE "error|too new" /tmp/push.log; then echo "::error::Kaggle a refusé le lancement (voir ci-dessus)"; exit 1; fi
           for i in $(seq 1 160); do sleep 120; S=$(kaggle kernels status $KAGGLE_USERNAME/salam-studio-test$N || true); echo "$S"
             echo "$S" | grep -qiE 'complete|error|cancel' && break; done
           mkdir -p results/test$N && kaggle kernels output $KAGGLE_USERNAME/salam-studio-test$N -p results/test$N

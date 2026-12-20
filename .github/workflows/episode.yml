@@ -51,7 +51,8 @@ jobs:
             "enable_gpu":True,"enable_internet":True,"dataset_sources":[],"competition_sources":[],"kernel_sources":[],"model_sources":[]},open('k/kernel-metadata.json','w'))
           PY
           KID=$(python -c "import json;print(json.load(open('k/kernel-metadata.json'))['id'])")
-          kaggle kernels push -p k
+          kaggle kernels push -p k 2>&1 | tee /tmp/push.log
+          if grep -qiE "error|too new" /tmp/push.log; then echo "::error::Kaggle a refusé le lancement (voir ci-dessus)"; exit 1; fi
           for i in $(seq 1 165); do sleep 120; S=$(kaggle kernels status $KID || true); echo "$S"; echo "$S" | grep -qiE 'complete|error|cancel' && break; done
           mkdir -p /tmp/gpu work/$EID/keyframes work/$EID/clips; kaggle kernels output $KID -p /tmp/gpu || true
           cp /tmp/gpu/*.png work/$EID/keyframes/ 2>/dev/null || true; cp /tmp/gpu/S*.mp4 work/$EID/clips/ 2>/dev/null || true; ls -la work/$EID/*/
