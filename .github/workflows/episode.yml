@@ -1,0 +1,63 @@
+name: Fabriquer un épisode
+on:
+  workflow_dispatch:
+    inputs:
+      idee:
+        description: "L'idée en une phrase (vide = utiliser episodes/<id>.json déjà écrit)"
+        required: false
+      id:
+        description: 'Nom court, ex. ep24_konbini'
+        required: true
+      gpu:
+        description: 'Images IA sur Kaggle : non / images / images+animation'
+        required: true
+        default: 'images+animation'
+permissions:
+  contents: write
+jobs:
+  episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+      LLM_KEY: ${{ secrets.LLM_KEY }}
+      LLM_MODEL: ${{ secrets.LLM_MODEL }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      EID: ${{ inputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y fonts-noto-cjk ffmpeg && pip install -q numpy opencv-python-headless soundfile pillow kaggle
+      - name: 1. Scénario (IA gratuite, relu)
+        if: inputs.idee != ''
+        run: python studio/write_episode.py "${{ inputs.idee }}" "$EID"
+      - name: 2. Voix (Gemini TTS)
+        run: python studio/voices.py "$EID"
+      - name: Enregistrer scénario + voix
+        run: |
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          git add episodes work; git commit -m "Épisode $EID : scénario et voix" || true; git push
+      - name: 3. Images et animation (GPU Kaggle)
+        if: inputs.gpu != 'non'
+        run: |
+          mkdir -p k; ANIM=$([ "${{ inputs.gpu }}" = "images" ] && echo 0 || echo 1)
+          { echo "import os"; echo "os.environ.update(SALAM_REPO='https://raw.githubusercontent.com/${{ github.repository }}/main', SALAM_EP='$EID', SALAM_ANIM='$ANIM')"; cat kaggle/shots.py; } > k/run.py
+          python - <<PY
+          import json,os; e=os.environ['EID'].replace('_','-').lower(); u=os.environ['KAGGLE_USERNAME']
+          json.dump({"id":f"{u}/salam-{e}","title":f"salam-{e}","code_file":"run.py","language":"python","kernel_type":"script","is_private":True,
+            "enable_gpu":True,"enable_internet":True,"dataset_sources":[],"competition_sources":[],"kernel_sources":[],"model_sources":[]},open('k/kernel-metadata.json','w'))
+          PY
+          KID=$(python -c "import json;print(json.load(open('k/kernel-metadata.json'))['id'])")
+          kaggle kernels push -p k
+          for i in $(seq 1 165); do sleep 120; S=$(kaggle kernels status $KID || true); echo "$S"; echo "$S" | grep -qiE 'complete|error|cancel' && break; done
+          mkdir -p /tmp/gpu work/$EID/keyframes work/$EID/clips; kaggle kernels output $KID -p /tmp/gpu || true
+          cp /tmp/gpu/*.png work/$EID/keyframes/ 2>/dev/null || true; cp /tmp/gpu/S*.mp4 work/$EID/clips/ 2>/dev/null || true; ls -la work/$EID/*/
+      - name: 4. Montage (sous-titres, son du shotengai, Halal Card)
+        run: python studio/assemble.py "$EID"
+      - name: Ranger la vidéo
+        run: |
+          rm -f work/$EID/video.mp4 work/$EID/audio.wav
+          git add out work; git commit -m "Épisode $EID : vidéo" || true; git pull --rebase -q; git push
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ inputs.id }}", path: "out/${{ inputs.id }}.mp4" }

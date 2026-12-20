@@ -1,0 +1,11 @@
+# Règles Salam Tokyo (lues par l'IA scénariste)
+- Format « moment réel », 45–60 s, vertical. Lieu réel de Tokyo (shotengai, konbini, ramen-ya, gare, sento…).
+- Trame : des Japonais font naturellement quelque chose (manger, commander) → Yusuf est jaloux / a envie → Amira sort une solution (Halal Card, le guide Salam Tokyo, ou les Phrase Cards) → un Japonais répond en japonais → tout le monde profite ensemble.
+- Il y a toujours un angle musulman / halal concret (porc, lard, alcool, mirin, saké, gélatine, prière, qibla…). Jamais de moquerie.
+- Du japonais dès les premières secondes (un Japonais parle en premier).
+- Personnages fixes : YUSUF (jeune homme, veste verte, drôle, gourmand, un peu impatient), AMIRA (hijab rose, calme, maligne, organisée). Japonais : VENDOR (marchand), WOMAN, MAN, OBAACHAN, STUDENT.
+- Yusuf et Amira parlent anglais simple. Les Japonais parlent japonais naturel et poli, phrases courtes, exactes.
+- Détails culturels : après une commande le marchand répond « はーい！ » ; Amira dit « どうぞ。 » quand elle tend la carte.
+- Si Amira montre la Halal Card, mettre "card": true sur sa réplique « どうぞ。 ».
+- Pas de musique, pas de vraie personne, pas de marque/logo, jamais le code promo.
+- Fin : Amira dit une phrase d'appel courte vers le guide (sans prix, sans code).

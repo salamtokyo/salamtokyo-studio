@@ -1,0 +1,29 @@
+# GPU (Kaggle) : pour chaque plan de l'épisode -> image clé (Qwen-Image-Edit-2509, personnages de référence) puis 5 s animées (Wan 2.2 TI2V-5B).
+import os, json, subprocess, sys, time, urllib.request, gc, torch
+subprocess.run([sys.executable,'-m','pip','install','-q','git+https://github.com/huggingface/diffusers','bitsandbytes','accelerate','transformers>=4.51','ftfy','imageio-ffmpeg'],check=True)
+from diffusers.utils import load_image, export_to_video
+REPO = os.environ['SALAM_REPO']; EID = os.environ['SALAM_EP']; OUT = '/kaggle/working'
+ep = json.load(urllib.request.urlopen(f'{REPO}/episodes/{EID}.json'))
+STYLE = (' Keep exactly the same flat 2D cartoon style, faces, colors, clothes and proportions as the reference characters. '
+         'Everyone lives their life naturally, nobody looks at the camera. Feet on the ground, correct perspective. Real-looking food. '
+         'Japanese signs only, no logos, no brands, no real people. Vertical 9:16.')
+from diffusers import QwenImageEditPlusPipeline
+pipe = QwenImageEditPlusPipeline.from_pretrained('ovedrive/Qwen-Image-Edit-2509-4bit', torch_dtype=torch.bfloat16); pipe.enable_model_cpu_offload()
+for s in ep['shots']:
+    refs = [load_image(f'{REPO}/refs/{c.lower()}.png') for c in s.get('chars', [])[:3]]
+    names = ', '.join(f'image {i+1} is {c}' for i, c in enumerate(s.get('chars', [])[:3]))
+    t = time.time(); img = pipe(image=refs or None, prompt=f'{names}. {s["image"]}{STYLE}', negative_prompt=' ', true_cfg_scale=4.0,
+                                num_inference_steps=30, height=1280, width=720, generator=torch.manual_seed(7)).images[0]
+    img.save(f'{OUT}/{s["id"]}.png'); print('image', s['id'], round(time.time() - t), 's', flush=True)
+del pipe; gc.collect(); torch.cuda.empty_cache()
+if os.environ.get('SALAM_ANIM', '1') == '1':
+    from diffusers import WanImageToVideoPipeline, AutoencoderKLWan
+    mid = 'Wan-AI/Wan2.2-TI2V-5B-Diffusers'
+    vae = AutoencoderKLWan.from_pretrained(mid, subfolder='vae', torch_dtype=torch.float32)
+    wan = WanImageToVideoPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.bfloat16); wan.enable_model_cpu_offload(); wan.vae.enable_tiling()
+    for s in ep['shots']:
+        t = time.time(); img = load_image(f'{OUT}/{s["id"]}.png').resize((480, 832))
+        fr = wan(image=img, prompt=f'Flat 2D cartoon animation, same characters and style as the image. {s.get("motion", "")} Natural, fluid gestures.',
+                 negative_prompt='distorted face, extra limbs, morphing, flicker, text artifacts, logo, watermark, looking at camera',
+                 height=832, width=480, num_frames=121, guidance_scale=5.0, num_inference_steps=30, generator=torch.manual_seed(7)).frames[0]
+        export_to_video(fr, f'{OUT}/{s["id"]}.mp4', fps=24); print('anim', s['id'], round(time.time() - t), 's', flush=True)

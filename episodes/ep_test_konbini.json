@@ -1,0 +1,143 @@
+{
+ "id": "ep_test_konbini",
+ "title": "Safe Konbini Onigiri",
+ "place": "Konbini in Shinjuku",
+ "shots": [
+  {
+   "id": "S1",
+   "chars": [
+    "MAN",
+    "VENDOR"
+   ],
+   "image": "EN: Medium shot of a Japanese salaryman handing a warm onigiri to a VENDOR behind a bright konbini counter. Busy shelves in background.",
+   "motion": "EN: The man hands the package over; the vendor nods politely."
+  },
+  {
+   "id": "S2",
+   "chars": [
+    "YUSUF",
+    "AMIRA"
+   ],
+   "image": "EN: Close-up on YUSUF looking hungry and frustrated at a shelf full of various onigiri with only Japanese text. AMIRA stands next to him, calm.",
+   "motion": "EN: Yusuf points at several labels while shaking his head."
+  },
+  {
+   "id": "S3",
+   "chars": [
+    "AMIRA",
+    "VENDOR"
+   ],
+   "image": "EN: AMIRA approaches the VENDOR at the counter, holding her phone with the Salam Tokyo Halal Card displayed.",
+   "motion": "EN: Amira leans in politely to show the screen."
+  },
+  {
+   "id": "S4",
+   "chars": [
+    "VENDOR"
+   ],
+   "image": "EN: Close-up on the VENDOR's face as he reads the card carefully, looking focused and helpful.",
+   "motion": "EN: The vendor leans forward and adjusts his glasses."
+  },
+  {
+   "id": "S5",
+   "chars": [
+    "VENDOR",
+    "YUSUF",
+    "AMIRA"
+   ],
+   "image": "EN: Wide shot of the VENDOR pointing to a specific shelf of Tuna and Salmon onigiri while talking to Yusuf.",
+   "motion": "EN: The vendor gestures clearly toward the safe options."
+  },
+  {
+   "id": "S6",
+   "chars": [
+    "YUSUF",
+    "AMIRA"
+   ],
+   "image": "EN: YUSUF is happily biting into a triangular onigiri. AMIRA smiles at the camera holding her guide book.",
+   "motion": "EN: Yusuf nods with joy; Amira presents the guide book."
+  }
+ ],
+ "lines": [
+  {
+   "shot": "S1",
+   "speaker": "MAN",
+   "lang": "ja",
+   "ja": "これ、温めてください。",
+   "en": "Please warm this up for me.",
+   "card": false
+  },
+  {
+   "shot": "S1",
+   "speaker": "VENDOR",
+   "lang": "ja",
+   "ja": "はーい！少々お待ちください。",
+   "en": "Sure! Please wait a moment.",
+   "card": false
+  },
+  {
+   "shot": "S2",
+   "speaker": "YUSUF",
+   "lang": "en",
+   "ja": "どれがハラールか全然わからないよ！",
+   "en": "I have no idea which ones are halal!",
+   "card": false
+  },
+  {
+   "shot": "S3",
+   "speaker": "AMIRA",
+   "lang": "en",
+   "ja": "大丈夫、これを使って聞いてみよう。",
+   "en": "Don't worry, let's use this to ask.",
+   "card": false
+  },
+  {
+   "shot": "S3",
+   "speaker": "AMIRA",
+   "lang": "ja",
+   "ja": "すみません、これを確認してもらえますか？",
+   "en": "Excuse me, could you check this for me?",
+   "card": false
+  },
+  {
+   "shot": "S3",
+   "speaker": "AMIRA",
+   "lang": "ja",
+   "ja": "どうぞ。",
+   "en": "Here you go.",
+   "card": true
+  },
+  {
+   "shot": "S4",
+   "speaker": "VENDOR",
+   "lang": "ja",
+   "ja": "あ、なるほど。豚肉やアルコールが入っていないものですね。",
+   "en": "Ah, I see. Something without pork or alcohol.",
+   "card": false
+  },
+  {
+   "shot": "S5",
+   "speaker": "VENDOR",
+   "lang": "ja",
+   "ja": "こちらの鮭とツナなら大丈夫ですよ！",
+   "en": "This salmon and tuna are perfectly fine!",
+   "card": false
+  },
+  {
+   "shot": "S6",
+   "speaker": "YUSUF",
+   "lang": "en",
+   "ja": "最高！やっと食べられるよ！",
+   "en": "Awesome! Finally, I can eat safely!",
+   "card": false
+  },
+  {
+   "shot": "S6",
+   "speaker": "AMIRA",
+   "lang": "en",
+   "ja": "ガイドをチェックして、東京を楽しみましょう！",
+   "en": "Check the guide and enjoy Tokyo to the fullest!",
+   "card": false
+  }
+ ]
+}

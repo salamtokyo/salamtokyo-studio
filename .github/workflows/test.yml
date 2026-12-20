@@ -1,0 +1,42 @@
+name: Test studio (GPU Kaggle)
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Numéro du test (1 = image clé, 2 = animation)'
+        required: true
+        default: '1'
+      keyframe:
+        description: 'Test 2 seulement : image clé à animer'
+        required: false
+        default: 'results/test1/A_shotengai.png'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q kaggle
+      - name: Lancer sur le GPU Kaggle
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          N=${{ inputs.test }}; F=$(ls kaggle/test${N}_*.py); mkdir -p k
+          { echo "import os"; echo "os.environ['SALAM_REPO']='https://raw.githubusercontent.com/${{ github.repository }}/main'"; \
+            echo "os.environ['SALAM_KEYFRAME']='${{ inputs.keyframe }}'"; cat $F; } > k/run.py
+          cat > k/kernel-metadata.json <<JSON
+          {"id":"$KAGGLE_USERNAME/salam-studio-test$N","title":"salam-studio-test$N","code_file":"run.py","language":"python",
+           "kernel_type":"script","is_private":true,"enable_gpu":true,"enable_internet":true,
+           "dataset_sources":[],"competition_sources":[],"kernel_sources":[],"model_sources":[]}
+          JSON
+          kaggle kernels push -p k
+          for i in $(seq 1 160); do sleep 120; S=$(kaggle kernels status $KAGGLE_USERNAME/salam-studio-test$N || true); echo "$S"
+            echo "$S" | grep -qiE 'complete|error|cancel' && break; done
+          mkdir -p results/test$N && kaggle kernels output $KAGGLE_USERNAME/salam-studio-test$N -p results/test$N
+      - name: Ranger les résultats dans le dépôt
+        run: |
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          git add results; git commit -m "Résultats test ${{ inputs.test }}" || true; git push
