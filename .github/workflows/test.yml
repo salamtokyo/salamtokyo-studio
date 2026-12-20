@@ -18,11 +18,12 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q kaggle
+      - run: pip install -q -U kaggle
       - name: Lancer sur le GPU Kaggle
         env:
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || 'salamtokyo' }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           N=${{ inputs.test }}; F=$(ls kaggle/test${N}_*.py); mkdir -p k
           { echo "import os"; echo "os.environ['SALAM_REPO']='https://raw.githubusercontent.com/${{ github.repository }}/main'"; \

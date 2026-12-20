@@ -20,6 +20,6 @@ on peut le corriger à la main puis relancer avec l'idée vide.
 Option `gpu = non` : maquette rapide avec les personnages de référence sur le décor (pour valider scénario, voix, son).
 
 ## Secrets (Settings → Secrets and variables → Actions) — jamais dans un message
-`GEMINI_API_KEY`, `KAGGLE_USERNAME`, `KAGGLE_KEY` ; optionnels `LLM_BASE_URL`, `LLM_KEY`, `LLM_MODEL`.
+`GEMINI_API_KEY`, `KAGGLE_API_TOKEN` (ou `KAGGLE_KEY`) ; optionnels `LLM_BASE_URL`, `LLM_KEY`, `LLM_MODEL`.
 
 Règles de scénario : `studio/rules.md`. Sons : enregistrements CC0 de Freesound (voir `studio/ambiance.py`).

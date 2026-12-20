@@ -23,8 +23,9 @@ jobs:
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
       LLM_KEY: ${{ secrets.LLM_KEY }}
       LLM_MODEL: ${{ secrets.LLM_MODEL }}
-      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || 'salamtokyo' }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       EID: ${{ inputs.id }}
     steps:
       - uses: actions/checkout@v4
