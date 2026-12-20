@@ -12,7 +12,7 @@ STYLE = (' Keep exactly the same flat 2D cartoon style, faces, colors, clothes a
          'Everyone lives their life naturally, nobody looks at the camera. Feet on the ground, correct perspective. Real-looking food. '
          'Japanese signs only, no logos, no brands, no real people. Vertical 9:16.')
 
-@app.function(gpu='L4', memory=49152, timeout=3 * 3600, volumes={'/cache': cache})
+@app.function(gpu='L4', memory=32768, timeout=3 * 3600, volumes={'/cache': cache})
 def render(ep_json: str, refs: dict, anim: bool, only: list) -> dict:
     import io, time, gc, torch
     from PIL import Image
