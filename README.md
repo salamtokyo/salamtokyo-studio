@@ -12,7 +12,7 @@ on peut le corriger à la main puis relancer avec l'idée vide.
 |---|---|---|
 | 1. Scénario + relecture du japonais | LLM gratuit (fournisseur Free-LLM via `LLM_BASE_URL`, sinon Gemini) | GitHub |
 | 2. Voix | Gemini TTS | GitHub |
-| 3. Images clés (personnages de `refs/`) | Qwen-Image-Edit-2509, 4 bits | Kaggle GPU |
+| 3. Images clés (personnages de `refs/`) | Qwen-Image-Edit-2509, 4 bits | GPU Modal (sinon Kaggle) |
 | 3b. Animation 5 s par plan | Wan 2.2 TI2V-5B | Kaggle GPU |
 | 4. Montage : sous-titres EN grand / JP petit, ambiance CC0 baissée sous les voix, Halal Card, fin | Python + ffmpeg | GitHub |
 | (à venir) Bouches synchronisées | InfiniteTalk | Kaggle GPU |
@@ -20,6 +20,6 @@ on peut le corriger à la main puis relancer avec l'idée vide.
 Option `gpu = non` : maquette rapide avec les personnages de référence sur le décor (pour valider scénario, voix, son).
 
 ## Secrets (Settings → Secrets and variables → Actions) — jamais dans un message
-`GEMINI_API_KEY`, `KAGGLE_API_TOKEN` (ou `KAGGLE_KEY`) ; optionnels `LLM_BASE_URL`, `LLM_KEY`, `LLM_MODEL`.
+`GEMINI_API_KEY`, `MODAL_TOKEN_ID` + `MODAL_TOKEN_SECRET` (GPU Modal), `KAGGLE_API_TOKEN` (GPU Kaggle, de secours) ; optionnels `LLM_BASE_URL`, `LLM_KEY`, `LLM_MODEL`.
 
 Règles de scénario : `studio/rules.md`. Sons : enregistrements CC0 de Freesound (voir `studio/ambiance.py`).
