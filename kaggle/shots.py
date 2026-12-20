@@ -46,7 +46,7 @@ if os.environ.get('SALAM_ANIM', '1') in ('1', '2'):
     from diffusers import WanImageToVideoPipeline, AutoencoderKLWan
     mid = 'Wan-AI/Wan2.2-TI2V-5B-Diffusers'
     vae = AutoencoderKLWan.from_pretrained(mid, subfolder='vae', torch_dtype=torch.float32)
-    wan = WanImageToVideoPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.bfloat16); wan.enable_model_cpu_offload(); wan.vae.enable_tiling()
+    wan = WanImageToVideoPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.float16)  # fp16 : la T4 sait le faire vite et avec peu de mémoire; wan.enable_model_cpu_offload(); wan.vae.enable_tiling()
     for s in ep['shots']:
         t = time.time(); img = load_image(f'{OUT}/{s["id"]}.png').resize((384, 672))
         fr = wan(image=img, prompt=f'Flat 2D cartoon animation, same characters and style as the image. {s.get("motion", "")} Natural, fluid gestures.',
