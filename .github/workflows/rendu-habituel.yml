@@ -1,0 +1,28 @@
+name: Rendu style habituel (EP23)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rendu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer le moteur
+        run: |
+          sudo ln -sfn "$GITHUB_WORKSPACE/engine" /home/claude
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg fonts-noto-cjk
+          pip install -q playwright numpy opencv-python-headless soundfile scipy pillow
+          python -m playwright install --with-deps chromium
+          (cd engine/three && npm ci --silent || npm install --silent)
+          (cd engine/video && npm ci --silent || npm install --silent)
+          ls -la engine/three/fonts/ | head
+      - name: Fabriquer EP23 (décor 3D, personnages, sous-titres, son)
+        run: bash engine/render_ep23.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: EP23_studio, path: out/EP23_studio.mp4 }
+      - name: Ranger la vidéo
+        run: |
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          git add out/EP23_studio.mp4; git commit -m "EP23 refait par le studio" || true; git pull --rebase -q; git push
