@@ -42,6 +42,7 @@ jobs:
       - name: 3. Images et animation (GPU Kaggle)
         if: inputs.gpu != 'non'
         run: |
+          [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY; [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN
           mkdir -p k; ANIM=$([ "${{ inputs.gpu }}" = "images" ] && echo 0 || echo 1)
           { echo "import os"; echo "os.environ.update(SALAM_REPO='https://raw.githubusercontent.com/${{ github.repository }}/main', SALAM_EP='$EID', SALAM_ANIM='$ANIM')"; cat kaggle/shots.py; } > k/run.py
           python - <<PY

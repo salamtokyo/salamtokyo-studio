@@ -25,6 +25,7 @@ jobs:
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
+          [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY; [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN
           N=${{ inputs.test }}; F=$(ls kaggle/test${N}_*.py); mkdir -p k
           { echo "import os"; echo "os.environ['SALAM_REPO']='https://raw.githubusercontent.com/${{ github.repository }}/main'"; \
             echo "os.environ['SALAM_KEYFRAME']='${{ inputs.keyframe }}'"; cat $F; } > k/run.py
