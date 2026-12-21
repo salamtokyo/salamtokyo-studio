@@ -1,6 +1,8 @@
 import json, base64, urllib.request, wave, os, time
 MODEL = "gemini-3.1-flash-tts-preview"
-def key(): return open('/home/claude/.gemini_key').read().strip()
+def key():
+    import os
+    return os.environ.get('GEMINI_API_KEY') or open('/home/claude/.gemini_key').read().strip()
 def tts(text, voice, out, model=None, retries=3):
     m = model or MODEL
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"

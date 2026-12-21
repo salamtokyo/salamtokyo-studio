@@ -1,0 +1,30 @@
+name: 2. Fabriquer la vidéo
+on:
+  workflow_dispatch:
+    inputs:
+      id: { description: "Nom court de l'épisode écrit (ex. ep26)", required: true }
+permissions: { contents: write }
+jobs:
+  fabriquer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer le moteur
+        run: |
+          sudo ln -sfn "$GITHUB_WORKSPACE/engine" /home/claude
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg fonts-noto-cjk
+          pip install -q playwright numpy opencv-python-headless soundfile scipy pillow
+          python -m playwright install --with-deps chromium
+          (cd engine/three && npm ci --silent || npm install --silent)
+          (cd engine/video && npm ci --silent || npm install --silent)
+      - name: Fabriquer (voix, carte, décor 3D, personnages, sous-titres, son)
+        run: bash engine/render_tpl.sh "${{ inputs.id }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ inputs.id }}", path: "out/${{ inputs.id }}.mp4" }
+      - name: Ranger la vidéo
+        run: |
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          git add "out/${{ inputs.id }}.mp4"; git commit -m "Vidéo ${{ inputs.id }}" || true; git pull --rebase -q; git push

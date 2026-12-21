@@ -1,0 +1,87 @@
+{
+ "id": "ep25",
+ "day": 10,
+ "food": "dango",
+ "vendor": "obaachan",
+ "vendor_label": "DANGO OBAACHAN",
+ "card": "phrase",
+ "card_jp": [
+  "みりんやお酒は",
+  "入っていますか？"
+ ],
+ "card_jp2": [
+  "ムスリムなので",
+  "お酒が入ったものは",
+  "食べられません。"
+ ],
+ "card_en": "Does it contain mirin or sake?",
+ "card_en2": "I am Muslim, so I cannot consume alcohol.",
+ "cover": [
+  "Day 10 in Tokyo…",
+  "DANGO ALCOHOL RISK",
+  "Checking the sauce",
+  "Shotengai"
+ ],
+ "y1": {
+  "dir": "excited, pointing at high schoolers eating",
+  "en": "Day 10. Look at those students! That sticky dango looks incredible. I'm getting three right now!",
+  "fr": "Jour 10. Regarde ces lycéens ! Ce dango brillant a l'air incroyable. J'en prends trois tout de suite !",
+  "ar": "اليوم العاشر. انظر إلى هؤلاء الطلاب! الدانغو يبدو رائعاً. سآخذ ثلاثة الآن!"
+ },
+ "a1": {
+  "dir": "stopping him calmly",
+  "en": "Wait, Yusuf! That mitarashi glaze is often made with mirin. That's rice wine alcohol.",
+  "fr": "Attends, Yusuf ! Ce glaçage mitarashi est souvent fait avec du mirin. C'est de l'alcool de riz.",
+  "ar": "انتظر يا يوسف! صلصة الميتاراشي غالباً ما تُصنع من الميرين. هذا كحول أرز."
+ },
+ "y2": {
+  "dir": "skeptical, looking at the sauce",
+  "en": "Alcohol in the sweet sauce? Are you sure?",
+  "fr": "De l'alcool dans la sauce sucrée ? Tu es sûre ?",
+  "ar": "كحول في الصلصة الحلوة؟ هل أنتِ متأكدة؟"
+ },
+ "a1_card": {
+  "dir": "handing the Phrase Card to the Obaachan",
+  "en": "Let's ask. どうぞ。",
+  "fr": "Demandons. どうぞ。",
+  "ar": "لننسأل. どうぞ。",
+  "card": true
+ },
+ "v1": {
+  "ja": "はい、みりんを使っていますね。でも、あんこならお酒は入っていないので大丈夫ですよ！",
+  "en": "Yes, we use mirin in the sauce. But the red bean paste (anko) doesn't have alcohol, so it's fine!",
+  "fr": "Oui, on utilise du mirin dans la sauce. Mais la pâte de haricots rouges (anko) n'en contient pas, donc c'est bon !",
+  "ar": "نعم، نحن نستخدم الميرين في الصلصة. لكن معجون الفاصوليا الحمراء (أنكو) لا يحتوي على الكحول، لذا فهو مناسب!"
+ },
+ "y3": {
+  "dir": "relieved and surprised",
+  "en": "Wow, good thing we checked!",
+  "fr": "Waouh, heureusement qu'on a vérifié !",
+  "ar": "واو، جيد أننا تأكدنا!"
+ },
+ "y4": {
+  "dir": "happy, in clear Japanese",
+  "ja": "あんこ団子を二つください！",
+  "en": "Two anko dango, please!",
+  "fr": "Deux dango à l'anko, s'il vous plaît !",
+  "ar": "اثنان دانغو بالأنكو، من فضلك!"
+ },
+ "v2": {
+  "ja": "はーい、どうぞ。焼きたてでおいしいですよ。",
+  "en": "Here you go. They are freshly made and delicious!",
+  "fr": "Voilà. Ils sont fraîchement préparés et délicieux !",
+  "ar": "تفضل. إنها طازجة ولذيذة!"
+ },
+ "y5": {
+  "dir": "taking a big bite",
+  "en": "Bismillah... This bean paste is so smooth!",
+  "fr": "Bismillah... Cette pâte de haricots est si onctueuse !",
+  "ar": "بسم الله... معجون الفاصوليا هذا ناعم جداً!"
+ },
+ "a2": {
+  "dir": "smiling at the camera",
+  "en": "Check every sauce with the Phrase Cards in our guide.",
+  "fr": "Vérifiez chaque sauce avec les Phrase Cards de notre guide.",
+  "ar": "تحقق من كل صلصة باستخدام بطاقات الجمل في دليلنا."
+ }
+}
