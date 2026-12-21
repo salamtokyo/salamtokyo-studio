@@ -1,3 +1,4 @@
+import os
 import asyncio, sys, json, os
 from playwright.async_api import async_playwright
 SHOTS = [  # (first_frame, last_frame_inclusive, cam_start, cam_end, min walker distance)
@@ -11,7 +12,7 @@ async def main(out):
     async with async_playwright() as p:
         b = await p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
         pg = await b.new_page(viewport={'width': 540, 'height': 960}, device_scale_factor=2)
-        await pg.goto("http://localhost:8765/world.html?mode=day&arcade=1&backdrop=1&noold=1&dpr=2"); await pg.wait_for_function("window.READY === true", timeout=300000)
+        await pg.goto("http://localhost:8765/world.html?mode=day&arcade=1&backdrop=1&noold=1&dpr=2" + os.environ.get("BGQ", "")); await pg.wait_for_function("window.READY === true", timeout=300000)
         for si, (a, z, c0, c1, mind) in enumerate(SHOTS):
             await pg.evaluate(f'window.MIND = {mind}')
             for i in range(a, z + 1):

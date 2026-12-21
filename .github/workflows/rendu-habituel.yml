@@ -1,6 +1,11 @@
-name: Rendu style habituel (EP23)
+name: Rendu style habituel
 on:
   workflow_dispatch:
+    inputs:
+      ep:
+        description: 'Épisode à rendre (23, 24…)'
+        required: true
+        default: '24'
 permissions:
   contents: write
 jobs:
@@ -18,11 +23,11 @@ jobs:
           (cd engine/three && npm ci --silent || npm install --silent)
           (cd engine/video && npm ci --silent || npm install --silent)
           ls -la engine/three/fonts/ | head
-      - name: Fabriquer EP23 (décor 3D, personnages, sous-titres, son)
-        run: bash engine/render_ep23.sh
+      - name: Fabriquer l'épisode (décor 3D, personnages, sous-titres, son)
+        run: bash engine/render_ep${{ inputs.ep }}.sh
       - uses: actions/upload-artifact@v4
-        with: { name: EP23_studio, path: out/EP23_studio.mp4 }
+        with: { name: "EP${{ inputs.ep }}_studio", path: "out/EP${{ inputs.ep }}_studio.mp4" }
       - name: Ranger la vidéo
         run: |
           git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
-          git add out/EP23_studio.mp4; git commit -m "EP23 refait par le studio" || true; git pull --rebase -q; git push
+          git add "out/EP${{ inputs.ep }}_studio.mp4"; git commit -m "EP${{ inputs.ep }} rendu par le studio" || true; git pull --rebase -q; git push

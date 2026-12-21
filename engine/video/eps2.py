@@ -173,3 +173,25 @@ EP23UI2.update(name='ep23ui2', voice='/home/claude/gem/ep23n2',
         ("YUSUF", "たい焼き、ふたつください！", "", "Two taiyaki, please!"),
         ("TAIYAKI SELLER", "はい、どうぞ。熱いですよ！", "", "Here you go. They're hot!")])
 EPS['23ui2'] = EP23UI2
+
+
+# ---------------------------------------------------------------- EP24 · Day 9 · senbei & mirin (Phrase Card) — UI layer for the rigx compositor
+EP24UI = dict(EP23UI2)
+EP24UI.update(name='ep24ui', voice='/home/claude/gem/ep24n', card_img='phrasecard.png',
+    cover=("Day 9 in Tokyo…", "FREE SAMPLES?", "the mirin trap", "Shotengai"),
+    txt=[("Yusuf", "Day 9. Free samples everywhere… that grandma is handing out rice crackers. I want one!", "Jour 9. Des dégustations partout… cette mamie distribue des crackers de riz. J'en veux un !", "اليوم التاسع. تذوّق مجاني في كل مكان… تلك الجدة توزّع بسكويت الأرز. أريد واحداً!"),
+         ("Amira", "Wait. Senbei are often glazed with soy sauce or mirin… and those can contain alcohol.", "Attends. Les senbei sont souvent glacés à la sauce soja ou au mirin… qui peuvent contenir de l'alcool.", "انتظر. السنبي غالباً ما يُدهن بصلصة الصويا أو الميرين… وقد يحتويان على الكحول."),
+         ("Yusuf", "Alcohol? In a cracker? Come on.", "De l'alcool ? Dans un cracker ? Arrête.", "كحول؟ في بسكويت؟ هيا."),
+         ("Grandma", "Oh, a phrase card! This salt senbei is just rice and salt. No alcohol, no mirin.", "Oh, une Phrase Card ! Ce senbei au sel, c'est juste du riz et du sel. Ni alcool, ni mirin.", "آه، بطاقة عبارات! سنبي الملح هذا أرز وملح فقط. لا كحول ولا ميرين."),
+         ("Yusuf", "She actually checked!", "Elle a vraiment vérifié !", "لقد تحققت فعلاً!"),
+         ("Grandma", "Here you go. Fresh off the grill!", "Voilà. Tout juste grillés !", "تفضلوا. طازجة من الشواية!"),
+         ("Yusuf", "Bismillah… mmm! So crunchy!", "Bismillah… mmm ! Trop croustillant !", "بسم الله… ممم! مقرمش جداً!"),
+         ("Amira", "See? Ask first… then enjoy, like everyone else.", "Tu vois ? On demande d'abord… puis on profite, comme tout le monde.", "أرأيت؟ نسأل أولاً… ثم نستمتع مثل الجميع.")],
+    jp=[("WOMAN AT THE MENCHI-KATSU STAND", "うまっ！このメンチカツ、最高！", "", "So good! This menchi-katsu is the best!"),
+        ("MAN AT THE YAKITORI STAND", "焼き鳥、もう一本ください！", "", "One more yakitori, please!"),
+        ("YAKITORI SELLER", "はーい！", "", "Coming right up!"),
+        ("AMIRA", "どうぞ。", "", "Here you go."),
+        ("SENBEI GRANDMA", "あら、フレーズカードね。この塩せんべいなら、お米とお塩だけよ。お酒もみりんも入ってないわ。", "", "Oh, a phrase card! This salt senbei is just rice and salt. No alcohol, no mirin."),
+        ("YUSUF", "しおせんべい、ふたつください！", "", "Two salt senbei, please!"),
+        ("SENBEI GRANDMA", "はーい、どうぞ。焼きたてよ！", "", "Here you go. Fresh off the grill!")])
+EPS['24ui'] = EP24UI
