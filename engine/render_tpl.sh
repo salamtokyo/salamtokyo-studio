@@ -1,7 +1,7 @@
 #!/bin/bash
 # Fabrique un épisode du modèle « stand du shotengai » à partir de episodes/<id>.json, sans Claude.
 set -e
-EID=$1; E=/home/claude; EPF=$(cd "$E/.." && pwd)/episodes/$EID.json; export TPL_EP=$EPF
+EID=$1; E=/home/claude; EPF=$(cd -P "$E/.." && pwd)/episodes/$EID.json; export TPL_EP=$EPF
 FOOD=$(python3 -c "import json;print(json.load(open('$EPF'))['food'])")
 STALL=$(python3 -c "import json,urllib.parse,sys;sys.path.insert(0,'$E/rigx');import foods;print(urllib.parse.quote(foods.NAMES['$FOOD']))")
 FS=$(python3 -c "import sys;sys.path.insert(0,'$E/rigx');import foods;print(','.join(map(str,foods.SIZE3D['$FOOD'])))")
