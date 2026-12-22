@@ -1,0 +1,142 @@
+{
+ "id": "mirintest1",
+ "idee": "Yusuf dit que le mirin, c'est juste du sucre",
+ "ecrit_par": "gemini-flash-latest",
+ "lieu": "shotengai",
+ "plat": "dango",
+ "accroche": "SWEET MIRIN TRAP|Is dango sauce safe?",
+ "carte": {
+  "type": "phrase",
+  "jp": [
+   "このタレに",
+   "みりんやお酒は",
+   "入っていますか？"
+  ],
+  "jp2": [
+   "お酒やみりんは",
+   "食べられません。"
+  ],
+  "en": "Does this sauce contain mirin or sake?",
+  "en2": "I cannot consume alcohol or mirin."
+ },
+ "repliques": [
+  {
+   "qui": "femme",
+   "texte": "みたらし団子、もちもちで最高！",
+   "en": "The mitarashi dango is so chewy and delicious!",
+   "fr": "",
+   "ar": "",
+   "jeu": "delight",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Day 12. Look at that shiny glaze! Mirin is literally just Japanese sugar, Amira. Pure caramel!",
+   "en": "",
+   "fr": "Jour 12. Regarde ce glaçage brillant ! Le mirin, c'est juste du sucre japonais, Amira. Du pur caramel !",
+   "ar": "اليوم الثاني عشر. انظري إلى هذا اللمعان! الميرين مجرد سكر ياباني يا أميرة. كراميل خالص!",
+   "jeu": "longing",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "Mirin is fermented rice wine with fourteen percent alcohol. It's not caramel.",
+   "en": "",
+   "fr": "Le mirin est un vin de riz fermenté à quatorze pour cent d'alcool. Ce n'est pas du caramel.",
+   "ar": "الميرين نبيذ أرز مخمر يحتوي على أربعة عشر بالمئة كحول. ليس كراميلاً.",
+   "jeu": "friendly",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "It is sugar that went to college. Don't ruin my skewer.",
+   "en": "",
+   "fr": "C'est du sucre qui a fait des études. Ne gâche pas ma brochette.",
+   "ar": "إنه سكر حاصل على شهادة جامعية. لا تفسدي سيخي.",
+   "jeu": "skeptic",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "どうぞ。",
+   "en": "Here you go.",
+   "fr": "",
+   "ar": "",
+   "jeu": "smug",
+   "action": "carte",
+   "langue": "ja"
+  },
+  {
+   "qui": "obaachan",
+   "texte": "みたらしのタレはお酒と本みりん入りよ。きな粉なら米と大豆と砂糖だけだよ。",
+   "en": "Our mitarashi sauce has sake and real mirin. But kinako is just rice, soy, and sugar.",
+   "fr": "",
+   "ar": "",
+   "jeu": "friendly",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Okay, fourteen percent? That skewer needs a driver's license.",
+   "en": "",
+   "fr": "D'accord, quatorze pour cent ? Cette brochette a besoin d'un permis de conduire.",
+   "ar": "حسناً، أربعة عشر بالمئة؟ هذا السيخ يحتاج إلى رخصة قيادة.",
+   "jeu": "surprised",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "きな粉団子、ふたつください！",
+   "en": "Two kinako dango, please!",
+   "fr": "",
+   "ar": "",
+   "jeu": "happy",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "obaachan",
+   "texte": "はーい！出来立てをどうぞ。",
+   "en": "Coming right up! Freshly made, here you go.",
+   "fr": "",
+   "ar": "",
+   "jeu": "happy",
+   "action": "service",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Bismillah… warm, nutty, and zero percent DUI risk. Delicious!",
+   "en": "",
+   "fr": "Bismillah… chaud, toasté, et aucun risque d'amende pour ivresse. Délicieux !",
+   "ar": "بسم الله… دافئ، بنكهة المكسرات، وصفر بالمئة خطر قيادة تحت التأثير. لذيذ!",
+   "jeu": "delight",
+   "action": "mange",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "Show the card first, dodge the alcohol, and eat with everyone else.",
+   "en": "",
+   "fr": "Montre la carte d'abord, évite l'alcool, et mange comme tout le monde.",
+   "ar": "أظهر البطاقة أولاً، تجنب الكحول، وكُل مثل الجميع.",
+   "jeu": "friendly",
+   "action": "rien",
+   "langue": "en"
+  }
+ ],
+ "legende": "Did you know mirin actually contains alcohol? 🍡",
+ "hashtags": [
+  "#halaljapan",
+  "#tokyofood",
+  "#dango"
+ ],
+ "duree": 45,
+ "jour": 12
+}
