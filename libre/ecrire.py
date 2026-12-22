@@ -70,6 +70,7 @@ def verif(ep):
     e = verifie(ep)
     for k in ('lieu', 'plat'):
         if REG.get(k) and ep.get(k) != REG[k]: e.append(f'{k} imposé : {REG[k]}')
+    if REG.get('jour') and not re.match(rf"Day {REG['jour']}\b", (ep['repliques'] + [{}, {}])[1].get('texte', '')): e.append(f"la deuxième réplique est de Yusuf et commence par « Day {REG['jour']}. »")
     if REG.get('marchand') and not any(r['qui'] == REG['marchand'] for r in ep['repliques']): e.append('marchand imposé : ' + REG['marchand'])
     return e
 def main(idee, nom):
