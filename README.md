@@ -3,6 +3,13 @@
 Fabrique les épisodes sans Claude, gratuitement : une IA gratuite écrit et relit le scénario, Gemini fait les voix,
 le GPU gratuit de Kaggle fait les images et l'animation, GitHub monte tout (sous-titres, son du shotengai, Halal Card).
 
+## L'appli (le plus simple)
+https://salamtokyo.com/salamtokyo-studio/ : tes idées (une par ligne), un décor, une durée, « Écrire le script », tu relis, « Fabriquer la vidéo ». Vidéos verticales.
+- `libre/` : moteur transféré du studio e-commerce, avec les personnages, la rue et les cartes Salam Tokyo. N'importe quel dialogue, décors shotengai, konbini et ramen-ya.
+- « Invente un décor » : un développeur IA gratuit (OpenCode) construit un nouveau lieu sur une copie (`mission-<nom>`). « Garder ce décor » l'ajoute au studio.
+- Voix : Gemini (les voix habituelles) ; quota épuisé, voix de secours Qwen3-TTS.
+- Les anciens boutons ci-dessous ne changent pas.
+
 ## Fabriquer un épisode
 **Actions → « Fabriquer un épisode » → Run workflow** : une idée en une phrase + un nom court (ex. `ep24_konbini`).
 La vidéo arrive dans `out/` (et en pièce jointe du run). Le scénario relisible est dans `episodes/<nom>.json` :

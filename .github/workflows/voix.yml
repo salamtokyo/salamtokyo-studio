@@ -1,0 +1,42 @@
+name: "Voix (utilisé par les autres)"
+on:
+  workflow_call:
+    inputs:
+      id: { type: string, required: true }
+      artefact: { type: string, required: true }
+    secrets:
+      GEMINI_API_KEY: { required: false }
+permissions: { contents: read }
+jobs:
+  dire:                         # code du dépôt principal seulement : la clé n'est jamais vue par le code du développeur IA
+    name: Voix
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env: { ID: "${{ inputs.id }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ inputs.artefact }}", path: /tmp/ep }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Voix habituelles
+        id: g
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          [[ "$ID" =~ ^[a-z][a-z0-9]{1,23}$ ]] || exit 1; mkdir -p episodes; cp "/tmp/ep/$ID.json" episodes/
+          command -v ffmpeg >/dev/null && command -v sox >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg sox >/dev/null; }
+          pip install -q numpy scipy soundfile faster-whisper
+          set +e; python libre/voix.py gemini "episodes/$ID.json" "libre/work/$ID"; R=$?
+          [ $R = 3 ] && { echo "secours=oui" >> $GITHUB_OUTPUT; echo "Quota Gemini épuisé : voix de secours." >> $GITHUB_STEP_SUMMARY; exit 0; }; exit $R
+      - if: steps.g.outputs.secours == 'oui'
+        uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: voix-secours-v1 }
+      - name: Voix de secours
+        if: steps.g.outputs.secours == 'oui'
+        run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q qwen-tts==0.1.1 faster-whisper
+          HF_HUB_DISABLE_XET=1 python libre/voix.py secours "episodes/$ID.json" "libre/work/$ID"
+      - run: rm -f libre/work/$ID/voix/prise_* libre/work/$ID/voix/seule_*
+      - uses: actions/upload-artifact@v4
+        with: { name: voix, path: "libre/work/${{ inputs.id }}/voix" }

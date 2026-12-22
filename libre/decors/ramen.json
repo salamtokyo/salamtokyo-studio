@@ -1,0 +1,80 @@
+{
+ "nom": "Ramen-ya",
+ "description": "Petite échoppe de ramen le soir : comptoir en bois, lanternes rouges, marmites fumantes, menus en bois au mur, chef derrière le comptoir.",
+ "plats": [
+  "ramen"
+ ],
+ "ambiance": "cuisine",
+ "places": {
+  "yusuf": [
+   -0.42,
+   0,
+   0.0
+  ],
+  "amira": [
+   0.26,
+   0,
+   -0.2
+  ],
+  "marchand": [
+   1.0,
+   0,
+   -1.8
+  ],
+  "client1": [
+   -1.05,
+   0,
+   -0.95
+  ],
+  "client2": [
+   -0.85,
+   0,
+   -2.3
+  ]
+ },
+ "comptoir": [
+  [
+   -2.6,
+   1.02,
+   -1.2
+  ],
+  [
+   2.8,
+   1.02,
+   -1.2
+  ],
+  [
+   2.8,
+   0,
+   -1.2
+  ],
+  [
+   -2.6,
+   0,
+   -1.2
+  ]
+ ],
+ "tenue": {
+  "tablier": "#8E2F28",
+  "texte": "らーめん",
+  "bandeau": "#FFFFFF"
+ },
+ "large": [
+  [
+   0.2,
+   1.5,
+   5.0,
+   0.24,
+   1.38,
+   -1.0
+  ],
+  [
+   0.17,
+   1.5,
+   4.7,
+   0.24,
+   1.38,
+   -1.0
+  ]
+ ]
+}

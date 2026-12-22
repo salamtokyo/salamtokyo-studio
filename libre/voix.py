@@ -1,0 +1,75 @@
+"""Voix. D'abord Gemini (les voix habituelles de Yusuf et Amira) ; si le quota gratuit est épuisé, Qwen3-TTS sur la machine GitHub (voix de secours, voix_ref/).
+Usage : python voix.py gemini|secours episodes/x.json work/x   (gemini : code 3 si indisponible)"""
+import sys, os, json, re, time, difflib, itertools, numpy as np, soundfile as sf
+ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ICI + '/../engine/gem'); import vox
+from persos import VOIX_GEMINI
+SR = 24000; VITESSE = {'yusuf': 1.14, 'amira': 1.1}
+JEU = {'neutral': 'calm', 'happy': 'happy', 'talk': 'natural', 'grin': 'playful', 'laugh': 'laughing', 'jealous': 'jealous', 'longing': 'dreamy, wanting it badly', 'skeptic': 'skeptical', 'surprised': 'surprised', 'worried': 'worried', 'smug': 'teasing', 'delight': 'delighted', 'friendly': 'warm', 'stern': 'serious'}
+QUI = {'yusuf': 'a young man, a funny, stubborn traveler who doubts everything', 'amira': 'a young woman, calm, kind and confident', 'obaachan': 'a cheerful, gentle Japanese grandmother running a small shop', 'vendeur': 'an energetic, friendly Japanese shopkeeper', 'femme': 'a lively young Japanese woman', 'homme': 'a relaxed Japanese office worker'}
+_W = None; net = lambda t: re.sub(r'\W+', '', t.lower())
+def compris(y, attendu, langue):
+    """Réécoute : part du texte vraiment entendu, de 0 à 1 (le japonais est comparé en lecture approximative)."""
+    global _W
+    from scipy.signal import resample_poly
+    if _W is None:
+        from faster_whisper import WhisperModel
+        _W = WhisperModel('small', device='cpu', compute_type='int8')
+    z = np.concatenate([np.zeros(4000), resample_poly(y, 2, 3), np.zeros(4000)]).astype('float32')
+    return difflib.SequenceMatcher(None, net(' '.join(s.text for s in _W.transcribe(z, language=langue, condition_on_previous_text=False)[0])), net(attendu)).ratio()
+def finit(y, q):
+    y = vox.prep(np.asarray(y, float), VITESSE.get(q, 1.02), .14 if q in VITESSE else .3, .11 if q in VITESSE else .2, 0)
+    a = np.abs(y); v = np.where(np.convolve(a, np.ones(480) / 480, 'same') > a.max() * .02)[0]; y = y[max(0, v[0] - 500):v[-1] + 1800] if len(v) else y
+    return np.tanh(y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * .1 * 1.1) / 1.1
+def coupe(y, lignes):
+    """Découpe une prise en répliques : choisit les silences qui donnent des durées proportionnelles aux textes."""
+    segs = vox.segments(y, .3); n = len(lignes)
+    if len(segs) < n or len(segs) > 22: return None
+    if len(segs) == n: return segs
+    poids = np.array([sum(2.2 if ord(c) > 0x2E80 else 1. if c.isalpha() else .4 for c in t) + 4 for t in lignes]); att = poids / poids.sum() * (segs[-1][1] - segs[0][0]); best = None
+    for c in itertools.combinations(range(1, len(segs)), n - 1):
+        b = [0, *c, len(segs)]; p = [(segs[b[i]][0], segs[b[i + 1] - 1][1]) for i in range(n)]; d = np.array([z - a for a, z in p]); e = (((d - att) / att) ** 2).sum() - .15 * sum(segs[k][0] - segs[k - 1][1] for k in c)
+        if best is None or e < best[0]: best = (e, p)
+    return best[1]
+def gemini(ep, d):
+    import tts
+    par = {}
+    for i, r in enumerate(ep['repliques']): par.setdefault(r['qui'], []).append((i, r))
+    for q, l in par.items():
+        def prise(l, f):
+            tete = f"Read these lines as {QUI.get(q, 'a friendly Japanese person')}, natural and expressive, at a relaxed conversational pace, with a clear two-second pause between lines. Words in square brackets are acting directions: never read them aloud.\n\n"
+            tts.tts(tete + '\n\n'.join(f"[{JEU.get(r.get('jeu'), 'natural')}] {r['texte']}" for _, r in l), VOIX_GEMINI.get(q, 'Puck'), f); return vox.load(f)
+        y = prise(l, f'{d}/voix/prise_{q}.wav'); s = coupe(y, [r['texte'] for _, r in l]) or [None] * len(l)
+        for (i, r), k in zip(l, s):
+            z = y[max(0, int((k[0] - .05) * SR)):int((k[1] + .1) * SR)] if k else None; c = compris(z, r['texte'], r['langue']) if z is not None else 0
+            if c < (.6 if r['langue'] == 'en' else .3) and len(l) > 1: z = prise([(i, r)], f'{d}/voix/seule_{i}.wav'); c = compris(z, r['texte'], r['langue'])
+            sf.write(f'{d}/voix/{i}.wav', finit(z, q), SR); print(f'{q:9}{c:.2f}  {r["texte"]}', flush=True)
+def telecharge(nom='Qwen/Qwen3-TTS-12Hz-1.7B-Base'):
+    if os.environ.get('TTS_MODELE'): return os.environ['TTS_MODELE']
+    from huggingface_hub import snapshot_download
+    for k in range(7):
+        try: return snapshot_download(nom, local_files_only=(k == 0))
+        except Exception as e: print('modèle de voix : nouvel essai', type(e).__name__, flush=True); time.sleep(45 * k)
+    raise SystemExit('Impossible de télécharger les voix de secours.')
+def secours(ep, d):
+    import torch; from qwen_tts import Qwen3TTSModel
+    torch.set_num_threads(os.cpu_count()); refs = json.load(open(ICI + '/voix_ref/textes.json')); bf = any(x in open('/proc/cpuinfo').read() for x in ('amx_bf16', 'avx512_bf16'))
+    m = Qwen3TTSModel.from_pretrained(telecharge(), device_map='cpu', dtype=torch.bfloat16 if bf else torch.float32); P = {}
+    for i, r in enumerate(ep['repliques']):
+        q, t = r['qui'], r['texte']; ja = r['langue'] == 'ja'; best = None
+        if q not in P: P[q] = m.create_voice_clone_prompt(ref_audio=f'{ICI}/voix_ref/{q if q in refs else "vendeur"}.wav', ref_text=refs.get(q, refs['vendeur'])[1])
+        att = len(net(t)) / 6.6 + .4 if ja else len(t.split()) / 2.7 + .4
+        for k in range(4):
+            torch.manual_seed(11 + i * 7 + k); w, sr = m.generate_voice_clone(text=t, language='Japanese' if ja else 'English', voice_clone_prompt=P[q], temperature=.85, max_new_tokens=int(12.5 * (2.5 + att * 2)))
+            y = np.asarray(w[0], float); c = compris(y, t, r['langue']) - .5 * abs(np.log(len(y) / sr / att))
+            if best is None or c > best[0]: best = (c, y)
+            if c > (.45 if ja else .75): break
+        sf.write(f'{d}/voix/{i}.wav', finit(best[1], q), SR); print(f'{q:9}{best[0]:.2f}  {t}', flush=True)
+if __name__ == '__main__':
+    if sys.argv[1] == 'telecharger': telecharge(); sys.exit()
+    ep = json.load(open(sys.argv[2])); d = sys.argv[3]; os.makedirs(d + '/voix', exist_ok=True)
+    from controle import verifie; verifie(ep)          # remplit « langue »
+    if sys.argv[1] == 'secours': secours(ep, d)
+    else:
+        if not os.environ.get('GEMINI_API_KEY'): print('Pas de clé Gemini.'); sys.exit(3)
+        try: gemini(ep, d)
+        except Exception as e: print('Gemini indisponible :', re.sub(r'key=\S+', '', str(e))[:300]); sys.exit(3)

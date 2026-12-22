@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;left:0;top:0}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script></head><body><script type="module">
+import * as T from 'three';
+const params=new URLSearchParams(location.search),W=1080,H=1920,s=new T.Scene(),cam=new T.PerspectiveCamera(40,W/H,.05,80);
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W*2/3,H*2/3,false);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;
+const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.8,...o});
+const add=(g,m,x,y,z,sh=true,p=s)=>{const k=new T.Mesh(g,m);k.position.set(x,y,z);k.castShadow=sh;k.receiveShadow=true;p.add(k);return k};
+const B=(w,h,d,m,x,y,z,p=s)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,true,p);
+const RB=(w,h,d,rad,m,x,y,z,p=s)=>{const q=new T.Shape(),a=w/2-rad,b=h/2-rad,e=Math.min(rad*.5,d*.2);q.absarc(a,b,rad,0,Math.PI/2);q.absarc(-a,b,rad,Math.PI/2,Math.PI);q.absarc(-a,-b,rad,Math.PI,Math.PI*1.5);q.absarc(a,-b,rad,Math.PI*1.5,Math.PI*2);const g=new T.ExtrudeGeometry(q,{depth:Math.max(.01,d-2*e),bevelEnabled:true,bevelSize:e,bevelThickness:e,bevelSegments:3,curveSegments:8});g.translate(0,0,-Math.max(.01,d-2*e)/2);return add(g,m,x,y,z,true,p)};
+const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+const spot=(c,i,x,y,z,tx,ty,tz,a=.7,sh=false)=>{const l=new T.SpotLight(c,i,30,a,.6,1.4);l.position.set(x,y,z);l.target.position.set(tx,ty,tz);if(sh){l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.bias=-.0006}s.add(l,l.target);return l};
+const D=await(await import(`./decors/${params.get('lieu')}.js`)).default({T,s,r,cam,M,add,B,RB,tex,spot,params})||{};
+const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d',{willReadFrequently:true});
+const b64=async u=>{const b=new Uint8Array(await(await fetch(u)).arrayBuffer());let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)};
+const pol=f=>b64(f).then(d=>d),css=(await Promise.all([['Nunito',600],['Nunito',800],['Nunito',900],['Fredoka',700],['PlexAr',600]].map(async([n,w])=>`@font-face{font-family:${n};font-weight:${w};src:url(data:font/woff2;base64,${await pol(`fonts/${n}-${w}.woff2`)})}`))).join('');
+const halal=await b64('../engine/video/halalcard.png'),carte=params.get('carte')?await b64('/'+params.get('carte')):halal;
+const pose=async o=>{if(!o)return;const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(o.replace('>','><style>'+css+'</style>').replaceAll('@HALAL@','data:image/png;base64,'+halal).replaceAll('@CARTE@','data:image/png;base64,'+carte));await im.decode();g.drawImage(im,0,0)};
+window.R=async(t,c,dos,poly,dev)=>{if(!c){g.fillStyle='#FBF6EE';g.fillRect(0,0,W,H);await pose(dev);return cv.toDataURL('image/jpeg',.94)}
+ cam.position.set(c[0],c[1],c[2]);cam.lookAt(c[3],c[4],c[5]);let f;if(D.image)f=D.image(t,c);else{D.anime?.(t);r.render(s,cam);f=r.domElement}
+ g.drawImage(f,0,0,W,H);await pose(dos);if(poly&&dos){g.save();g.beginPath();poly.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.clip();g.drawImage(f,0,0,W,H);g.restore()}
+ await pose(dev);return cv.toDataURL('image/jpeg',.94)};
+window.READY=true;
+</script></body></html>

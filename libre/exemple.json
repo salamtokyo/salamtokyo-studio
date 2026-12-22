@@ -1,0 +1,15 @@
+{"id":"konbini1","idee":"Amira empêche Yusuf d'acheter un purin sans lire l'étiquette","jour":11,"duree":45,"lieu":"konbini","plat":"purin","accroche":"PUDDING TRAP|Gelatin at the konbini",
+"carte":{"type":"phrase","jp":["このプリンに","ゼラチンは","入っていますか？"],"jp2":["ムスリムなので、","豚由来のものは","食べられません。"],"en":"Does this pudding contain gelatin?","en2":"I'm Muslim, so I can't eat anything made from pork."},
+"repliques":[
+{"qui":"femme","texte":"うまっ！このプリン、最高！","en":"So good! This pudding is the best!","jeu":"delight","action":"rien"},
+{"qui":"yusuf","texte":"Day eleven. She's eating that pudding like it's a movie. I need two. Right now.","fr":"Jour 11. Elle mange ce flan comme dans un film. Il m'en faut deux. Tout de suite.","ar":"اليوم الحادي عشر. تأكل هذا البودينغ كأنه مشهد من فيلم. أريد اثنين. الآن.","jeu":"longing","action":"rien"},
+{"qui":"amira","texte":"Slow down. Pudding here often has gelatin, and the label doesn't always say from which animal.","fr":"Doucement. Ici, le flan contient souvent de la gélatine, et l'étiquette ne dit pas toujours de quel animal.","ar":"تمهّل. البودينغ هنا يحتوي غالباً على الجيلاتين، والملصق لا يذكر دائماً من أي حيوان.","jeu":"friendly","action":"rien"},
+{"qui":"yusuf","texte":"Gelatin? It's milk and eggs, Amira. It's basically breakfast.","fr":"De la gélatine ? C'est du lait et des œufs, Amira. C'est presque un petit-déj.","ar":"جيلاتين؟ إنه حليب وبيض يا أميرة. كأنه فطور.","jeu":"skeptic","action":"rien"},
+{"qui":"amira","texte":"どうぞ。","en":"Here you go.","jeu":"smug","action":"carte"},
+{"qui":"vendeur","texte":"こちらはゼラチン入りです。でも、この焼きプリンは卵と牛乳と砂糖だけですよ。","en":"This one has gelatin. But this baked pudding is only eggs, milk and sugar.","jeu":"friendly","action":"rien"},
+{"qui":"yusuf","texte":"Okay. Breakfast was a trap.","fr":"D'accord. Le petit-déj était un piège.","ar":"حسناً. كان الفطور فخاً.","jeu":"surprised","action":"rien"},
+{"qui":"yusuf","texte":"焼きプリン、ふたつください！","en":"Two baked puddings, please!","jeu":"happy","action":"rien"},
+{"qui":"vendeur","texte":"はーい、どうぞ！スプーンもお付けしますね。","en":"Here you go! I'll add spoons too.","jeu":"happy","action":"service"},
+{"qui":"yusuf","texte":"Bismillah… oh, that's worth the paperwork!","fr":"Bismillah… oh, ça valait la paperasse !","ar":"بسم الله… هذا يستحق كل هذا العناء!","jeu":"delight","action":"mange"},
+{"qui":"amira","texte":"One card, ten seconds, and you eat like everyone else.","fr":"Une carte, dix secondes, et tu manges comme tout le monde.","ar":"بطاقة واحدة، عشر ثوانٍ، وتأكل مثل الجميع.","jeu":"happy","action":"rien"}],
+"legende":"Would you have checked the pudding? 🍮","hashtags":["#halaljapan","#tokyo"]}

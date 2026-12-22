@@ -1,0 +1,81 @@
+{
+ "nom": "Konbini",
+ "description": "Supérette japonaise ouverte la nuit : rayons colorés, frigos à boissons, étagère d'onigiri, caisse avec un employé, rue sombre derrière la vitre.",
+ "plats": [
+  "onigiri",
+  "purin",
+  "melonpan"
+ ],
+ "ambiance": "konbini",
+ "places": {
+  "yusuf": [
+   -0.42,
+   0,
+   0.0
+  ],
+  "amira": [
+   0.26,
+   0,
+   -0.2
+  ],
+  "marchand": [
+   1.02,
+   0,
+   -1.75
+  ],
+  "client1": [
+   -1.0,
+   0,
+   -2.5
+  ],
+  "client2": [
+   -0.45,
+   0,
+   -2.75
+  ]
+ },
+ "comptoir": [
+  [
+   0.42,
+   0.98,
+   -1.2
+  ],
+  [
+   2.6,
+   0.98,
+   -1.2
+  ],
+  [
+   2.6,
+   0,
+   -1.2
+  ],
+  [
+   0.42,
+   0,
+   -1.2
+  ]
+ ],
+ "tenue": {
+  "tablier": "#2F7D6B",
+  "texte": "まいど"
+ },
+ "large": [
+  [
+   0.2,
+   1.5,
+   5.0,
+   0.24,
+   1.38,
+   -1.0
+  ],
+  [
+   0.17,
+   1.5,
+   4.7,
+   0.24,
+   1.38,
+   -1.0
+  ]
+ ]
+}

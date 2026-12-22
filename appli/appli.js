@@ -1,0 +1,79 @@
+'use strict';
+const DEPOT='salamtokyo/salamtokyo-studio',API='https://api.github.com/repos/'+DEPOT;
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem('salam.'+k))??d}catch{return d}},garde=(k,v)=>{try{localStorage.setItem('salam.'+k,JSON.stringify(v))}catch{}};
+let jeton=lit('jeton',''),courses=lit('courses',[]),videos=[],DECORS={shotengai:'Shotengai',konbini:'Konbini',ramen:'Ramen-ya'},PLATS={};const R={lieu:'auto',duree:45,plat:'auto',marchand:'auto',...lit('reglages',{})};
+const IDEES=["Yusuf veut un onigiri au saumon, Amira lit l'étiquette en entier","Le chef de ramen avoue honnêtement que tout est au porc","Une obaachan refuse de laisser partir Yusuf le ventre vide","Yusuf dit que le mirin, c'est juste du sucre","Le melon pan que tout le monde prend en photo contient-il du saindoux ?","Yusuf essaie de lire le japonais tout seul et se trompe de mot","Yusuf commande trois dango avant de poser la question","Le vendeur du konbini connaît déjà la Halal Card par cœur"];
+const NOMS={auto:'Au choix',neuf:'Invente un décor',vendeur:'Le vendeur',obaachan:"L'obaachan",yusuf:'Yusuf',amira:'Amira',femme:'La cliente',homme:'Le client'},nomme=k=>NOMS[k]||DECORS[k]||PLATS[k]?.nom||k[0].toUpperCase()+k.slice(1);
+function dit(h,t){$('tete').innerHTML=HUMEURS[h];$('bulle').textContent=t}
+const lignes=()=>$('idee').value.split('\n').map(x=>x.trim()).filter(Boolean);
+function peint(){document.querySelectorAll('fieldset[data-r]').forEach(f=>f.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(R[f.dataset.r])===b.dataset.v)));$('libre').hidden=R.lieu!=='neuf';const n=Math.min(5,lignes().length)||1,s=$('relis').checked&&R.lieu!=='neuf';
+ $('lancer').textContent=R.lieu==='neuf'?'Lancer la vidéo':s?(n>1?`Écrire ${n} scripts`:'Écrire le script'):(n>1?`Lancer ${n} vidéos`:'Lancer la vidéo');
+ $('estime').textContent=R.lieu==='neuf'?'Compte 45 minutes à 2 heures':s?'Scripts prêts en 5 minutes environ':'Vidéos prêtes dans 20 à 40 minutes environ'}
+function puces(id,l){$(id).replaceChildren(...l.map(k=>{const b=el('button',{type:'button',textContent:nomme(k)});b.dataset.v=k;return b}));peint()}
+function choix(){puces('decors',['auto',...Object.keys(DECORS),'neuf']);const p=Object.keys(PLATS).filter(k=>PLATS[k].decors.length&&(!DECORS[R.lieu]||PLATS[k].decors.includes(R.lieu)));if(!p.includes(R.plat))R.plat='auto';puces('plats',['auto',...p]);puces('marchands',['auto','vendeur','obaachan'])}
+document.addEventListener('click',e=>{const b=e.target.closest('fieldset[data-r] button');if(!b)return;const r=b.closest('fieldset').dataset.r;R[r]=r==='duree'?+b.dataset.v:b.dataset.v;garde('reglages',R);r==='lieu'?choix():peint();
+ if(r==='lieu')dit(R.lieu==='neuf'?'choc':'fier',R.lieu==='neuf'?"Un endroit tout neuf ? Raconte.":nomme(R.lieu)+". J'ai déjà faim.")});
+$('idees').append(...IDEES.map(t=>el('button',{type:'button',textContent:t,onclick(){const l=lignes();if(l.includes(t))return;if(l.length>4){toast('5 idées au maximum');return}$('idee').value=[...l,t].join('\n');garde('idee',$('idee').value);peint();dit('clin',"Bonne idée. Je prends la carte.")}})));
+$('idee').value=lit('idee','');$('idee').oninput=e=>{garde('idee',e.target.value);peint()};$('jour').value=lit('jour',11);$('jour').oninput=e=>garde('jour',+e.target.value||0);$('relis').checked=lit('relis',true);$('relis').onchange=e=>{garde('relis',e.target.checked);peint()};
+/* --- GitHub --- */
+async function gh(ch,o={}){const r=await fetch(API+ch,{...o,cache:'no-store',headers:{Accept:'application/vnd.github+json',...(jeton&&!o.public?{Authorization:'Bearer '+jeton}:{})}});if(!r.ok){const e=new Error('GitHub '+r.status);e.code=r.status;throw e}return r.status===204?null:r.text().then(t=>t?JSON.parse(t):null)}
+const lance=(f,inputs)=>gh(`/actions/workflows/${f}/dispatches`,{method:'POST',body:JSON.stringify({ref:'main',inputs})});
+let mt;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(mt);mt=setTimeout(()=>$('toast').classList.remove('on'),3500)};
+const faitId=(t,i)=>{const m=t.normalize('NFD').replace(/[^\x00-\x7f]/g,'').toLowerCase().match(/[a-z]{5,}/g)||[];return ((m.find(x=>!['yusuf','amira','tokyo','quand','japonais'].includes(x))||m[0]||'video').slice(0,11))+(Date.now()+i).toString(36).slice(-6)};
+function souci(e){if([401,403,404].includes(e.code))ouvreCle("GitHub refuse cette clé. Vérifie qu'elle vise salamtokyo-studio avec Actions en lecture et écriture.");else{dit('non',"Ça n'est pas parti.");toast(e.code===422?"GitHub a refusé la demande. Rouvre l'appli pour la mettre à jour.":'Pas de réponse de GitHub. Vérifie ta connexion et relance.')}}
+$('lancer').onclick=async()=>{
+ const l=lignes().slice(0,5),neuf=R.lieu==='neuf';if(!l.length||l[0].length<8){dit('non',"Il nous faut au moins une idée.");$('idee').focus();return}
+ const decor=$('decor').value.trim();if(neuf&&decor.length<4){dit('non',"Décris-nous l'endroit.");$('decor').focus();return}
+ if(!jeton){ouvreCle();return}
+ $('lancer').disabled=true;let j=+$('jour').value||0;const reste=[...l];
+ try{for(const idee of neuf?l.slice(0,1):l){const id=faitId(idee,l.length-reste.length),relis=$('relis').checked&&!neuf;
+   if(neuf)await lance('developpeur.yml',{nom:id,action:'Lancer',mission:`Crée un épisode complet. Idée : ${idee}. Construis un nouveau décor 3D, très reconnaissable et vivant : ${decor}. Durée : ${R.duree} secondes.${j?` Numéro du jour : ${j}.`:''}`});
+   else await lance('appli.yml',{id,idee,etape:relis?'script':'tout',reglages:JSON.stringify({duree:R.duree,lieu:R.lieu,plat:R.plat,marchand:R.marchand,...(j?{jour:j}:{})})});
+   courses.unshift({id,idee,t:Date.now(),neuf,script:relis});garde('courses',courses);if(j){j++;$('jour').value=j;garde('jour',j)}reste.shift()}
+  dit('fier',"C'est parti ! On t'attend.");setTimeout(suit,6000)}catch(e){souci(e)}
+ $('idee').value=reste.join('\n');garde('idee',$('idee').value);affiche();peint();scrollTo({top:0,behavior:'smooth'});$('lancer').disabled=false};
+/* --- suivi --- */
+const ET=['Script','Voix','Images','Montage','Envoi'],EN=['Décor','Voix','Images','Montage','Envoi'],prefixe=c=>c.neuf?'mission:':c.script?'script:':'appli:';
+function avance(c,jobs){const j=n=>jobs.find(x=>x.name===n),r=j('Rangement');if(r&&r.status!=='queued'&&j('Vidéo')?.conclusion==='success')return 4;const v=j('Vidéo');if(v?.status==='in_progress'){const a=(v.steps||[]).find(x=>x.status==='in_progress')?.name;return Math.max(2,ET.indexOf(a))}if(v?.conclusion==='success')return 4;if(j('Voix')?.conclusion==='success')return 2;return j(c.neuf?'Développeur':'Script')?.conclusion==='success'?1:0}
+async function lisScript(id){const r=await gh(`/contents/episodes/${id}.json?ref=main`,{public:true});return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}
+async function suit(){
+ if(!courses.length||document.hidden)return;let l;try{l=(await gh('/actions/runs?per_page=50&event=workflow_dispatch')).workflow_runs}catch{return}
+ for(const c of [...courses]){if(c.pret)continue;const r=l.find(x=>x.display_title===prefixe(c)+c.id);if(!r)continue;c.run=r.id;
+  if(r.status==='completed'){if(r.conclusion==='success'){if(c.script){c.pret=1;dit('clin',"Un script est prêt. Tu le relis ?");continue}await charge();if(videos.some(v=>v.id===c.id)){courses=courses.filter(x=>x!==c);dit('fier',"Ta vidéo est prête !");toast('Vidéo prête dans « Mes vidéos »');continue}c.e=4;c.fin=1}else c.rate=r.conclusion==='cancelled'?'Annulée.':(c.e||0)===0?"L'IA n'a pas réussi le script. Relance, ou formule l'idée autrement.":'Le studio a planté. Relance la vidéo.'}
+  else{try{c.e=avance(c,(await gh(`/actions/runs/${r.id}/jobs`)).jobs)}catch{}}}
+ garde('courses',courses);affiche()}
+const oublie=c=>{courses=courses.filter(x=>x!==c);garde('courses',courses);affiche()};
+function affiche(){$('encours').replaceChildren(...courses.map(c=>{const d=el('div',{className:'course'+(c.rate?' rate':'')},el('h3',{textContent:c.idee}));
+  if(c.rate)d.append(el('p',{textContent:c.rate}),el('button',{type:'button',textContent:"Reprendre l'idée",onclick(){$('idee').value=[...lignes(),c.idee].join('\n');garde('idee',$('idee').value);peint();oublie(c)}}),el('button',{type:'button',textContent:'Retirer',onclick(){oublie(c)}}));
+  else if(c.pret)d.append(el('button',{type:'button',className:'fort',textContent:'Relire le script',onclick(){relire(c)}}),el('button',{type:'button',textContent:'Jeter',onclick(){if(confirm('Jeter ce script ?'))oublie(c)}}));
+  else{const e=c.script?['Script en cours']:c.neuf?EN:ET;d.append(el('div',{className:'etapes'},...e.map((t,i)=>el('span',{textContent:t,className:i<(c.e||0)?'fait':i===(c.e||0)?'actif':''}))),el('p',{textContent:c.fin?"Dernière minute : la vidéo arrive dans l'appli.":`Lancée il y a ${Math.max(0,Math.round((Date.now()-c.t)/6e4))} min. Tu peux fermer l'appli, ça continue.`}));
+   if(c.run&&!c.fin)d.append(el('button',{type:'button',textContent:'Annuler',async onclick(){if(!confirm('Arrêter ?'))return;try{await gh(`/actions/runs/${c.run}/cancel`,{method:'POST'});oublie(c)}catch{toast("Impossible d'annuler pour l'instant.")}}}))}return d}))}
+/* --- relecture --- */
+async function relire(c){let ep;try{ep=await lisScript(c.id)}catch{toast("Le script n'est pas encore lisible. Réessaie dans une minute.");return}
+ const champ=(v,maj,lang)=>{const t=el('textarea',{value:v,rows:Math.max(1,Math.ceil(v.length/(lang==='ja'?20:38))),oninput(){maj(t.value)}});if(lang)t.lang=lang;return t};
+ const rep=r=>{const d=el('div',{className:'rep'},el('b',{textContent:nomme(r.qui)+({carte:' · tend la carte',service:' · sert le plat',mange:' · goûte'}[r.action]||'')}),champ(r.texte,v=>r.texte=v,r.en?'ja':'en'));if(r.en)d.append(el('small',{textContent:'Traduction affichée'}),champ(r.en,v=>r.en=v));else d.append(el('small',{textContent:'Français, puis arabe'}),champ(r.fr,v=>r.fr=v),(()=>{const t=champ(r.ar,v=>r.ar=v);t.dir='rtl';return t})());return d};
+ const carte=ep.carte?.type==='phrase'?[el('div',{className:'rep'},el('b',{textContent:'La carte montrée au marchand'}),champ(ep.carte.jp.join('\n'),v=>ep.carte.jp=v.split('\n').map(x=>x.trim()).filter(Boolean),'ja'),champ((ep.carte.jp2||[]).join('\n'),v=>ep.carte.jp2=v.split('\n').map(x=>x.trim()).filter(Boolean),'ja'))]:[];
+ const go=el('button',{type:'button',className:'fort',textContent:'Fabriquer la vidéo',async onclick(){if(!jeton)return ouvreCle();go.disabled=true;try{await lance('appli.yml',{id:c.id,idee:ep.idee||c.idee,etape:'tout',reglages:JSON.stringify({duree:ep.duree,...(ep.jour?{jour:ep.jour}:{}),script:ep})});Object.assign(c,{script:false,pret:0,e:0,run:0,t:Date.now()});garde('courses',courses);affiche();$('relire').close();dit('fier',"Moteur… action !");setTimeout(suit,6000)}catch(e){souci(e)}go.disabled=false}});
+ $('texte').replaceChildren(el('h2',{textContent:ep.accroche.split('|')[0]}),el('p',{textContent:`${nomme(ep.lieu)}, ${nomme(ep.plat).toLowerCase()}. Corrige ce que tu veux, surtout le japonais et les faits halal.`}),...ep.repliques.map(rep),...carte,go);$('relire').showModal()}
+/* --- vidéos --- */
+async function charge(){try{const r=await fetch('out/index.json?'+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();videos=d.videos;const a=JSON.stringify([DECORS,PLATS]);DECORS=d.decors;PLATS=d.plats;if(JSON.stringify([DECORS,PLATS])!==a)choix()}}catch{}
+ $('nb').textContent=videos.length||'';$('liste').replaceChildren(...(videos.length?videos.map(v=>el('button',{type:'button',className:'v',onclick:()=>ouvre(v)},el('span',{className:'im'},el('img',{src:`out/${v.id}.jpg?${v.date}`,alt:'',loading:'lazy'}),el('em',{textContent:v.duree+' s'}),...(v.essai?[el('em',{className:'badge',textContent:'Décor à valider'})]:[])),el('b',{textContent:(v.jour?`Jour ${v.jour} · `:'')+v.titre}))):[el('p',{className:'vide',textContent:"Aucune vidéo pour l'instant. Écris une idée dans « Créer »."})]))}
+function ouvre(v){const src=`out/${v.id}.mp4?${v.date}`,vid=el('video',{src,poster:`out/${v.id}.jpg?${v.date}`,controls:true,preload:'metadata'});vid.setAttribute('playsinline','');
+ const leg=(v.legende+' '+(v.hashtags||[]).join(' ')).trim(),a=el('div',{className:'actions'}),p=el('button',{type:'button',className:'fort',textContent:'Partager ou enregistrer'});let f=null;
+ p.onclick=async()=>{if(!f){p.disabled=true;p.textContent='Préparation…';try{const b=await(await fetch(src)).blob();f=new File([b],v.id+'.mp4',{type:'video/mp4'})}catch{toast('Téléchargement impossible. Vérifie ta connexion.')}p.disabled=false;p.textContent=f?'Vidéo prête : appuie pour partager':'Partager ou enregistrer';if(!f)return;if(!navigator.canShare?.({files:[f]}))return telecharge(f);if(!navigator.userActivation?.isActive)return}
+  if(!navigator.canShare?.({files:[f]}))return telecharge(f);try{await navigator.share({files:[f]})}catch{}};
+ a.append(p,el('button',{type:'button',textContent:'Copier la légende',async onclick(){try{await navigator.clipboard.writeText(leg);toast('Légende copiée')}catch{toast('Copie impossible sur ce navigateur')}}}),el('button',{type:'button',textContent:"Refaire l'idée",onclick(){$('idee').value=[...lignes(),v.idee||v.titre].join('\n');garde('idee',$('idee').value);$('fiche').close();onglet('creer');peint()}}));
+ if(v.essai)a.append(el('button',{type:'button',className:'fort',textContent:'Garder ce décor dans le studio',async onclick(){if(!jeton)return ouvreCle();if(!confirm("Ajouter ce décor au studio ? Le code écrit par l'IA rejoindra ton dépôt."))return;try{await lance('developpeur.yml',{nom:v.id,action:'Accepter',mission:''});toast('Demande envoyée. Le décor arrive dans deux minutes.')}catch{toast("GitHub n'a pas accepté la demande.")}}}));
+ $('contenu').replaceChildren(el('h2',{textContent:v.titre}),vid,a,el('p',{textContent:leg}),el('ul',{className:'script'},...v.script.map(([q,t,en])=>el('li',{},el('b',{textContent:nomme(q)+' '}),t+(en?` (${en})`:'')))));$('fiche').showModal()}
+function telecharge(f){const u=URL.createObjectURL(f);el('a',{href:u,download:f.name}).click();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+/* --- clé --- */
+$('creecle').href='https://github.com/settings/personal-access-tokens/new?name=Salam+Studio&description=Lance+mes+videos&target_name=salamtokyo&expires_in=366&actions=write';
+function ouvreCle(m=''){$('errcle').textContent=m;$('oublier').hidden=!jeton;if(!$('cle').open)$('cle').showModal()}
+$('garder').onclick=async()=>{const j=$('jeton').value.trim();if(!/^(github_pat_|ghp_)\w{20,}$/.test(j)){$('errcle').textContent='Ça ne ressemble pas à une clé GitHub. Elle commence par github_pat_.';return}const av=jeton;jeton=j;try{await gh('/actions/workflows');garde('jeton',j);$('jeton').value='';$('cle').close();dit('fier',"Relié. Appuie encore sur le bouton pour lancer.");toast('Appli reliée à GitHub')}catch(e){jeton=av;$('errcle').textContent=e.code?'GitHub refuse cette clé. Vérifie que tu as tout copié.':'Pas de connexion. Réessaie.'}};
+$('oublier').onclick=()=>{jeton='';try{localStorage.removeItem('salam.jeton')}catch{}$('cle').close();toast('Clé retirée')};
+function onglet(n){for(const k of['creer','videos']){$(k).hidden=k!==n;$('t-'+k).setAttribute('aria-selected',k===n)}if(n==='videos')charge()}
+$('t-creer').onclick=()=>onglet('creer');$('t-videos').onclick=()=>onglet('videos');
+document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.fermer'))d.close()});d.addEventListener('close',()=>d.querySelector('video')?.pause())});
+$('tete').addEventListener('dblclick',()=>ouvreCle());
+$('tete').innerHTML=HUMEURS.repos;choix();affiche();charge();suit();setInterval(suit,jeton?20000:75000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){suit();affiche()}});

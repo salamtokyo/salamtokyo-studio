@@ -1,0 +1,96 @@
+name: "Appli : écrire ou fabriquer"
+run-name: "${{ inputs.etape == 'script' && 'script' || 'appli' }}:${{ inputs.id }}"
+on:
+  workflow_dispatch:
+    inputs:
+      id: { description: "Identifiant (minuscules et chiffres)", required: true }
+      idee: { description: "L'idée", required: true }
+      etape: { description: "script = écrire seulement, tout = jusqu'à la vidéo", type: choice, options: ["tout", "script"], default: "tout" }
+      reglages: { description: "Réglages en JSON (duree, lieu, plat, marchand, jour, script)", required: false, default: "{}" }
+permissions: { contents: read }
+env:
+  ID: ${{ inputs.id }}
+  IDEE: ${{ inputs.idee }}
+  REGLAGES: ${{ inputs.reglages }}
+jobs:
+  script:
+    name: Script
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: |
+          [[ "$ID" =~ ^[a-z][a-z0-9]{1,23}$ ]] || { echo "::error::Identifiant invalide"; exit 1; }
+          npm i -g opencode-ai --silent
+      - name: Écrire le script
+        id: rapide
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          set +e; python3 libre/ecrire.py "$IDEE" "$ID"; R=$?
+          [ $R = 3 ] && { echo "secours=oui" >> $GITHUB_OUTPUT; exit 0; }; exit $R
+      - name: Écrire avec l'IA de secours
+        if: steps.rapide.outputs.secours == 'oui'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/ll && cd /tmp/ll
+          URL=$(gh api 'repos/ggml-org/llama.cpp/releases?per_page=30' --jq '.[].assets[]|.name+" "+.browser_download_url' | grep -E 'bin-ubuntu(-[0-9.]+)?(-cpu)?-x64[.]' | head -1 | cut -d' ' -f2)
+          curl -sfL --retry 3 -o ll.pkg "$URL"; tar xzf ll.pkg 2>/dev/null || unzip -q ll.pkg
+          for k in 1 2 3 4 5; do curl -sfL --retry 3 -o m.gguf https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf && break; sleep $((k*40)); done
+          export LLAMA=$(find /tmp/ll -name llama-server | head -1) MODELE_LLM=/tmp/ll/m.gguf; cd "$GITHUB_WORKSPACE"; python3 libre/ecrire.py "$IDEE" "$ID"
+      - uses: actions/upload-artifact@v4
+        with: { name: script, path: "episodes/${{ inputs.id }}.json" }
+  brouillon:                    # script seul : on le range pour le relire dans l'appli
+    name: Brouillon
+    if: inputs.etape == 'script'
+    needs: script
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: script, path: episodes }
+      - run: |
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          git add episodes; git commit -qm "Script $ID à relire"
+          for k in 1 2 3 4 5; do git push -q && exit 0; sleep $((RANDOM%8)); git fetch -q; git rebase -q origin/main; done; exit 1
+  voix:
+    name: Voix
+    if: inputs.etape != 'script'
+    needs: script
+    uses: ./.github/workflows/voix.yml
+    with: { id: "${{ inputs.id }}", artefact: script }
+    secrets: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+  video:
+    name: Vidéo
+    needs: voix
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: script, path: episodes }
+      - uses: actions/download-artifact@v4
+        with: { name: voix, path: "libre/work/${{ inputs.id }}/voix" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Préparer
+        run: bash libre/preparer.sh
+      - name: Images
+        run: bash libre/fabriquer.sh "$ID" images
+      - name: Montage
+        run: bash libre/fabriquer.sh "$ID" montage
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: "out/${{ inputs.id }}*" }
+  rangement:
+    name: Rangement
+    needs: video
+    runs-on: ubuntu-latest
+    permissions: { contents: write, pages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/a }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash libre/ranger.sh "$ID" "Vidéo $ID (appli)"

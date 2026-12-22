@@ -1,0 +1,89 @@
+name: "Développeur IA : nouveau décor"
+run-name: "${{ inputs.action == 'Lancer' && 'mission' || 'accepter' }}:${{ inputs.nom }}"
+on:
+  workflow_dispatch:
+    inputs:
+      nom: { description: "Nom court de l'épisode (minuscules et chiffres)", required: true }
+      mission: { description: "Ce qu'il doit faire (inutile pour accepter)", required: false, default: "" }
+      action: { description: "Lancer la mission, ou accepter le résultat", type: choice, options: ["Lancer", "Accepter"], default: "Lancer" }
+permissions: { contents: read }
+env:
+  NOM: ${{ inputs.nom }}
+  MISSION: ${{ inputs.mission }}
+jobs:
+  coder:                       # liberté totale, mais sur une copie : ni secret, ni droit d'écriture
+    name: Développeur
+    if: inputs.action == 'Lancer'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          [[ "$NOM" =~ ^[a-z][a-z0-9]{1,23}$ ]] && [ -n "$MISSION" ] || { echo "::error::Nom en minuscules et mission obligatoires"; exit 1; }
+          bash libre/preparer.sh; npm i -g opencode-ai --silent; git config --global user.name dev; git config --global user.email dev@users.noreply.github.com
+      - name: Le développeur travaille
+        run: bash libre/mission.sh "$NOM" "$MISSION"
+      - if: always()
+        run: (echo "## Mission « $NOM »"; cat /tmp/bilan.md) >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with: { name: code, path: /tmp/bon }
+  voix:
+    name: Voix
+    needs: coder
+    uses: ./.github/workflows/voix.yml
+    with: { id: "${{ inputs.nom }}", artefact: code }
+    secrets: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+  filmer:
+    name: Vidéo
+    needs: voix
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: code, path: /tmp/bon }
+      - run: git apply --binary /tmp/bon/mission.patch
+      - uses: actions/download-artifact@v4
+        with: { name: voix, path: "libre/work/${{ inputs.nom }}/voix" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Préparer
+        run: bash libre/preparer.sh
+      - name: Images
+        run: bash libre/fabriquer.sh "$NOM" images
+      - name: Montage
+        run: bash libre/fabriquer.sh "$NOM" montage
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: "out/${{ inputs.nom }}*" }
+  ranger:
+    name: Rangement
+    needs: filmer
+    runs-on: ubuntu-latest
+    permissions: { contents: write, pages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/a }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name studio-dev; git config user.email studio-bot@users.noreply.github.com
+          git checkout -q -b "mission-$NOM"; git apply --binary --index /tmp/a/code/mission.patch; git commit -qm "Mission : $NOM"; git push -qf origin "mission-$NOM"; git checkout -q main
+          bash libre/ranger.sh "$NOM" "Vidéo d'essai $NOM" essai      # la vidéo va dans l'appli, le code reste sur la copie
+  accepter:
+    if: inputs.action == 'Accepter'
+    runs-on: ubuntu-latest
+    permissions: { contents: write, pages: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [[ "$NOM" =~ ^[a-z][a-z0-9]{1,23}$ ]] || exit 1
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          git merge -q --no-edit -X theirs "origin/mission-$NOM"
+          python3 -c "import json,os;p='out/'+os.environ['NOM']+'.json';e=json.load(open(p));e.pop('essai',None);json.dump(e,open(p,'w'),ensure_ascii=False)"
+          python3 libre/index.py; git add out; git commit -qm "Décor de $NOM accepté" || true; git push -q; gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || true
