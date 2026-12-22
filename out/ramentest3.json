@@ -1,0 +1,113 @@
+{
+ "id": "ramentest3",
+ "idee": "Le chef de ramen avoue honnêtement que tout est au porc",
+ "ecrit_par": "toi",
+ "lieu": "ramen",
+ "plat": "ramen",
+ "accroche": "RAMEN BETRAYAL|The hidden pork broth",
+ "carte": {
+  "type": "phrase",
+  "jp": [
+   "このラーメンに",
+   "豚肉や豚脂は",
+   "入っていますか？"
+  ],
+  "jp2": [
+   "ムスリムなので、",
+   "豚由来のものは",
+   "食べられません。"
+  ],
+  "en": "Does this ramen contain pork or lard?",
+  "en2": "I'm Muslim, so I can't eat anything made from pork."
+ },
+ "repliques": [
+  {
+   "qui": "homme",
+   "texte": "替え玉お願いします！このスープ、最高だな。",
+   "en": "Another serving of noodles please! This soup is the best.",
+   "fr": "",
+   "ar": "",
+   "jeu": "delight",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Day thirteen. This steam is a spa treatment for my hunger. I am diving in, Amira.",
+   "en": "",
+   "fr": "Jour 13. Cette vapeur est un spa pour ma faim. Je me lance, Amira.",
+   "ar": "اليوم الثالث عشر. هذا البخار كأنه علاج طبيعي لجوعي. سأبدأ الآن يا أميرة.",
+   "jeu": "longing",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "Hold your breath. Even 'chicken' ramen can have a pork-bone secret. We have to check.",
+   "en": "",
+   "fr": "Retiens ton souffle. Même les ramen au 'poulet' peuvent avoir un secret à base de porc. On doit vérifier.",
+   "ar": "تمهّل قليلاً. حتى رامن 'الدجاج' قد يحتوي على سر من عظام الخنزير. يجب أن نتأكد.",
+   "jeu": "friendly",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "鶏白湯ラーメン、ひとつください！",
+   "en": "One chicken paitan ramen, please!",
+   "fr": "",
+   "ar": "",
+   "jeu": "happy",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "amira",
+   "texte": "どうぞ。",
+   "en": "Here you go.",
+   "fr": "",
+   "ar": "",
+   "jeu": "smug",
+   "action": "carte",
+   "langue": "ja"
+  },
+  {
+   "qui": "vendeur",
+   "texte": "すみません、当店のスープはすべて豚骨ベースなんです。",
+   "en": "I am sorry, all the soups in our shop are pork-bone based.",
+   "fr": "",
+   "ar": "",
+   "jeu": "neutral",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Everything? Even the chicken one? My heart just broke into dry noodles.",
+   "en": "",
+   "fr": "Tout ? Même celui au poulet ? Mon cœur vient de se briser en nouilles sèches.",
+   "ar": "كل شيء؟ حتى الذي بالدجاج؟ قلبي تحطم كأنه نودلز جافة.",
+   "jeu": "surprised",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "Better a broken heart than the wrong soup. Let's find a certified spot in the guide.",
+   "en": "",
+   "fr": "Mieux vaut un cœur brisé que la mauvaise soupe. Trouvons une adresse certifiée dans le guide.",
+   "ar": "قلب مكسور أفضل من حساء خاطئ. لنجد مكاناً معتمداً في الدليل.",
+   "jeu": "happy",
+   "action": "rien",
+   "langue": "en"
+  }
+ ],
+ "legende": "Would you have trusted the name? 🍜",
+ "hashtags": [
+  "#halaljapan",
+  "#tokyofood",
+  "#ramen"
+ ],
+ "duree": 45,
+ "jour": 13
+}
