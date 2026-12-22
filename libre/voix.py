@@ -30,14 +30,31 @@ def coupe(y, lignes):
         b = [0, *c, len(segs)]; p = [(segs[b[i]][0], segs[b[i + 1] - 1][1]) for i in range(n)]; d = np.array([z - a for a, z in p]); e = (((d - att) / att) ** 2).sum() - .15 * sum(segs[k][0] - segs[k - 1][1] for k in c)
         if best is None or e < best[0]: best = (e, p)
     return best[1]
+T0 = time.time(); EPUISES = set()
+def dis(texte, voix, f):
+    """Un appel Gemini. Quota du jour épuisé : modèle suivant (mêmes voix). Quota par minute : on patiente. Au-delà de 7 minutes en tout : voix de secours."""
+    import base64, urllib.request, urllib.error, wave
+    c = json.dumps(dict(contents=[dict(parts=[dict(text=texte)])], generationConfig=dict(responseModalities=['AUDIO'], speechConfig=dict(voiceConfig=dict(prebuiltVoiceConfig=dict(voiceName=voix)))))).encode()
+    for m in ('gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts'):
+        for k in range(4):
+            if m in EPUISES or time.time() - T0 > 420: break
+            q = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', c, {'Content-Type': 'application/json', 'x-goog-api-key': os.environ['GEMINI_API_KEY']})
+            try: o = base64.b64decode(json.load(urllib.request.urlopen(q, timeout=100))['candidates'][0]['content']['parts'][0]['inlineData']['data'])
+            except urllib.error.HTTPError as e:
+                t = e.read().decode(); r = re.search(r'"retryDelay": *"(\d+)', t); jour = 'PerDay' in t; print(f'{m} : HTTP {e.code}', re.findall(r'"quotaId": *"([^"]+)', t), flush=True)
+                if e.code == 429 and jour or e.code in (400, 403, 404): EPUISES.add(m); break
+                time.sleep(min(65, int(r[1]) + 2 if r else 15)); continue
+            except Exception as e: print(f'{m} : {type(e).__name__}', flush=True); time.sleep(4); continue
+            with wave.open(f, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(o)
+            return
+    raise RuntimeError('quota ou service Gemini')
 def gemini(ep, d):
-    import tts
     par = {}
     for i, r in enumerate(ep['repliques']): par.setdefault(r['qui'], []).append((i, r))
     for q, l in par.items():
         def prise(l, f):
             tete = f"Read these lines as {QUI.get(q, 'a friendly Japanese person')}, natural and expressive, at a relaxed conversational pace, with a clear two-second pause between lines. Words in square brackets are acting directions: never read them aloud.\n\n"
-            tts.tts(tete + '\n\n'.join(f"[{JEU.get(r.get('jeu'), 'natural')}] {r['texte']}" for _, r in l), VOIX_GEMINI.get(q, 'Puck'), f); return vox.load(f)
+            dis(tete + '\n\n'.join(f"[{JEU.get(r.get('jeu'), 'natural')}] {r['texte']}" for _, r in l), VOIX_GEMINI.get(q, 'Puck'), f); return vox.load(f)
         y = prise(l, f'{d}/voix/prise_{q}.wav'); s = coupe(y, [r['texte'] for _, r in l]) or [None] * len(l)
         for (i, r), k in zip(l, s):
             z = y[max(0, int((k[0] - .05) * SR)):int((k[1] + .1) * SR)] if k else None; c = compris(z, r['texte'], r['langue']) if z is not None else 0
