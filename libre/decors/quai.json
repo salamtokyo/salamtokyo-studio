@@ -1,0 +1,30 @@
+{
+ "nom": "Quai de gare",
+ "description": "Quai de gare de Tokyo la nuit : bords jaunes à relief, panneau « dernier train dans quatre minutes », horloge, distributeur, banc, kiosque éclairé à onigiri, voies et train qui passe sous la verrière, ville illuminée au loin.",
+ "plats": [
+  "onigiri"
+ ],
+ "ambiance": "rue",
+ "places": {
+  "yusuf": [-0.42, 0, 0.0],
+  "amira": [0.26, 0, -0.2],
+  "marchand": [1.02, 0, -1.75],
+  "client1": [-1.05, 0, -2.5],
+  "client2": [-0.5, 0, -2.85]
+ },
+ "comptoir": [
+  [0.42, 0.98, -1.2],
+  [2.6, 0.98, -1.2],
+  [2.6, 0, -1.2],
+  [0.42, 0, -1.2]
+ ],
+ "tenue": {
+  "tablier": "#1F5C6E",
+  "texte": "売店",
+  "bandeau": "#F4F2EA"
+ },
+ "large": [
+  [0.2, 1.5, 5.0, 0.24, 1.38, -1.0],
+  [0.17, 1.5, 4.7, 0.24, 1.38, -1.0]
+ ]
+}
