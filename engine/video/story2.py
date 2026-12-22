@@ -151,7 +151,7 @@ html,body{{margin:0;width:540px;height:960px;overflow:hidden;background:{E['bg']
   <div id="efr" style="font:600 13px/1.35 Nunito;color:#4E5A53;margin-top:6px"></div>
   <div id="ear" dir="rtl" style="font:600 14px/1.4 PlexAr;color:#4E5A53"></div></div>
 <img id="hcmid" class="abs" src="{E.get('card_img', 'halalcard.png')}" style="z-index:45;left:160px;top:190px;width:220px;opacity:0;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35)">
-<img id="hcbig" class="abs" src="{E.get('card_img', 'halalcard.png')}" style="z-index:46;left:150px;top:236px;width:240px;opacity:0;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.3)">
+<img id="hcbig" class="abs" src="halalcard.png" style="z-index:46;left:150px;top:236px;width:240px;opacity:0;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.3)">
 <div id="end2" class="abs" style="z-index:50;left:0;top:0;width:540px;height:960px;background:#FBF6EE;opacity:0;display:flex;flex-direction:column;align-items:center;padding-top:120px;gap:22px">
   <div style="text-align:center;padding:0 36px"><div style="font:900 12px Nunito;letter-spacing:.16em;color:#2F6B4F">THE SALAM TOKYO GUIDE</div>
   <div style="font:700 32px/1.12 Fredoka;color:#1F2A24;margin-top:8px">{ch[0]}</div>
