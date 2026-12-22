@@ -35,7 +35,7 @@ $('lancer').onclick=async()=>{
  $('idee').value=reste.join('\n');garde('idee',$('idee').value);affiche();peint();scrollTo({top:0,behavior:'smooth'});$('lancer').disabled=false};
 /* --- suivi --- */
 const ET=['Script','Voix','Images','Montage','Envoi'],EN=['Décor','Voix','Images','Montage','Envoi'],prefixe=c=>c.neuf?'mission:':c.script?'script:':'appli:';
-function avance(c,jobs){const j=n=>jobs.find(x=>x.name===n),r=j('Rangement');if(r&&r.status!=='queued'&&j('Vidéo')?.conclusion==='success')return 4;const v=j('Vidéo');if(v?.status==='in_progress'){const a=(v.steps||[]).find(x=>x.status==='in_progress')?.name;return Math.max(2,ET.indexOf(a))}if(v?.conclusion==='success')return 4;if(j('Voix')?.conclusion==='success')return 2;return j(c.neuf?'Développeur':'Script')?.conclusion==='success'?1:0}
+function avance(c,jobs){const j=n=>jobs.find(x=>x.name===n||x.name.startsWith(n+' /')),r=j('Rangement');if(r&&r.status!=='queued'&&j('Vidéo')?.conclusion==='success')return 4;const v=j('Vidéo');if(v?.status==='in_progress'){const a=(v.steps||[]).find(x=>x.status==='in_progress')?.name;return Math.max(2,ET.indexOf(a))}if(v?.conclusion==='success')return 4;if(j('Voix')?.conclusion==='success')return 2;return j(c.neuf?'Développeur':'Script')?.conclusion==='success'?1:0}
 async function lisScript(id){const r=await gh(`/contents/episodes/${id}.json?ref=main`,{public:true});return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}
 async function suit(){
  if(!courses.length||document.hidden)return;let l;try{l=(await gh('/actions/runs?per_page=50&event=workflow_dispatch')).workflow_runs}catch{return}
