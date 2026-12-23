@@ -26,6 +26,7 @@ def repare(f):
         if any(x['id'] == i for x in P): continue
         m = p.get('modele') or (i if i in DEFAUT else 'humain'); m = m if m in DEFAUT or m == 'humain' else 'humain'
         q = {k: v for k, v in p.items() if v not in (None, '', False)}; q.update(id=i, modele=m, voix=p.get('voix') if p.get('voix') in VOIX else DEFAUT.get(m, 'jeune_femme' if p.get('femme') or p.get('hijab') else 'jeune_homme'))
+        if m in ('yusuf', 'amira') and not p.get('change'): q = {k: v for k, v in q.items() if k in ('id', 'nom', 'modele', 'voix')}   # le look de la série ne bouge pas tout seul
         for k in ('peau', 'cheveux', 'haut', 'bas', 'hijab', 'interieur', 'cravate', 'tablier', 'sac', 'chaussures', 'couvre_couleur'):
             if k in q and not re.fullmatch(r'#[0-9a-fA-F]{6}', str(q[k])): q.pop(k)
         P.append(q)
@@ -44,7 +45,10 @@ def repare(f):
         s['acteurs'] = A; s['particules'] = proche(s.get('particules'), M.PARTICULES, ''); s['moment'] = proche(s.get('moment'), M.MOMENTS, ''); s['ambiance'] = s.get('ambiance') if s.get('ambiance') in ('rue', 'konbini', 'cuisine', 'aucune') else ''; Q = []
         for p in s.get('plans') or []:
             q = vus.get(p.get('qui'), net(p.get('qui') or '')); p['qui'] = q if q in ids else ''; p['vers'] = vus.get(p.get('vers'), net(p.get('vers') or ''))
-            p['texte'] = str(p.get('texte') or '').strip(); t = p['texte']; p['langue'] = 'ja' if re.search(JA, t) and p.get('langue') != 'zh' else p.get('langue') if p.get('langue') in LANGUES and p.get('langue') != 'ja' else 'en'
+            p['texte'] = str(p.get('texte') or '').strip(); t = p['texte']
+            if t and p.get('langue') == 'ja' and not re.search(JA, t): manque.append(f'écris cette réplique japonaise en kanji et kana : « {t[:60]} »')
+            if t and p.get('langue') == 'ar' and not re.search(r'[\u0600-\u06ff]', t): manque.append(f'écris cette réplique arabe en écriture arabe : « {t[:60]} »')
+            p['langue'] = 'ja' if re.search(JA, t) and p.get('langue') != 'zh' else p.get('langue') if p.get('langue') in LANGUES and p.get('langue') != 'ja' else 'en'
             tr = p.get('trad') or {}; p['trad'] = {k: v for k, v in ((x.get('langue'), x.get('texte')) for x in tr) if k and v} if isinstance(tr, list) else {k: v for k, v in tr.items() if v}
             p['geste'] = proche(p.get('geste'), M.GESTES, 'parle' if t else ''); p['cadrage'] = proche(p.get('cadrage'), M.CADRAGES, ''); p['effet'] = proche(p.get('effet'), M.EFFETS, ''); p['son'] = proche(p.get('son'), M.SONS, ''); p['jeu'] = proche(p.get('jeu'), M.EX, 'friendly')
             o = str(p.get('objet') or '').strip(); p['objet'] = o if o in PLATS or o == 'carte' else o[:8] if o and not re.search(r'[A-Za-z0-9]', o) else ''

@@ -4,7 +4,7 @@ import sys, os, json, re, time
 import ecrire as X; from scenario import *; import film as M; from plats import PLATS
 S = lambda d='': dict(type='string', **({'description': d} if d else {})); L = lambda t: dict(type='array', items=t); N = dict(type='number')
 def O(**k): return dict(type='object', properties=k, required=list(k), additionalProperties=False)
-PERSO = O(id=S(), nom=S(), modele=S(), voix=S(), taille=N, peau=S(), cheveux=S(), coupe=S(), hijab=S(), barbe=S(), couvre=S(), couvre_couleur=S(), lunettes=dict(type='boolean'), haut=S(), interieur=S(), bas=S(), robe=dict(type='boolean'), tablier=S(), cravate=S(), sac=S())
+PERSO = O(id=S(), nom=S(), modele=S(), change=dict(type='boolean'), voix=S(), taille=N, peau=S(), cheveux=S(), coupe=S(), hijab=S(), barbe=S(), couvre=S(), couvre_couleur=S(), lunettes=dict(type='boolean'), haut=S(), interieur=S(), bas=S(), robe=dict(type='boolean'), tablier=S(), cravate=S(), sac=S())
 PLAN = O(qui=S(), texte=S(), langue=S(), trad=L(O(langue=S(), texte=S())), jeu=S(), geste=S(), objet=S(), vers=S(), autres=S(), cadrage=S(), effet=S(), son=S(), ecran=S(), duree=N, pause=N, prise=dict(type='integer'))
 FILM = O(titre=S(), accroche=S(), style=S(), format=S(), style_texte=S(), sous_titres=L(S()), couleur_fond=S(), voix_narration=S(), personnages=L(PERSO), scenes=L(O(lieu=S(), moment=S(), particules=S(), ambiance=S(), acteurs=L(O(id=S(), place=S(), jeu=S(), assis=dict(type='boolean'))), plans=L(PLAN))), carte=O(type=S(), jp=L(S()), jp2=L(S()), en=S(), en2=S()), fin=S(), legende=S(), hashtags=L(S()))
 SORTIE = O(reponse=S('Réponse courte en français à Abdelmadjid : ce que tu as fait, ce que tu as interprété'), a_construire=L(O(type=S('decor, personnage ou effet'), id=S(), description=S())), film=FILM)
@@ -18,7 +18,7 @@ Dans "reponse", dis en 1 à 3 phrases simples ce que tu as fait, et signale honn
 
 # Écrire bien
 - Accroche dans les 2 premières secondes. Chaque plan apporte une information, un gag ou une émotion. Une chute. Un dialogue qui ne fait qu'expliquer est ennuyeux : trouve la situation, le malentendu, le détail drôle.
-- Dialogue parlé, phrases courtes (moins de 22 mots par plan ; coupe une longue réplique en plusieurs plans). Chaque langue doit être exacte et naturelle, surtout le japonais et l'arabe.
+- Dialogue parlé, phrases courtes (moins de 22 mots par plan ; coupe une longue réplique en plusieurs plans). Chaque langue doit être exacte et naturelle, surtout le japonais (toujours en kanji et kana, jamais en rōmaji) et l'arabe (en écriture arabe). Écris les nombres comme on les dit.
 - Varie les cadrages, les gestes et les jeux. Des plans sans parole sont possibles (texte vide, "duree" en secondes).
 - Durée : si elle est libre, prends le temps que l'histoire demande, même plusieurs minutes. Repère : une phrase de 10 mots dure environ 4 secondes.
 
@@ -31,6 +31,7 @@ Pour tout autre lieu : identifiant court en minuscules, et une entrée "decor" d
 
 # Personnages
 - modele : yusuf, amira, vendeur, obaachan, femme, homme (prêts : laisse leurs champs d'apparence vides, sauf s'il demande un changement ; deux inconnus ne doivent pas se ressembler, utilise humain pour les différencier), chat, renard, robot, ou humain avec apparence libre. Couleurs en #RRGGBB, chaîne vide si inutile.
+- change : true seulement s'il demande explicitement de changer l'apparence d'un modèle prêt (sinon Yusuf et Amira gardent toujours leur look de la série).
 - coupe : court, cote, bob, long, queue, chignon, pics, chauve. hijab : couleur. barbe : couleur. couvre : kufi, casquette, bonnet. taille en mètres (enfant 1.1, 0 si inutile).
 - voix : {', '.join(VOIX)}.
 - Une créature ou un objet vivant qui n'existe pas : modele humain, et une entrée "personnage" dans a_construire avec le même id.
