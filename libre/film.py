@@ -170,7 +170,7 @@ class Film:
         for n, p in enumerate(T):
             z = min(p['fin'] + .5, T[n + 1]['deb'] - .04 if n + 1 < len(T) else p['fin'] + .5)
             if not p['deb'] - .1 <= t < z: continue
-            o = min(1, (t - p['deb'] + .1) / .1); tr = {**{k: v for k, v in (p.get('trad') or {}).items() if v}, p['langue']: p['texte']}; e = html.escape; l = [k for k in L if tr.get(k)] or [p['langue']]
+            o = min(1, (t - p['deb'] + .1) / .1); tr = {**{k: v for k, v in (p.get('trad') or {}).items() if v}, p['langue']: p['texte']}; tr = {k: re.sub(r'\s+([?!:;»])', '\u00a0\\1', v) for k, v in tr.items()}; e = html.escape; l = [k for k in L if tr.get(k)] or [p['langue']]
             pr = l[0]; nom = '' if not p['qui'] else e(s.nom.get(p['qui'], '').upper()); police = lambda k: "'Noto Sans CJK JP'" if k in ('ja', 'zh', 'ko') else 'PlexAr' if k == 'ar' else 'Nunito'; sens = lambda k: ' dir="rtl"' if k == 'ar' else ''
             if m == 'mots':                           # gros mots qui s'allument, façon TikTok
                 txt = tr[pr]; cjk = pr in ('ja', 'zh'); M = [txt[i:i + 1] for i in range(len(txt))] if cjk else re.sub(r'\s+([?!:;»])', '\u00a0\\1', txt).split(' '); pas = 9 if cjk else 4; G = [M[i:i + pas] for i in range(0, len(M), pas)]; tot = sum(map(len, M)) or 1; u = (t - p['deb']) / max(.1, p['fin'] - p['deb']) * tot; c = 0

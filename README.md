@@ -4,11 +4,18 @@ Fabrique les épisodes sans Claude, gratuitement : une IA gratuite écrit et rel
 le GPU gratuit de Kaggle fait les images et l'animation, GitHub monte tout (sous-titres, son du shotengai, Halal Card).
 
 ## L'appli (le plus simple)
-https://salamtokyo.com/salamtokyo-studio/ : tes idées (une par ligne), un décor, une durée, « Écrire le script », tu relis, « Fabriquer la vidéo ». Vidéos verticales.
-- `libre/` : moteur transféré du studio e-commerce, avec les personnages, la rue et les cartes Salam Tokyo. N'importe quel dialogue, décors shotengai, konbini et ramen-ya.
-- « Invente un décor » : un développeur IA gratuit (OpenCode) construit un nouveau lieu sur une copie (`mission-<nom>`). « Garder ce décor » l'ajoute au studio.
-- Voix : Gemini (les voix habituelles) ; quota épuisé, voix de secours Qwen3-TTS.
+https://salamtokyo.com/salamtokyo-studio/ (deux modes)
+- **Libre** : une grande case où tu racontes la vidéo comme tu veux, sur n'importe quel thème. Réglages facultatifs : style (3D, semi 3D, animé, argile, manga, pixel, papier, aquarelle), format (vertical, portrait, carré, horizontal), langue, sous-titres, durée (sans limite par défaut).
+  1. L'IA écrit le film ; s'il manque un décor ou un personnage, un développeur IA gratuit le construit (10 à 15 min de plus).
+  2. Aperçu : une image par plan, avec les personnages et les décors. Rien n'est fabriqué avant ton accord.
+  3. Fenêtre de discussion : « change la fin », « Yusuf plus énervé »… nouvel aperçu, autant de fois que tu veux, même une fois la vidéo faite.
+  4. « Fabriquer la vidéo », puis « Choisir pour le cockpit ».
+- **Série** : les épisodes Yusuf et Amira comme avant (tes idées, une par ligne, puis relecture du script).
+- La durée vient des dialogues : une réplique n'est jamais coupée. Une prise de voix incomplète est refaite automatiquement.
+- Voix : Gemini, puis Qwen3-TTS en secours quand le quota gratuit est épuisé (pas d'arabe en secours).
 - Les anciens boutons ci-dessous ne changent pas.
+
+Fichiers : `libre/film.html` + `film.py` (images), `realisateur.py` (écriture et corrections), `scenario.py` (contrôles), `voix_film.py` (voix), `construire.sh` (développeur IA), `projets/<id>/` (un dossier par film), `out/` (vidéos), `.github/workflows/atelier.yml`.
 
 ## Fabriquer un épisode
 **Actions → « Fabriquer un épisode » → Run workflow** : une idée en une phrase + un nom court (ex. `ep24_konbini`).
