@@ -1,15 +1,16 @@
 {
+ "prompt": "Explique en japonais, avec sous-titres anglais, à des Japonais curieux pourquoi des touristes musulmans se lavent les pieds dans un lavabo public avant la prière, et comment réagir avec gentillesse. Ton doux et drôle, deux collègues de bureau japonais qui discutent, puis Amira arrive et répond. Pas de limite de temps, prends ton temps.",
+ "jour": null,
  "titre": "L'énigme du lavabo",
  "accroche": "WHY FEET IN THE SINK?|A gentle explanation",
  "style": "3d",
  "format": "horizontal",
  "style_texte": "boite",
  "sous_titres": [
-  "en",
-  "fr"
+  "en"
  ],
  "couleur_fond": "#FFFFFF",
- "voix_narration": "",
+ "voix_narration": "narratrice",
  "personnages": [
   {
    "id": "hiroshi",
@@ -40,7 +41,8 @@
    "taille": 1.62,
    "peau": "#E0AC69",
    "coupe": "hijab",
-   "hijab": "#FF69B4"
+   "hijab": "#FFD1DC",
+   "robe": true
   }
  ],
  "scenes": [
@@ -48,7 +50,7 @@
    "lieu": "bureaupause",
    "moment": "jour",
    "particules": "",
-   "ambiance": "",
+   "ambiance": "cuisine",
    "acteurs": [
     {
      "id": "hiroshi",
@@ -69,8 +71,7 @@
      "texte": "田中さん、今日駅の洗面所で、外国人が足を洗っているのを見たんです！びっくりしました。",
      "langue": "ja",
      "trad": {
-      "en": "Tanaka-san, today at the station sink, I saw a foreigner washing their feet! I was so surprised.",
-      "fr": "Tanaka-san, j'ai vu un étranger se laver les pieds dans le lavabo de la gare aujourd'hui ! J'ai été tellement surpris."
+      "en": "Tanaka-san, today at the station sink, I saw a foreigner washing their feet! I was so surprised."
      },
      "jeu": "surprised",
      "geste": "parle",
@@ -81,7 +82,7 @@
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 5,
+     "duree": 8,
      "pause": 0,
      "prise": 0
     },
@@ -90,8 +91,7 @@
      "texte": "えっ、足？それは珍しいね。マナー違反かな、それとも何か理由があるのかな？",
      "langue": "ja",
      "trad": {
-      "en": "Eh, feet? That's unusual. Is it bad manners, or is there a reason?",
-      "fr": "Hein, les pieds ? C'est inhabituel. Est-ce un manque de savoir-vivre ou y a-t-il une raison ?"
+      "en": "Eh, feet? That's unusual. Is it bad manners, or is there a reason?"
      },
      "jeu": "skeptic",
      "geste": "pense",
@@ -102,7 +102,7 @@
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 5,
+     "duree": 8,
      "pause": 0,
      "prise": 0
     }
@@ -112,7 +112,7 @@
    "lieu": "bureaupause",
    "moment": "jour",
    "particules": "",
-   "ambiance": "",
+   "ambiance": "cuisine",
    "acteurs": [
     {
      "id": "hiroshi",
@@ -139,8 +139,7 @@
      "texte": "お疲れ様です！それ、実は理由があるんですよ。ムスリムの「ウドゥ」というお清めなんです。",
      "langue": "ja",
      "trad": {
-      "en": "Hi everyone! Actually, there's a reason for that. It's a ritual cleansing called 'Wudu' for Muslims.",
-      "fr": "Salut tout le monde ! En fait, il y a une raison. C'est une ablution rituelle appelée 'Wudu' pour les musulmans."
+      "en": "Hi everyone! Actually, there's a reason for that. It's a ritual cleansing called 'Wudu' for Muslims."
      },
      "jeu": "happy",
      "geste": "entre",
@@ -151,7 +150,7 @@
      "effet": "",
      "son": "pas",
      "ecran": "",
-     "duree": 6,
+     "duree": 9,
      "pause": 0,
      "prise": 0
     },
@@ -160,8 +159,7 @@
      "texte": "お祈りの前に、神様とお話しするために体を綺麗にするんです。足もその一部なんですよ。",
      "langue": "ja",
      "trad": {
-      "en": "Before prayer, we clean ourselves to talk to God. Feet are part of that process.",
-      "fr": "Avant la prière, nous nous purifions pour parler à Dieu. Les pieds font partie de ce processus."
+      "en": "Before prayer, we clean ourselves to talk to God. Feet are part of that process."
      },
      "jeu": "friendly",
      "geste": "parle",
@@ -172,7 +170,7 @@
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 5,
+     "duree": 8,
      "pause": 0,
      "prise": 0
     },
@@ -181,8 +179,7 @@
      "texte": "なるほど！マナーが悪いわけじゃなくて、神聖な準備だったんですね。でも、ちょっと驚きますよね。",
      "langue": "ja",
      "trad": {
-      "en": "I see! It wasn't bad manners, it was a sacred preparation. But it's a bit surprising.",
-      "fr": "Je vois ! Ce n'était pas de l'impolitesse, c'était une préparation sacrée. Mais c'est un peu surprenant."
+      "en": "I see! It wasn't bad manners, it was a sacred preparation. But it's a bit surprising."
      },
      "jeu": "surprised",
      "geste": "pense",
@@ -193,7 +190,7 @@
      "effet": "",
      "son": "ding",
      "ecran": "",
-     "duree": 6,
+     "duree": 9,
      "pause": 0,
      "prise": 0
     },
@@ -202,8 +199,7 @@
      "texte": "そうですよね（笑）。もし見かけたら、そっと見守ってくれるだけで嬉しいです。",
      "langue": "ja",
      "trad": {
-      "en": "True (laughs). If you see it, just a gentle smile or watching over us quietly is appreciated.",
-      "fr": "C'est vrai (rires). Si vous le voyez, un simple sourire ou nous laisser faire tranquillement est apprécié."
+      "en": "True (laughs). If you see it, just a gentle smile or watching over us quietly is appreciated."
      },
      "jeu": "laugh",
      "geste": "rit",
@@ -214,7 +210,7 @@
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 6,
+     "duree": 8,
      "pause": 0,
      "prise": 0
     },
@@ -223,8 +219,7 @@
      "texte": "「お疲れ様です」と笑顔で声をかけてくれたら、最高に親切な対応ですよ！",
      "langue": "ja",
      "trad": {
-      "en": "Saying 'Otsukaresama' with a smile would be the ultimate kindness!",
-      "fr": "Dire 'Otsukaresama' avec un sourire serait le comble de la gentillesse !"
+      "en": "Saying 'Otsukaresama' with a smile would be the ultimate kindness!"
      },
      "jeu": "happy",
      "geste": "victoire",
@@ -235,7 +230,7 @@
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 5,
+     "duree": 8,
      "pause": 0,
      "prise": 0
     },
@@ -244,8 +239,7 @@
      "texte": "日本の習慣とは違うけど、理由を知れば安心だね。次からは笑顔でいよう。",
      "langue": "ja",
      "trad": {
-      "en": "It's different from Japanese customs, but knowing the reason is reassuring. I'll smile next time.",
-      "fr": "C'est différent des coutumes japonaises, mais connaître la raison est rassurant. Je sourirai la prochaine fois."
+      "en": "It's different from Japanese customs, but knowing the reason is reassuring. I'll smile next time."
      },
      "jeu": "friendly",
      "geste": "salue",
@@ -254,6 +248,46 @@
      "autres": "happy",
      "cadrage": "large",
      "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 8,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "tanaka",
+     "texte": "実は…私にも告白があります。毎週月曜日の朝、時間に遅れそうなので、ここの洗面所で髪を洗っているんです！",
+     "langue": "ja",
+     "trad": {
+      "en": "Actually... I have a confession too. Every Monday morning, I wash my hair in the office sink because I'm running late!"
+     },
+     "jeu": "smug",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "hiroshi",
+     "autres": "surprised",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "croc",
+     "ecran": "",
+     "duree": 10,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "hiroshi",
+     "texte": "田中さん、それはただのマナー違反ですよ！",
+     "langue": "ja",
+     "trad": {
+      "en": "Tanaka-san, that's just bad manners!"
+     },
+     "jeu": "surprised",
+     "geste": "facepalm",
+     "objet": "",
+     "vers": "tanaka",
+     "autres": "laugh",
+     "cadrage": "moyen",
+     "effet": "secousse",
      "son": "",
      "ecran": "",
      "duree": 6,
@@ -288,8 +322,6 @@
   "Kindness"
  ],
  "id": "wudu1",
- "prompt": "Explique en japonais, avec sous-titres anglais, à des Japonais curieux pourquoi des touristes musulmans se lavent les pieds dans un lavabo public avant la prière, et comment réagir avec gentillesse. Ton doux et drôle, deux collègues de bureau japonais qui discutent, puis Amira arrive et répond. Pas de limite de temps, prends ton temps.",
- "jour": null,
  "discussion": [
   {
    "de": "toi",
@@ -300,6 +332,16 @@
    "de": "studio",
    "texte": "J'ai créé une scène dans une salle de pause de bureau entre deux collègues japonais intrigués, avant qu'Amira n'intervienne pour expliquer le 'Wudu' avec douceur et humour. Le film est en japonais sous-titré en anglais, au format horizontal.",
    "t": "2026-12-23T18:08:59Z"
+  },
+  {
+   "de": "toi",
+   "texte": "Sous-titres en anglais seulement. Remets le hijab d'Amira en rose pâle comme d'habitude. Et je veux plus d'humour : Tanaka doit avouer à la fin qu'il se lave les cheveux dans le lavabo du bureau tous les lundis. Fais durer la vidéo un peu plus d'une minute.",
+   "t": "2026-12-23T18:24:20Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai passé les sous-titres en anglais uniquement, changé le hijab d'Amira en rose pâle (#FFD1DC) et prolongé la vidéo à plus d'une minute en ajoutant la confession de Tanaka sur son shampoing du lundi matin au bureau.",
+   "t": "2026-12-23T18:24:20Z"
   }
  ],
  "ecrit_par": "gemini-3-flash-preview",
