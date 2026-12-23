@@ -93,12 +93,14 @@ class Film:
         if not c: c = 'large' if rang == 0 or not p['texte'] or not p['qui'] or p['geste'] in ('entre', 'sort', 'danse', 'saute', 'court', 'marche') else ('gros' if (rang % 3) else 'moyen')
         if not q: return [lerp(x, y, u) for x, y in zip(a, b)]
         x, y, z = s.pos(i, q); h = s.persos[q]['taille'] * .84; bas = 0 if s.large else .1
-        if c in ('gros', 'tres_gros', 'zoom'): d = {'gros': 2.75, 'tres_gros': 1.75, 'zoom': 3.4}[c] - (.2 * u if c != 'zoom' else 1.5 * E(u)); return [lerp(x, a[0], .18), h + bas, z + d, x, h + bas + (.03 if not s.large else -.1), z]
-        if c == 'moyen': o = [s.pos(i, n) for n in A if s.pos(i, n)[2] > z - .8]; mx = sum(n[0] for n in o) / len(o); return [lerp(mx, a[0], .3) + .1 * u, 1.45, z + 3.7, mx, 1.42 if not s.large else 1.15, z]
-        if c == 'plongee': return [a[0], 3.1, a[2] - .6 * u, a[3], .75, a[5] + .6]
+        if c in ('gros', 'tres_gros', 'zoom'): d = {'gros': 2.75, 'tres_gros': 1.75, 'zoom': 3.4}[c] - (.2 * u if c != 'zoom' else 1.5 * E(u)); return [lerp(x, a[0], .18), h + bas, z + d, x, h + bas + (.03 if not s.large else -.2), z]
+        if c == 'moyen': o = [s.pos(i, n) for n in A if s.pos(i, n)[2] > z - .8]; mx = sum(n[0] for n in o) / len(o); return [lerp(mx, a[0], .3) + .1 * u, 1.45, z + (3.7 if not s.large else 3.1), mx, 1.42 if not s.large else 1.08, z]
+        if c == 'plongee': return [a[0], 3.1, a[2] - .6 * u, a[3], .75 if not s.large else .55, a[5] + .6]
         if c == 'contre_plongee': return [lerp(x, a[0], .3), .35, z + 2.9 - .2 * u, x, h * .98, z]
         if c == 'tour': an = -.42 + .84 * E(min(1, u)); d = a[2] - z; return [x + math.sin(an) * d * .92, 1.6, z + math.cos(an) * d * .92, x, a[4], z - .3]
-        return [lerp(x_, y_, u) for x_, y_ in zip(a, b)]
+        o = [lerp(x_, y_, u) for x_, y_ in zip(a, b)]
+        if s.large: o[2] -= .7; o[4] -= .22      # en horizontal, on se rapproche et on laisse la place aux sous-titres
+        return o
     def bouche(s, q, t): m = s.tl['bouches'].get(q); n = int(t * FPS); return m[n] if m and 0 <= n < len(m) else 0.
     def acteur(s, q, t, k, c):
         p = s.P[k]; i = p['scene']; a = s.acteurs(i)[q]; f = s.persos[q]; x, y, z = s.pos(i, q); moi = p['qui'] == q; parle = moi and p['texte'] and p['deb'] - .05 <= t <= p['fin'] + .08; g = p['geste'] if moi else ''; marche = False
@@ -181,16 +183,17 @@ class Film:
                         if len(l) > 1: b += ''.join(f'<div{sens(k)} style="font:800 17px/1.3 {police(k)};color:#fff;text-shadow:0 0 5px #000,0 0 5px #000;margin-top:8px">{e(tr[k])}</div>' for k in l[1:])
                         return s.boite(b, 0, o, bas=(s.H / 2) * (.07 if s.large else .2))
                     c += n_
-            clair = p['langue'] in ('ja',) and pr != 'ja'; t0 = len(tr[pr]); f0 = 27 if t0 < 80 else 23 if t0 < 130 else 19
-            if clair: b = f'<div style="background:#fff;border:3px solid #9A3D5A;border-radius:20px;padding:10px 14px 12px">' + (f'<div style="font:900 11px Nunito;letter-spacing:.14em;color:#9A3D5A">{nom}</div>' if nom else '') + ''.join(f'<div{sens(k)} style="font:800 {f0-2 if k==pr else 15}px/1.25 {police(k)};color:{"#1F2A24" if k==pr else "#4E5A53"};margin-top:3px">{e(tr[k])}</div>' for k in l) + (f'<div style="font:700 17px/1.3 {police("ja")};color:#4E5A53;margin-top:4px">{e(p["texte"])}</div>' if 'ja' not in l else '') + '</div>'
-            else: b = f'<div style="background:rgba(16,22,19,.88);border-radius:18px;padding:11px 16px">' + (f'<div style="font:800 12px Nunito;letter-spacing:.12em;margin-bottom:4px;color:{"#9FD8B8" if list(s.persos).index(p["qui"])%2==0 else "#F4B6C8"}">{nom}</div>' if nom and p['qui'] in s.persos else '') + ''.join(f'<div{sens(k)} style="font:{800 if k==pr else 600} {f0 if k==pr else 15 if k!="ar" else 16}px/1.25 {police(k)};color:{"#fff" if k==pr else "#E8E8E8"};margin-top:{0 if k==pr else 5}px">{e(tr[k])}</div>' for k in l) + '</div>'
-            return s.boite(b, 60 if s.H > 1500 else 22, o) if not s.large else s.boite(b, 0, o, bas=22)
+            clair = p['langue'] in ('ja',) and pr != 'ja'; t0 = len(tr[pr]); f0 = 27 if t0 < 80 else 23 if t0 < 130 else 19; z2 = 15
+            if s.large: f0, z2 = (19 if t0 < 90 else 17), 12
+            if clair: b = f'<div style="background:#fff;border:3px solid #9A3D5A;border-radius:20px;padding:10px 14px 12px">' + (f'<div style="font:900 11px Nunito;letter-spacing:.14em;color:#9A3D5A">{nom}</div>' if nom else '') + ''.join(f'<div{sens(k)} style="font:800 {f0-2 if k==pr else z2}px/1.25 {police(k)};color:{"#1F2A24" if k==pr else "#4E5A53"};margin-top:3px">{e(tr[k])}</div>' for k in l) + (f'<div style="font:700 {17 if not s.large else 13}px/1.3 {police("ja")};color:#4E5A53;margin-top:4px">{e(p["texte"])}</div>' if 'ja' not in l else '') + '</div>'
+            else: b = f'<div style="background:rgba(16,22,19,.88);border-radius:18px;padding:11px 16px">' + (f'<div style="font:800 12px Nunito;letter-spacing:.12em;margin-bottom:4px;color:{"#9FD8B8" if list(s.persos).index(p["qui"])%2==0 else "#F4B6C8"}">{nom}</div>' if nom and p['qui'] in s.persos else '') + ''.join(f'<div{sens(k)} style="font:{800 if k==pr else 600} {f0 if k==pr else z2 if k!="ar" else z2+1}px/1.25 {police(k)};color:{"#fff" if k==pr else "#E8E8E8"};margin-top:{0 if k==pr else 5}px">{e(tr[k])}</div>' for k in l) + '</div>'
+            return s.boite(b, 60 if s.H > 1500 else 22, o) if not s.large else s.boite(b, 0, o, bas=16)
         return ''
     def titres(s, t, k):
         o = ''; g = (s.f.get('accroche') or '').split('|'); a = 1 - seg(t, 1.5, 1.8); e = html.escape
         if g[0] and a > 0:
             n = min(60, int(620 / max(1, len(g[0])) * 1.35)); j = f'<div style="font:800 22px Nunito;color:#fff">Day {s.f["jour"]} in Tokyo…</div>' if s.f.get('jour') else ''
-            o += s.boite(f'<div style="display:inline-block;background:rgba(20,28,24,.72);border-radius:26px;padding:16px 28px 20px;max-width:500px">{j}<div style="font:700 {n}px/1.04 Fredoka;color:#F2C94C;margin:4px 0">{e(g[0])}</div>' + (f'<div style="font:800 23px Nunito;color:#fff">{e(g[1])}</div>' if len(g) > 1 and g[1] else '') + '</div>', s.H / 2 * (.645 if not s.large else .5), a)
+            o += s.boite(f'<div style="display:inline-block;background:rgba(20,28,24,.72);border-radius:26px;padding:16px 28px 20px;max-width:500px">{j}<div style="font:700 {n}px/1.04 Fredoka;color:#F2C94C;margin:4px 0">{e(g[0])}</div>' + (f'<div style="font:800 23px Nunito;color:#fff">{e(g[1])}</div>' if len(g) > 1 and g[1] else '') + '</div>', s.H / 2 * .645 if not s.large else 24, a)
         p = s.P[k]
         if p.get('ecran'):
             v = rebond(t, p['pre'], p['pre'] + .35) * (1 - seg(t, p['fin'] + .1, p['fin'] + .3)); x = e(p['ecran']); n = 64 if len(x) < 14 else 46 if len(x) < 30 else 34

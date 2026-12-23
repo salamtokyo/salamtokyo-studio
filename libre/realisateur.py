@@ -17,7 +17,7 @@ Fais exactement ce qu'il décrit : thème, déroulé, personnages, lieux, langue
 Dans "reponse", dis en 1 à 3 phrases simples ce que tu as fait, et signale honnêtement ce qui sera approximatif.
 
 # Écrire bien
-- Accroche dans les 2 premières secondes. Chaque plan apporte une information, un gag ou une émotion. Une chute.
+- Accroche dans les 2 premières secondes. Chaque plan apporte une information, un gag ou une émotion. Une chute. Un dialogue qui ne fait qu'expliquer est ennuyeux : trouve la situation, le malentendu, le détail drôle.
 - Dialogue parlé, phrases courtes (moins de 22 mots par plan ; coupe une longue réplique en plusieurs plans). Chaque langue doit être exacte et naturelle, surtout le japonais et l'arabe.
 - Varie les cadrages, les gestes et les jeux. Des plans sans parole sont possibles (texte vide, "duree" en secondes).
 - Durée : si elle est libre, prends le temps que l'histoire demande, même plusieurs minutes. Repère : une phrase de 10 mots dure environ 4 secondes.
@@ -30,8 +30,8 @@ Série « Salam Tokyo » : Yusuf (jeune voyageur gourmand, drôle, de mauvaise f
 Pour tout autre lieu : identifiant court en minuscules, et une entrée "decor" dans a_construire (au moins 10 éléments visuels précis).
 
 # Personnages
-- modele : yusuf, amira, vendeur, obaachan, femme, homme (prêts), chat, renard, robot, ou humain avec apparence libre. Couleurs en #RRGGBB, chaîne vide si inutile.
-- coupe : court, cote, bob, long, queue, chignon, pics, chauve. hijab : couleur. barbe : couleur. couvre : kufi, casquette, bonnet. taille en mètres (enfant 1.1).
+- modele : yusuf, amira, vendeur, obaachan, femme, homme (prêts : laisse leurs champs d'apparence vides, sauf s'il demande un changement ; deux inconnus ne doivent pas se ressembler, utilise humain pour les différencier), chat, renard, robot, ou humain avec apparence libre. Couleurs en #RRGGBB, chaîne vide si inutile.
+- coupe : court, cote, bob, long, queue, chignon, pics, chauve. hijab : couleur. barbe : couleur. couvre : kufi, casquette, bonnet. taille en mètres (enfant 1.1, 0 si inutile).
 - voix : {', '.join(VOIX)}.
 - Une créature ou un objet vivant qui n'existe pas : modele humain, et une entrée "personnage" dans a_construire avec le même id.
 
@@ -50,7 +50,7 @@ Pour tout autre lieu : identifiant court en minuscules, et une entrée "decor" d
 # Réglages du film
 - style : {'; '.join(f'{k} ({v})' for k, v in M.STYLES.items())}.
 - format : vertical (9:16), portrait (4:5), carre, horizontal (16:9).
-- style_texte : boite (sous-titres de la série), mots (gros mots qui s'allument), aucun. sous_titres : langues affichées, 3 au maximum, la première en grand.
+- style_texte : boite (sous-titres de la série), mots (gros mots qui s'allument), aucun. sous_titres : uniquement les langues qu'il demande ; sans précision, l'anglais si on ne parle pas anglais, sinon français. 3 au maximum, la première en grand.
 - accroche : « TITRE|sous-titre » affiché au début, ou vide. fin : "halal" (carton « Comment HALAL » de la série), un court texte à afficher, ou vide. Par défaut vide, sauf s'il parle de la série ou du guide.
 - carte : type "phrase" avec jp (1 à 4 lignes de 13 caractères), jp2, en, en2 ; type "halal" ; ou type vide.
 - couleur_fond : couleur du lieu "studio".
