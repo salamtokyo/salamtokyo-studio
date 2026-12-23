@@ -1,0 +1,185 @@
+name: "Atelier libre"
+run-name: "atelier:${{ inputs.id }}:${{ inputs.etape }}"
+on:
+  workflow_dispatch:
+    inputs:
+      id: { description: "Identifiant (minuscules et chiffres)", required: true }
+      etape: { description: "ecrire, corriger, noter (textes retouchés), fabriquer ou supprimer", type: choice, options: ["ecrire", "corriger", "noter", "fabriquer", "supprimer"], default: "ecrire" }
+      message: { description: "Ta demande, en langage libre", required: false, default: "" }
+      reglages: { description: "Réglages en JSON (style, format, langue, sous_titres, duree, direct, film)", required: false, default: "{}" }
+permissions: { contents: read }
+env:
+  ID: ${{ inputs.id }}
+  MESSAGE: ${{ inputs.message }}
+  REGLAGES: ${{ inputs.reglages }}
+jobs:
+  realiser:                     # code du studio seulement, avec la clé Gemini
+    name: Réalisateur
+    if: inputs.etape != 'supprimer'
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    outputs: { code: "${{ steps.r.outputs.code || steps.s.outputs.code }}", direct: "${{ steps.v.outputs.direct }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - id: v
+        run: |
+          [[ "$ID" =~ ^[a-z][a-z0-9]{1,23}$ ]] || { echo "::error::Identifiant invalide"; exit 1; }
+          pip install -q numpy pillow; echo "direct=$(python3 -c "import json,os;print('oui' if json.loads(os.environ['REGLAGES'] or '{}').get('direct') else 'non')")" >> $GITHUB_OUTPUT
+          [[ "${{ inputs.etape }}" = ecrire || "${{ inputs.etape }}" = corriger ]] && npm i -g opencode-ai --silent || true
+      - name: Réaliser
+        id: r
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", ETAPE: "${{ inputs.etape }}" }
+        run: |
+          E=$ETAPE; [ $E = fabriquer ] && E=noter
+          set +e; python3 libre/realisateur.py $E "$ID"; R=$?
+          [ $R = 3 ] && { echo "secours=oui" >> $GITHUB_OUTPUT; exit 0; }; exit $R
+      - name: Réaliser avec l'IA de secours
+        id: s
+        if: steps.r.outputs.secours == 'oui'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/ll && cd /tmp/ll
+          URL=$(gh api 'repos/ggml-org/llama.cpp/releases?per_page=30' --jq '.[].assets[]|.name+" "+.browser_download_url' | grep -E 'bin-ubuntu(-[0-9.]+)?(-cpu)?-x64[.]' | head -1 | cut -d' ' -f2)
+          curl -sfL --retry 3 -o ll.pkg "$URL"; tar xzf ll.pkg 2>/dev/null || unzip -q ll.pkg
+          for k in 1 2 3 4 5; do curl -sfL --retry 3 -o m.gguf https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf && break; sleep $((k*40)); done
+          export LLAMA=$(find /tmp/ll -name llama-server | head -1) MODELE_LLM=/tmp/ll/m.gguf; cd "$GITHUB_WORKSPACE"; python3 libre/realisateur.py "${{ inputs.etape }}" "$ID"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ inputs.etape == 'fabriquer' && 'final' || 'projet' }}", path: "projets/${{ inputs.id }}" }
+  construire:                   # le développeur IA : ni clé, ni droit d'écriture
+    name: Construction
+    needs: realiser
+    if: needs.realiser.outputs.code == 'oui' && inputs.etape != 'fabriquer'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: projet, path: "projets/${{ inputs.id }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          bash libre/preparer.sh; npm i -g opencode-ai --silent; git config --global user.name dev; git config --global user.email dev@users.noreply.github.com
+          bash libre/construire.sh "$ID"
+      - uses: actions/upload-artifact@v4
+        with: { name: construit, path: "projets/${{ inputs.id }}" }
+  apercu:
+    name: Aperçu
+    needs: [realiser, construire]
+    if: ${{ !cancelled() && needs.realiser.result == 'success' && inputs.etape != 'fabriquer' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ needs.construire.result == 'success' && 'construit' || 'projet' }}", path: "projets/${{ inputs.id }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          bash libre/preparer.sh; cp "projets/$ID/film.json" /tmp/film.json
+          python libre/film.py apercu "$ID" || { python libre/construit.py "$ID" non; python libre/film.py apercu "$ID"; }
+      - uses: actions/upload-artifact@v4
+        with: { name: final, path: "projets/${{ inputs.id }}" }
+  presenter:
+    name: Présentation
+    needs: apercu
+    if: ${{ !cancelled() && needs.apercu.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions: { contents: write, pages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: final, path: /tmp/a/final }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash libre/ranger_film.sh "$ID" "Aperçu $ID"
+  voix:
+    name: Voix
+    needs: [realiser, apercu]
+    if: ${{ !cancelled() && needs.realiser.result == 'success' && (inputs.etape == 'fabriquer' || (needs.apercu.result == 'success' && needs.realiser.outputs.direct == 'oui')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: final, path: /tmp/p }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Voix habituelles
+        id: g
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          mkdir -p "projets/$ID"; cp /tmp/p/film.json "projets/$ID/"      # seulement le texte : le code du développeur IA ne voit jamais la clé
+          (cd /tmp/p; find decors -name '*.json' 2>/dev/null | while read x; do mkdir -p "$GITHUB_WORKSPACE/projets/$ID/decors"; cp "$x" "$GITHUB_WORKSPACE/projets/$ID/decors/"; : > "$GITHUB_WORKSPACE/projets/$ID/${x%.json}.js"; done)
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null; }
+          pip install -q numpy scipy soundfile faster-whisper pillow
+          set +e; python libre/voix_film.py gemini "$ID"; R=$?
+          [ $R = 3 ] && { echo "secours=oui" >> $GITHUB_OUTPUT; exit 0; }; exit $R
+      - if: steps.g.outputs.secours == 'oui'
+        uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: voix-secours-v1 }
+      - name: Voix de secours
+        if: steps.g.outputs.secours == 'oui'
+        run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q qwen-tts==0.1.1 faster-whisper
+          HF_HUB_DISABLE_XET=1 python libre/voix_film.py secours "$ID"
+      - run: python libre/voix_film.py ranger "$ID"; mkdir -p /tmp/v; cp -r "libre/work/film-$ID/voix" /tmp/v/; cp -r "projets/$ID/voix" /tmp/v/mp3
+      - uses: actions/upload-artifact@v4
+        with: { name: voix, path: /tmp/v/voix }
+      - uses: actions/upload-artifact@v4
+        with: { name: voixmp3, path: /tmp/v/mp3 }
+  images:
+    name: Images
+    needs: voix
+    if: ${{ !cancelled() && needs.voix.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { matrix: { part: [0, 1, 2, 3, 4, 5] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: final, path: "projets/${{ inputs.id }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: voix, path: "libre/work/film-${{ inputs.id }}/voix" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: bash libre/preparer.sh; bash libre/film.sh images "$ID" ${{ matrix.part }} 6
+      - uses: actions/upload-artifact@v4
+        with: { name: "seg${{ matrix.part }}", path: /tmp/seg }
+  montage:
+    name: Montage
+    needs: images
+    if: ${{ !cancelled() && needs.images.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions: { contents: write, pages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: final, path: "projets/${{ inputs.id }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: voix, path: "libre/work/film-${{ inputs.id }}/voix" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "seg*", path: /tmp/seg, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: final, path: /tmp/a/final }
+      - uses: actions/download-artifact@v4
+        with: { name: voixmp3, path: /tmp/a/voixmp3 }
+      - run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg >/dev/null; }
+          pip install -q numpy scipy soundfile pillow; bash libre/film.sh montage "$ID"; mkdir -p /tmp/a/video; cp out/$ID.mp4 out/$ID.jpg out/$ID.json /tmp/a/video/
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash libre/ranger_film.sh "$ID" "Vidéo $ID (atelier)"
+  supprimer:
+    name: Suppression
+    if: inputs.etape == 'supprimer'
+    runs-on: ubuntu-latest
+    permissions: { contents: write, pages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [[ "$ID" =~ ^[a-z][a-z0-9]{1,23}$ ]] || exit 1; git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          rm -rf "projets/$ID" "out/$ID.mp4" "out/$ID.jpg" "out/$ID.json"; python3 libre/index.py; git add -A out projets; git commit -qm "Vidéo $ID retirée"; git pull -q --rebase; git push -q; gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || true

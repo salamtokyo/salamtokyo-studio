@@ -1,0 +1,5 @@
+export default ({T,s,r,M,add,spot,params})=>{
+ const c=params.get('ecran')||'#F2C94C';s.background=new T.Color(c);r.toneMappingExposure=1.05;s.add(new T.HemisphereLight('#fff','#fff',2.2));
+ const m=new T.MeshBasicMaterial({color:c,toneMapped:false});s.background=new T.Color(c).convertLinearToSRGB().convertSRGBToLinear();const f=add(new T.PlaneGeometry(40,40),m,0,0,-4,false);f.rotation.x=-Math.PI/2;add(new T.PlaneGeometry(40,20),m,0,8,-7,false);
+ const k=new T.Color(c),h={};k.getHSL(h);const o=[];for(let i=0;i<9;i++){const q=new T.Color().setHSL((h.h+(i%3-1)*.06+1)%1,Math.min(1,h.s*.95),Math.max(.12,Math.min(.9,h.l+(i%2?.1:-.09)))),g=[new T.TorusGeometry(.42,.13,18,44),new T.SphereGeometry(.4,30,22),new T.CapsuleGeometry(.17,.62,10,22)][i%3];const x=add(g,M(q,{roughness:.5}),[-1.7,1.65,-1.35,1.9,-.55,.75,-2.1,2.2,.1][i],[2.9,3.2,1.0,1.4,3.7,4.2,4.3,.45,5][i],-5.2+.25*(i%3),false);o.push([x,x.position.y])}
+ return {anime(t){o.forEach(([x,y],i)=>{x.position.y=y+.12*Math.sin(t*.9+i*2);x.rotation.set(.4+t*.18+i,t*.25+i,0)})}}};

@@ -2,14 +2,30 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Salam Studio</title><meta name="robots" content="noindex"><meta name="theme-color" content="#FBF6EE"><meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Salam Studio"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="appli/icone.png"><link rel="icon" href="appli/icone.png"><link rel="stylesheet" href="appli/style.css?v=722b1658"></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="appli/icone.png"><link rel="icon" href="appli/icone.png"><link rel="stylesheet" href="appli/style.css?v=bd43cea1"></head>
 <body>
 <header><svg id="tete" viewBox="28 18 262 190" role="img" aria-label="Amira et Yusuf"></svg><p id="bulle" aria-live="polite">On va où aujourd'hui ?</p></header>
 <nav role="tablist"><button role="tab" id="t-creer" aria-controls="creer" aria-selected="true">Créer</button><button role="tab" id="t-videos" aria-controls="videos" aria-selected="false">Mes vidéos <span id="nb"></span></button></nav>
 <main>
 <section id="creer" role="tabpanel" aria-labelledby="t-creer">
  <div id="encours"></div>
+ <div class="modes" role="group" aria-label="Façon de créer"><button type="button" id="m-libre">Libre</button><button type="button" id="m-serie">Série</button></div>
+ <div id="p-libre">
+  <label class="titre" for="demande">Raconte la vidéo que tu veux</label>
+  <textarea id="demande" rows="9" maxlength="12000" placeholder="Écris comme tu me parles. Le sujet, comment ça commence, qui parle, dans quelle langue, l'ambiance, la fin… Tu peux aussi donner les répliques exactes."></textarea>
+  <p class="aide">Aucun sujet imposé. Ce que tu ne précises pas, le studio le choisit.</p>
+  <fieldset data-l="style"><legend>Style</legend><div class="choix styles"></div></fieldset>
+  <fieldset data-l="format"><legend>Format</legend><div class="choix"><button type="button" data-v="vertical">Vertical</button><button type="button" data-v="portrait">Portrait 4:5</button><button type="button" data-v="carre">Carré</button><button type="button" data-v="horizontal">Horizontal</button></div></fieldset>
+  <fieldset data-l="duree"><legend>Durée</legend><div class="choix"><button type="button" data-v="">Sans limite</button><button type="button" data-v="30">30 s</button><button type="button" data-v="60">1 min</button><button type="button" data-v="120">2 min</button><button type="button" data-v="180">3 min</button></div></fieldset>
+  <fieldset data-l="langue"><legend>Langue parlée</legend><div class="choix defile" id="langues"></div></fieldset>
+  <details><summary>Plus de réglages</summary>
+   <fieldset data-l="sous"><legend>Sous-titres</legend><div class="choix defile" id="sous"></div></fieldset>
+   <fieldset data-l="texte"><legend>Texte à l'image</legend><div class="choix"><button type="button" data-v="">Au choix</button><button type="button" data-v="boite">Encadré</button><button type="button" data-v="mots">Gros mots animés</button><button type="button" data-v="aucun">Aucun</button></div></fieldset>
+   <fieldset data-l="fin"><legend>Fin</legend><div class="choix"><button type="button" data-v="auto">Au choix</button><button type="button" data-v="halal">« Comment HALAL »</button><button type="button" data-v="">Rien</button></div></fieldset>
+   <label class="bascule"><input type="checkbox" id="direct"><span>Fabriquer tout de suite, sans aperçu</span></label></details>
+ </div>
+ <div id="p-serie" hidden>
  <label class="titre" for="idee">Tes idées, une par ligne</label>
  <textarea id="idee" rows="4" maxlength="2000" placeholder="Yusuf veut un purin, Amira lit l'étiquette&#10;Le chef de ramen avoue que tout est au porc"></textarea>
  <p class="aide" id="compte">Une ligne donne une vidéo. 5 au maximum d'un coup.</p>
@@ -22,14 +38,16 @@
  <details><summary>Plus de réglages</summary>
   <fieldset data-r="plat"><legend>Plat</legend><div class="choix defile" id="plats"></div></fieldset>
   <fieldset data-r="marchand"><legend>Marchand</legend><div class="choix defile" id="marchands"></div></fieldset></details>
+ </div>
  <div class="barre"><button id="lancer">Lancer</button><p id="estime"></p></div>
 </section>
 <section id="videos" role="tabpanel" aria-labelledby="t-videos" hidden><div id="liste"></div></section>
 </main>
 <dialog id="fiche"><button class="fermer" aria-label="Fermer">Fermer</button><div id="contenu"></div></dialog>
 <dialog id="relire"><button class="fermer" aria-label="Fermer">Fermer</button><div id="texte"></div></dialog>
+<dialog id="atelier"><button class="fermer" aria-label="Fermer">Fermer</button><div id="contenuA"></div></dialog>
 <dialog id="cle"><button class="fermer" aria-label="Fermer">Fermer</button><h2>Relie l'appli à GitHub</h2><p>À faire une seule fois sur ce téléphone. La clé reste ici et ne sert qu'à lancer des vidéos.</p>
  <ol><li><a id="creecle" target="_blank" rel="noopener">Ouvre GitHub</a>. Le nom et l'autorisation sont déjà remplis.</li><li>Dans <b>Repository access</b>, choisis <b>Only select repositories</b>, puis <b>salamtokyo-studio</b>.</li><li>Vérifie que <b>Actions</b> est sur <b>Read and write</b>, puis appuie sur <b>Generate token</b>.</li><li>Copie la clé et colle-la ici.</li></ol>
  <label for="jeton">Clé GitHub</label><input id="jeton" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"><p class="erreur" id="errcle" role="alert"></p><button id="garder">Relier l'appli</button><button id="oublier" class="lien" hidden>Retirer la clé de ce téléphone</button></dialog>
 <div id="toast" role="status"></div>
-<script src="appli/humeurs.js?v=722b1658"></script><script src="appli/appli.js?v=722b1658"></script></body></html>
+<script src="appli/humeurs.js?v=bd43cea1"></script><script src="appli/appli.js?v=bd43cea1"></script></body></html>
