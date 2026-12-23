@@ -59,6 +59,8 @@ jobs:
         with: { name: projet, path: "projets/${{ inputs.id }}" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - uses: actions/cache/restore@v4
+        with: { path: ~/outils, key: "outils-v2-${{ runner.os }}" }
       - run: |
           bash libre/preparer.sh; npm i -g opencode-ai --silent; git config --global user.name dev; git config --global user.email dev@users.noreply.github.com
           bash libre/construire.sh "$ID"
@@ -78,7 +80,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/cache@v4
-        with: { path: ~/outils, key: "outils-v1-${{ runner.os }}" }
+        with: { path: ~/outils, key: "outils-v2-${{ runner.os }}" }
       - run: |
           if [ "${{ needs.construire.result }}" = success ] && [ -f "projets/$ID/apercu/liste.json" ]; then echo "Aperçu déjà fait pendant la construction."; exit 0; fi
           bash libre/preparer.sh; cp "projets/$ID/film.json" /tmp/film.json
@@ -110,13 +112,15 @@ jobs:
         with: { name: final, path: /tmp/p }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - uses: actions/cache/restore@v4
+        with: { path: ~/outils, key: "outils-v2-${{ runner.os }}" }
       - name: Voix habituelles
         id: g
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", HF_HUB_DOWNLOAD_TIMEOUT: "30" }
         run: |
           mkdir -p "projets/$ID"; cp /tmp/p/film.json "projets/$ID/"      # seulement le texte : le code du développeur IA ne voit jamais la clé
           (cd /tmp/p; find decors -name '*.json' 2>/dev/null | while read x; do mkdir -p "$GITHUB_WORKSPACE/projets/$ID/decors"; cp "$x" "$GITHUB_WORKSPACE/projets/$ID/decors/"; : > "$GITHUB_WORKSPACE/projets/$ID/${x%.json}.js"; done)
-          command -v ffmpeg >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null; }
+          bash libre/paquets.sh
           pip install -q numpy scipy soundfile faster-whisper pillow
           set +e; timeout 900 python -u libre/voix_film.py gemini "$ID"; R=$?
           [ $R = 3 ] || [ $R = 124 ] && { echo "secours=oui" >> $GITHUB_OUTPUT; exit 0; }; exit $R
@@ -150,7 +154,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/cache@v4
-        with: { path: ~/outils, key: "outils-v1-${{ runner.os }}" }
+        with: { path: ~/outils, key: "outils-v2-${{ runner.os }}" }
       - run: bash libre/preparer.sh; bash libre/film.sh images "$ID" ${{ matrix.part }} 6
       - uses: actions/upload-artifact@v4
         with: { name: "seg${{ matrix.part }}", path: /tmp/seg }
@@ -172,8 +176,10 @@ jobs:
         with: { name: final, path: /tmp/a/final }
       - uses: actions/download-artifact@v4
         with: { name: voixmp3, path: /tmp/a/voixmp3 }
+      - uses: actions/cache/restore@v4
+        with: { path: ~/outils, key: "outils-v2-${{ runner.os }}" }
       - run: |
-          for k in 1 2 3; do command -v ffmpeg >/dev/null && fc-list | grep -qi "Noto Sans CJK" && break; sudo timeout 300 apt-get -qq update || true; sudo timeout 300 apt-get -qq install -y ffmpeg fonts-noto-cjk >/dev/null || true; done
+          bash libre/paquets.sh
           pip install -q numpy scipy soundfile pillow; bash libre/film.sh montage "$ID"; mkdir -p /tmp/a/video; cp out/$ID.mp4 out/$ID.jpg out/$ID.json /tmp/a/video/
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: bash libre/ranger_film.sh "$ID" "Vidéo $ID (atelier)"
