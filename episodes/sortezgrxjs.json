@@ -1,0 +1,153 @@
+{
+ "id": "sortezgrxjs",
+ "idee": "Fais en sorte que chaque ligne soit clairement dites",
+ "ecrit_par": "gemini-flash-latest",
+ "lieu": "ramen",
+ "plat": "ramen",
+ "accroche": "CHICKEN BETRAYAL|Hidden pork in the broth",
+ "carte": {
+  "type": "phrase",
+  "jp": [
+   "鶏白湯スープに",
+   "豚骨やみりんは",
+   "入っていますか？"
+  ],
+  "jp2": [
+   "ムスリムなので",
+   "豚肉とお酒は",
+   "食べられません"
+  ],
+  "en": "Does the chicken broth have pork or mirin?",
+  "en2": "I am Muslim, so I cannot consume pork or alcohol."
+ },
+ "repliques": [
+  {
+   "qui": "homme",
+   "texte": "うわ、この鶏白湯、コクがすごいな！",
+   "en": "Whoa, this chicken broth has incredible depth!",
+   "fr": "",
+   "ar": "",
+   "jeu": "delight",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Day 12. The lantern literally has a smiling chicken on it, Amira. That is a binding legal contract.",
+   "en": "",
+   "fr": "Jour 12. La lanterne affiche carrément un poulet souriant, Amira. C'est un contrat légal indiscutable.",
+   "ar": "اليوم الثاني عشر. الفانوس يحمل رسم دجاجة مبتسمة يا أميرة. هذا عقد قانوني ملزم تماماً.",
+   "jeu": "longing",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "Chicken ramen often blends pork bones for that exact depth, plus mirin and sake in the sauce.",
+   "en": "",
+   "fr": "Le ramen au poulet mélange souvent des os de porc pour ce goût, sans compter le mirin et le saké.",
+   "ar": "رامن الدجاج يخلط غالباً عظام الخنزير لهذا العمق تحديداً، بالإضافة إلى الميرين والساكي في الصلصة.",
+   "jeu": "friendly",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Why would a chicken invite a pig to its own soup? You are inventing conspiracies, Amira.",
+   "en": "",
+   "fr": "Pourquoi un poulet inviterait un porc dans sa propre soupe ? Tu inventes des complots, Amira.",
+   "ar": "لماذا تدعو دجاجة خنزيراً إلى حسائها الخاص؟ أنتِ تختلقين المؤامرات يا أميرة.",
+   "jeu": "skeptic",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "どうぞ。",
+   "en": "Here you go.",
+   "fr": "",
+   "ar": "",
+   "jeu": "smug",
+   "action": "carte",
+   "langue": "ja"
+  },
+  {
+   "qui": "vendeur",
+   "texte": "あ、鶏白湯も豚骨でダシを取っていて、タレにみりんとお酒が入ってますね。",
+   "en": "Ah, our chicken broth actually uses pork bones for stock, and the tare has mirin and sake.",
+   "fr": "",
+   "ar": "",
+   "jeu": "friendly",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "The chicken lied. The lantern lied. My entire reality is crumbling into tonkotsu betrayal.",
+   "en": "",
+   "fr": "Le poulet a menti. La lanterne a menti. Toute ma réalité s'effondre dans une trahison de tonkotsu.",
+   "ar": "الدجاجة كذبت. الفانوس كذب. واقعي بالكامل ينهار أمام خيانة التونكوتسو هذه.",
+   "jeu": "surprised",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "vendeur",
+   "texte": "あ、でも塩むすびなら、ご飯と塩だけで今すぐ握れますよ！",
+   "en": "Ah, but if you want plain salt onigiri, I can make some right now with just rice and salt!",
+   "fr": "",
+   "ar": "",
+   "jeu": "friendly",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "塩むすび、ふたつお願いします！",
+   "en": "Two salt onigiri, please!",
+   "fr": "",
+   "ar": "",
+   "jeu": "happy",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "vendeur",
+   "texte": "はーい！熱々をどうぞ！",
+   "en": "Coming right up! Here they are, piping hot!",
+   "fr": "",
+   "ar": "",
+   "jeu": "happy",
+   "action": "service",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Bismillah… perfectly salted carb therapy. The rice would never betray my trust.",
+   "en": "",
+   "fr": "Bismillah… thérapie de glucides parfaitement salée. Le riz ne trahira jamais ma confiance.",
+   "ar": "بسم الله… علاج بالنشويات مملح بإتقان. الأرز لن يخون ثقتي أبداً.",
+   "jeu": "delight",
+   "action": "mange",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "Trust the card, not the cartoon bird. Salam Tokyo keeps your dinner drama-free.",
+   "en": "",
+   "fr": "Fais confiance à la carte, pas au dessin d'oiseau. Salam Tokyo t'évite tout drame au dîner.",
+   "ar": "ثق بالبطاقة، لا برسم الطائر الكرتوني. سلام طوكيو يحفظ عشاءك من أي دراما.",
+   "jeu": "grin",
+   "action": "rien",
+   "langue": "en"
+  }
+ ],
+ "legende": "Would you trust a chicken lantern in Tokyo? 🍜",
+ "hashtags": [
+  "#halaljapan",
+  "#tokyofood",
+  "#halalramen"
+ ],
+ "duree": 60,
+ "jour": 12
+}
