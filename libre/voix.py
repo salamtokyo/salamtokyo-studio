@@ -35,13 +35,21 @@ def finit(y, q):
 def coupe(y, lignes):
     """Découpe une prise en répliques : choisit les silences qui donnent des durées proportionnelles aux textes."""
     segs = vox.segments(y, .3); n = len(lignes)
-    if len(segs) < n or len(segs) > 22: return None
+    if len(segs) < n: return None
     if len(segs) == n: return segs
-    poids = np.array([sum(2.2 if ord(c) > 0x2E80 else 1. if c.isalpha() else .4 for c in t) + 4 for t in lignes]); att = poids / poids.sum() * (segs[-1][1] - segs[0][0]); best = None
-    for c in itertools.combinations(range(1, len(segs)), n - 1):
-        b = [0, *c, len(segs)]; p = [(segs[b[i]][0], segs[b[i + 1] - 1][1]) for i in range(n)]; d = np.array([z - a for a, z in p]); e = (((d - att) / att) ** 2).sum() - .15 * sum(segs[k][0] - segs[k - 1][1] for k in c)
-        if best is None or e < best[0]: best = (e, p)
-    return best[1]
+    poids = np.array([sum(2.2 if ord(c) > 0x2E80 else 1. if c.isalpha() else .4 for c in t) + 4 for t in lignes]); att = poids / poids.sum() * (segs[-1][1] - segs[0][0]); m = len(segs)
+    C = {(0, 0): (0., None)}                          # programmation dynamique : (répliques placées, silences utilisés) -> meilleur coût
+    for i in range(1, n + 1):
+        for z in range(i, m - (n - i) + 1):
+            best = None
+            for x in range(i - 1, z):
+                if (i - 1, x) not in C: continue
+                d = segs[z - 1][1] - segs[x][0]; e = C[(i - 1, x)][0] + ((d - att[i - 1]) / att[i - 1]) ** 2 - (.15 * (segs[x][0] - segs[x - 1][1]) if x else 0)
+                if best is None or e < best[0]: best = (e, x)
+            if best: C[(i, z)] = best
+    p = []; z = m
+    for i in range(n, 0, -1): x = C[(i, z)][1]; p.append((segs[x][0], segs[z - 1][1])); z = x
+    return p[::-1]
 T0 = time.time(); EPUISES = set()
 def dis(texte, voix, f):
     """Un appel Gemini. Quota du jour épuisé : modèle suivant (mêmes voix). Quota par minute : on patiente. Au-delà de 7 minutes en tout : voix de secours."""

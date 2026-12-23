@@ -24,10 +24,15 @@ def main(mode, i):
     for v, (g, ref, desc) in VOIX.items(): voix.VOIX_GEMINI[v] = g; voix.QUI[v] = desc; voix.REF[v] = ref
     voix.VITESSE.update(jeune_homme=1.14, jeune_femme=1.1)
     ep = dict(repliques=[dict(qui=v, texte=p['texte'], langue=p['langue'], jeu=p.get('jeu')) for n, p, v in R]); t = d + '/prises'; shutil.rmtree(t, ignore_errors=True); os.makedirs(t + '/voix')
+    if mode == 'gemini':
+        import signal
+        def stop(*a): raise RuntimeError('trop long')
+        signal.signal(signal.SIGALRM, stop); signal.alarm(600)
     try: (voix.gemini if mode == 'gemini' else voix.secours)(ep, t)
     except Exception as e:
         if mode == 'secours': raise
         print('Gemini indisponible :', str(e)[:300])
+    if mode == 'gemini': signal.alarm(0)
     fait = 0
     for k, (n, p, v) in enumerate(R):                  # ce qui a réussi est gardé, le reste ira aux voix de secours
         if os.path.exists(f'{t}/voix/{k}.wav'): shutil.move(f'{t}/voix/{k}.wav', f'{d}/voix/{n}.wav'); open(f'{d}/voix/{n}.wav.ok', 'w').close(); fait += 1

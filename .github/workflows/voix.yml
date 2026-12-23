@@ -27,8 +27,8 @@ jobs:
           [[ "$ID" =~ ^[a-z][a-z0-9]{1,23}$ ]] || exit 1; mkdir -p episodes; cp "/tmp/ep/$ID.json" episodes/
           command -v ffmpeg >/dev/null && command -v sox >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg sox >/dev/null; }
           pip install -q numpy scipy soundfile faster-whisper
-          set +e; python libre/voix.py gemini "episodes/$ID.json" "libre/work/$ID"; R=$?
-          [ $R = 3 ] && { echo "secours=oui" >> $GITHUB_OUTPUT; echo "Quota Gemini épuisé : voix de secours." >> $GITHUB_STEP_SUMMARY; exit 0; }; exit $R
+          set +e; timeout 900 python -u libre/voix.py gemini "episodes/$ID.json" "libre/work/$ID"; R=$?
+          [ $R = 3 ] || [ $R = 124 ] && { echo "secours=oui" >> $GITHUB_OUTPUT; echo "Quota Gemini épuisé : voix de secours." >> $GITHUB_STEP_SUMMARY; exit 0; }; exit $R
       - if: steps.g.outputs.secours == 'oui'
         uses: actions/cache@v4
         with: { path: ~/.cache/huggingface, key: voix-secours-v1 }
