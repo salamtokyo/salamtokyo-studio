@@ -1,0 +1,153 @@
+{
+ "id": "ramenzgrwjd",
+ "idee": "Le chef de ramen avoue honnêtement que tout est au porc",
+ "ecrit_par": "gemini-3-flash-preview",
+ "lieu": "ramen",
+ "plat": "ramen",
+ "accroche": "PORK STEAM TRAP|The honest ramen chef",
+ "carte": {
+  "type": "phrase",
+  "jp": [
+   "このラーメンに",
+   "豚骨やラードは",
+   "入っていますか？"
+  ],
+  "jp2": [
+   "ムスリムなので、",
+   "豚由来のものは",
+   "食べられません。"
+  ],
+  "en": "Does this ramen contain pork bones or lard?",
+  "en2": "I'm Muslim, so I can't eat anything derived from pork."
+ },
+ "repliques": [
+  {
+   "qui": "homme",
+   "texte": "うまっ！この脂、たまんないわ！",
+   "en": "So good! This fat is irresistible!",
+   "fr": "",
+   "ar": "",
+   "jeu": "delight",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Day 11. This steam is a free facial from heaven. I am diving in, Amira.",
+   "en": "",
+   "fr": "Jour 11. Cette vapeur est un soin du visage gratuit qui sent le paradis. J'y vais, Amira.",
+   "ar": "اليوم الحادي عشر. هذا البخار هو علاج مجاني للوجه برائحة الجنة. سأبدأ الآن يا أميرة.",
+   "jeu": "longing",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "Stop. That steam is ninety percent pork lard and ten percent your imagination.",
+   "en": "",
+   "fr": "Arrête. Cette vapeur, c'est quatre-vingt-dix pour cent de saindoux et dix pour cent ton imagination.",
+   "ar": "توقف. هذا البخار عبارة عن تسعين بالمائة دهن خنزير وعشرة بالمائة خيالك.",
+   "jeu": "stern",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Look at the chef's face! He has the eyes of a man who only uses organic halal chicken.",
+   "en": "",
+   "fr": "Regarde la tête du chef ! Il a les yeux d'un homme qui n'utilise que du poulet halal bio.",
+   "ar": "انظر إلى وجه الطاهي! لديه عينا رجل لا يستخدم إلا الدجاج الحلال العضوي.",
+   "jeu": "grin",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "どうぞ。",
+   "en": "Here you go.",
+   "fr": "",
+   "ar": "",
+   "jeu": "smug",
+   "action": "carte",
+   "langue": "ja"
+  },
+  {
+   "qui": "vendeur",
+   "texte": "すみません、うちはスープも脂も全部豚ベースなんです。鶏は一切使っていません。",
+   "en": "Sorry, our soup and fat are all pork-based. We don't use chicken at all.",
+   "fr": "",
+   "ar": "",
+   "jeu": "friendly",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Everything? Even the salt ramen that looks as clear as pure spring water?",
+   "en": "",
+   "fr": "Tout ? Même le ramen au sel qui a l'air aussi clair que de l'eau de source ?",
+   "ar": "كل شيء؟ حتى رامن الملح الذي يبدو صافياً مثل مياه الينابيع؟",
+   "jeu": "worried",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "vendeur",
+   "texte": "はい。塩ラーメンも豚の脂が入っています。全部ダメですね、ごめんね。",
+   "en": "Yes. Even the salt ramen has pork lard. None of it is safe, sorry.",
+   "fr": "",
+   "ar": "",
+   "jeu": "neutral",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "My spiritual radar is clearly malfunctioning. My stomach is officially in mourning.",
+   "en": "",
+   "fr": "Mon radar spirituel est clairement en panne. Mon estomac est officiellement en deuil.",
+   "ar": "راداري الروحي معطل بشكل واضح. معدتي في حداد رسمي.",
+   "jeu": "jealous",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "No miracles today. But the guide lists a vegan ramen spot just two blocks away.",
+   "en": "",
+   "fr": "Pas de miracle aujourd'hui. Mais le guide liste un ramen végétalien à deux pâtés de maisons.",
+   "ar": "لا معجزات اليوم. لكن الدليل يذكر مطعم رامن نباتي على بعد مربعين سكنيين فقط.",
+   "jeu": "happy",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Two blocks? My legs are shaking from hunger, but lead the way!",
+   "en": "",
+   "fr": "Deux pâtés de maisons ? Mes jambes tremblent de faim, mais guide-moi !",
+   "ar": "مربعان سكنيان؟ ساقاي ترتجفان من الجوع، لكن أرشدي الطريق!",
+   "jeu": "laugh",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "Check the guide before you start smelling pork steam again.",
+   "en": "",
+   "fr": "Consulte le guide avant de recommencer à renifler de la vapeur de porc.",
+   "ar": "تحقق من الدليل قبل أن تبدأ في شم بخار الخنزير مرة أخرى.",
+   "jeu": "happy",
+   "action": "rien",
+   "langue": "en"
+  }
+ ],
+ "legende": "Would you trust your intuition or the card? 🍜",
+ "hashtags": [
+  "#halaljapan",
+  "#tokyofood",
+  "#ramen"
+ ],
+ "duree": 60,
+ "jour": 11
+}
