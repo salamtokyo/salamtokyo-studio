@@ -1,0 +1,153 @@
+{
+ "id": "essaie0n5lc7",
+ "idee": "Yusuf essaie de lire le japonais tout seul et se trompe de mot",
+ "ecrit_par": "toi",
+ "lieu": "quai",
+ "plat": "onigiri",
+ "accroche": "KANJI CONFUSION|The onigiri trap",
+ "carte": {
+  "type": "phrase",
+  "jp": [
+   "このおにぎりに",
+   "お肉は",
+   "入っていますか？"
+  ],
+  "jp2": [
+   "ムスリムなので、",
+   "豚肉やアルコールは",
+   "食べられません。"
+  ],
+  "en": "Does this onigiri contain meat?",
+  "en2": "I'm Muslim, so I can't eat pork or alcohol."
+ },
+ "repliques": [
+  {
+   "qui": "homme",
+   "texte": "駅のおにぎり、最高！やっぱり鮭だな。",
+   "en": "Train station onigiri is the best! Definitely salmon.",
+   "fr": "",
+   "ar": "",
+   "jeu": "delight",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Day 13. My stomach is vibrating more than the tracks. I need a rice triangle, Amira. Now.",
+   "en": "",
+   "fr": "Jour 13. Mon estomac vibre plus que les rails. J'ai besoin d'un triangle de riz, Amira. Maintenant.",
+   "ar": "اليوم 13. معدتي تهتز أكثر من السكك الحديدية. أحتاج إلى مثلث أرز يا أميرة. الآن.",
+   "jeu": "longing",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "See this? It's a fish with a little roof. That's 'tuna living in a house'. Very safe.",
+   "en": "",
+   "fr": "Tu vois ça ? C'est un poisson avec un petit toit. C'est un 'thon qui vit dans une maison'. Très sûr.",
+   "ar": "أترين هذا؟ إنه سمكة بسقف صغير. هذا يعني 'تونة تعيش في منزل'. آمن جداً.",
+   "jeu": "grin",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "Yusuf, that's the kanji for meat. It looks like a ribcage because that's exactly what it is.",
+   "en": "",
+   "fr": "Yusuf, c'est le kanji de la viande. On dirait une cage thoracique parce que c'est exactement ce que c'est.",
+   "ar": "يوسف، هذا كانجي اللحم. يبدو كأنه قفص صدري لأنه كذلك تماماً.",
+   "jeu": "skeptic",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "It's abstract art, Amira. Don't limit my cultural growth.",
+   "en": "",
+   "fr": "C'est de l'art abstrait, Amira. Ne limite pas mon épanouissement culturel.",
+   "ar": "إنه فن تجريدي يا أميرة. لا تقيدي تطوري الثقافي.",
+   "jeu": "smug",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "どうぞ。",
+   "en": "Here you go.",
+   "fr": "",
+   "ar": "",
+   "jeu": "friendly",
+   "action": "carte",
+   "langue": "ja"
+  },
+  {
+   "qui": "vendeur",
+   "texte": "あ、そちらは豚肉入りです。鮭ならお肉は入っていませんよ。",
+   "en": "Ah, that one has pork. The salmon one doesn't have meat.",
+   "fr": "",
+   "ar": "",
+   "jeu": "talk",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Wait. So the 'fish house' was actually a pig? Japanese is a horror movie.",
+   "en": "",
+   "fr": "Attends. Donc la 'maison du poisson' était en fait un porc ? Le japonais est un film d'horreur.",
+   "ar": "انتظري. هل كانت 'بيت السمكة' في الحقيقة خنزيراً؟ اللغة اليابانية فيلم رعب.",
+   "jeu": "surprised",
+   "action": "rien",
+   "langue": "en"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "鮭を二つください！",
+   "en": "Two salmon ones, please!",
+   "fr": "",
+   "ar": "",
+   "jeu": "happy",
+   "action": "rien",
+   "langue": "ja"
+  },
+  {
+   "qui": "vendeur",
+   "texte": "はい、鮭二つ。どうぞ！お手拭きも入れますね。",
+   "en": "Yes, two salmon. Here you go! I'll add a wet wipe too.",
+   "fr": "",
+   "ar": "",
+   "jeu": "happy",
+   "action": "service",
+   "langue": "ja"
+  },
+  {
+   "qui": "yusuf",
+   "texte": "Bismillah… okay, I prefer my fish homeless and legless anyway. Delicious.",
+   "en": "",
+   "fr": "Bismillah… ok, je préfère mon poisson sans abri et sans pattes de toute façon. Délicieux.",
+   "ar": "بسم الله... حسناً، أفضل سمكي بلا مأوى وبلا أرجل على أي حال. لذيذ.",
+   "jeu": "delight",
+   "action": "mange",
+   "langue": "en"
+  },
+  {
+   "qui": "amira",
+   "texte": "One card, zero pork-tuna incidents. Stop guessing and get the guide.",
+   "en": "",
+   "fr": "Une carte, zéro incident de thon-porc. Arrête de deviner et prends le guide.",
+   "ar": "بطاقة واحدة، ولا حوادث تونة بالخنزير. توقف عن التخمين واحصل على الدليل.",
+   "jeu": "happy",
+   "action": "rien",
+   "langue": "en"
+  }
+ ],
+ "legende": "Have you ever misread a Japanese label? 🍙",
+ "hashtags": [
+  "#halaljapan",
+  "#tokyo",
+  "#onigiri"
+ ],
+ "duree": 60,
+ "jour": 13
+}
