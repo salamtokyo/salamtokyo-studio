@@ -92,8 +92,11 @@ class Film:
         rang = k - next(n for n, x in enumerate(s.P) if x['scene'] == i)
         if not c: c = 'large' if rang == 0 or not p['texte'] or not p['qui'] or p['geste'] in ('entre', 'sort', 'danse', 'saute', 'court', 'marche') else ('gros' if (rang % 3) else 'moyen')
         if not q: return [lerp(x, y, u) for x, y in zip(a, b)]
-        x, y, z = s.pos(i, q); h = s.persos[q]['taille'] * .84; bas = 0 if s.large else .1
-        if c in ('gros', 'tres_gros', 'zoom'): d = {'gros': 2.75, 'tres_gros': 1.75, 'zoom': 3.4}[c] - (.2 * u if c != 'zoom' else 1.5 * E(u)); return [lerp(x, a[0], .18), h + bas, z + d, x, h + bas + (.03 if not s.large else -.2), z]
+        x, y, z = s.pos(i, q); h = s.persos[q]['taille'] * .84; bas = 0 if s.large else .1; o = [n for n in A if s.pos(i, n)[2] > z - .8]; H1 = max(s.persos[n]['taille'] for n in o); petit = H1 < 1.15; e1 = max(.5, min(1, s.persos[q]['taille'] / 1.5))
+        if petit:                                    # animaux, objets, enfants : la caméra descend et s'approche
+            X1 = [s.pos(i, n)[0] for n in o]; mx = sum(X1) / len(X1); bas *= e1; d1 = max((3.7 if not s.large else 3.1) * max(.42, H1 / 1.6), min(3.7, (max(X1) - min(X1) + .75) / (2 * math.tan(math.radians(20)) * s.W / s.H))); y1 = H1 * .84 + (.05 if not s.large else -.3 * d1 / 3.1) * 1.
+            if c in ('moyen', 'large'): d1 *= 1 if c == 'moyen' else 1.35 - .1 * u; return [lerp(mx, a[0], .2) + .06 * u, y1 + .22, z + d1, mx, y1, z]
+        if c in ('gros', 'tres_gros', 'zoom'): d = {'gros': 2.75, 'tres_gros': 1.75, 'zoom': 3.4}[c] * e1 - (.2 * u if c != 'zoom' else 1.5 * E(u)); return [lerp(x, a[0], .18), h + bas, z + d, x, h + bas + (.03 if not s.large else -.2), z]
         if c == 'moyen': o = [s.pos(i, n) for n in A if s.pos(i, n)[2] > z - .8]; mx = sum(n[0] for n in o) / len(o); return [lerp(mx, a[0], .3) + .1 * u, 1.45, z + (3.7 if not s.large else 3.1), mx, 1.42 if not s.large else 1.08, z]
         if c == 'plongee': return [a[0], 3.1, a[2] - .6 * u, a[3], .75 if not s.large else .55, a[5] + .6]
         if c == 'contre_plongee': return [lerp(x, a[0], .3), .35, z + 2.9 - .2 * u, x, h * .98, z]
