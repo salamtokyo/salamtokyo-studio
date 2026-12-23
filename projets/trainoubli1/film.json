@@ -1,0 +1,377 @@
+{
+ "titre": "Terminus Hiroshima",
+ "accroche": "YUSUF S'EST ENDORMI|Le réveil est brutal",
+ "style": "anime",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "fr",
+  "en"
+ ],
+ "couleur_fond": "#FFFFFF",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme",
+   "taille": 1.75,
+   "peau": "#D2B48C",
+   "cheveux": "#000000",
+   "coupe": "pics",
+   "barbe": "#000000",
+   "couvre": "kufi",
+   "couvre_couleur": "#FFFFFF"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme",
+   "taille": 1.6,
+   "peau": "#F5DEB3",
+   "cheveux": "#000000",
+   "coupe": "hijab",
+   "hijab": "#FFC0CB"
+  },
+  {
+   "id": "controleur",
+   "nom": "Ojiisan",
+   "modele": "humain",
+   "voix": "homme_pose",
+   "taille": 1.65,
+   "peau": "#F5DEB3",
+   "cheveux": "#FFFFFF",
+   "coupe": "court",
+   "couvre": "casquette",
+   "couvre_couleur": "#000080",
+   "lunettes": true
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "shinkansen",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche",
+     "jeu": "neutral",
+     "assis": true
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "fr",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "pense",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Mmmh... On est arrivés à Kyoto ?",
+     "langue": "fr",
+     "trad": {
+      "ja": "Kyōto ni taukidashita ka?"
+     },
+     "jeu": "surprised",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Attends... C'est quoi ce panneau ?",
+     "langue": "fr",
+     "trad": {
+      "ja": "Ano kanban wa nani?"
+     },
+     "jeu": "worried",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "HIROSHIMA",
+     "duree": 4,
+     "pause": 1,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "shinkansen",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche",
+     "jeu": "worried",
+     "assis": true
+    },
+    {
+     "id": "controleur",
+     "place": "centre",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "MONSIEUR ! Hiroshima ? C'est pas possible ! Je devais descendre avant !",
+     "langue": "fr",
+     "trad": {
+      "ja": "Sumimasen! Hiroshima? Kyōto de oriru hazu deshita!"
+     },
+     "jeu": "surprised",
+     "geste": "effraye",
+     "objet": "",
+     "vers": "controleur",
+     "autres": "",
+     "cadrage": "moyen",
+     "effet": "secousse",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "controleur",
+     "texte": "Okyaku-sama, koko wa shūten no Hiroshima desu. Kyōto wa zutto mae ni tōrisugimashita.",
+     "langue": "en",
+     "trad": {
+      "fr": "Cher client, nous sommes au terminus de Hiroshima. Kyoto est passé depuis longtemps."
+     },
+     "jeu": "neutral",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 6,
+     "pause": 1,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "shinkansen",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche",
+     "jeu": "worried",
+     "assis": true
+    },
+    {
+     "id": "controleur",
+     "place": "centre",
+     "jeu": "neutral",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "droite"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "Amira ? Réponds ! Je suis à Hiroshima ! Dis au monsieur que c'est pas ma faute !",
+     "langue": "fr",
+     "trad": {
+      "ja": "Amira? Hiroshima ni iru! Kare ni setsumei shite!"
+     },
+     "jeu": "worried",
+     "geste": "telephone",
+     "objet": "📱",
+     "vers": "",
+     "autres": "",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "telephone",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Il dit que tu as dormi comme un loir et que tu es à 300 kilomètres de ton lit.",
+     "langue": "fr",
+     "trad": {
+      "ja": "Kare wa anata ga爆睡 shite, 300km mo hanarete iru to itte iru wa yo."
+     },
+     "jeu": "smug",
+     "geste": "parle",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 6,
+     "pause": 2,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "shinkansen",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche",
+     "jeu": "surprised",
+     "assis": true
+    },
+    {
+     "id": "amira",
+     "place": "fond1",
+     "jeu": "smug",
+     "assis": false
+    },
+    {
+     "id": "controleur",
+     "place": "centre",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "Et arrête de crier au téléphone, je suis juste derrière toi.",
+     "langue": "fr",
+     "trad": {
+      "ja": "Denwa de sakebu no yamete. Sugasugu ushiro ni iru wa yo."
+     },
+     "jeu": "smug",
+     "geste": "entre",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Quoi ?! Mais... toi aussi tu as raté l'arrêt ?",
+     "langue": "fr",
+     "trad": {
+      "ja": "E?! Kimi mo norisugoshita no?"
+     },
+     "jeu": "surprised",
+     "geste": "pense",
+     "objet": "",
+     "vers": "amira",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 1,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Impossible de se réveiller avec tes ronflements. On va manger des Okonomiyaki ?",
+     "langue": "fr",
+     "trad": {
+      "ja": "Anata no ibiki de oki-rarenakatta wa. Okonomiyaki taberu?"
+     },
+     "jeu": "happy",
+     "geste": "parle",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "Yusuf vs Le Shinkansen : 0-1. 🚄😅",
+ "hashtags": [
+  "shinkansen",
+  "japon",
+  "humour",
+  "fail",
+  "hiroshima"
+ ],
+ "id": "trainoubli1",
+ "prompt": "Une vidéo dans le style animé. Yusuf s'endort dans le shinkansen et rate l'arrêt de Kyoto. Il se réveille à Hiroshima, panique totale. Un vieux contrôleur très calme lui répond en japonais, Amira traduit au téléphone en se moquant gentiment. À la fin on découvre qu'Amira dormait aussi, dans le siège derrière lui. Dialogues en français, le contrôleur en japonais. Ça doit être drôle, avec des silences gênants.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Une vidéo dans le style animé. Yusuf s'endort dans le shinkansen et rate l'arrêt de Kyoto. Il se réveille à Hiroshima, panique totale. Un vieux contrôleur très calme lui répond en japonais, Amira traduit au téléphone en se moquant gentiment. À la fin on découvre qu'Amira dormait aussi, dans le siège derrière lui. Dialogues en français, le contrôleur en japonais. Ça doit être drôle, avec des silences gênants.",
+   "t": "2026-12-23T18:09:03Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai réalisé ton film dans le style animé en format vertical. J'ai ajouté un décor détaillé pour le Shinkansen et créé un personnage de contrôleur japonais traditionnel. Le twist final montre bien Amira se levant juste derrière Yusuf.",
+   "t": "2026-12-23T18:09:03Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}

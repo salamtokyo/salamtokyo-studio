@@ -1,0 +1,21 @@
+{
+  "nom": "Shinkansen",
+  "description": "Intérieur d'un train à grande vitesse japonais : sièges bleus en rangées, tablettes rabattables, écran LED défilant au-dessus de la porte indiquant 'Hiroshima', larges fenêtres, porte-bagages supérieur, sol en moquette grise, ambiance lumineuse et propre.",
+  "ambiance": "konbini",
+  "interieur": true,
+  "sans_chaussures": false,
+  "places": {
+    "yusuf": [-0.62, 0, -0.15],
+    "amira": [0.62, 0, -0.15],
+    "controleur": [0.0, 0, -1.45],
+    "marchand": [0.0, 0, -1.45],
+    "client1": [-0.62, 0, -1.35],
+    "client2": [0.62, 0, -1.35],
+    "fond1": [-0.62, 0, -1.35],
+    "fond2": [0.62, 0, -1.35]
+  },
+  "large": [
+    [0.10, 1.5, 5.0, 0.10, 1.2, -1.0],
+    [0.08, 1.5, 4.6, 0.10, 1.2, -1.0]
+  ]
+}
