@@ -1,4 +1,6 @@
 {
+ "prompt": "Une vidéo dans le style animé. Yusuf s'endort dans le shinkansen et rate l'arrêt de Kyoto. Il se réveille à Hiroshima, panique totale. Un vieux contrôleur très calme lui répond en japonais, Amira traduit au téléphone en se moquant gentiment. À la fin on découvre qu'Amira dormait aussi, dans le siège derrière lui. Dialogues en français, le contrôleur en japonais. Ça doit être drôle, avec des silences gênants.",
+ "jour": null,
  "titre": "Terminus Hiroshima",
  "accroche": "YUSUF S'EST ENDORMI|Le réveil est brutal",
  "style": "anime",
@@ -9,31 +11,19 @@
   "en"
  ],
  "couleur_fond": "#FFFFFF",
- "voix_narration": "",
+ "voix_narration": "narrateur",
  "personnages": [
   {
    "id": "yusuf",
    "nom": "Yusuf",
    "modele": "yusuf",
-   "voix": "jeune_homme",
-   "taille": 1.75,
-   "peau": "#D2B48C",
-   "cheveux": "#000000",
-   "coupe": "pics",
-   "barbe": "#000000",
-   "couvre": "kufi",
-   "couvre_couleur": "#FFFFFF"
+   "voix": "jeune_homme"
   },
   {
    "id": "amira",
    "nom": "Amira",
    "modele": "amira",
-   "voix": "jeune_femme",
-   "taille": 1.6,
-   "peau": "#F5DEB3",
-   "cheveux": "#000000",
-   "coupe": "hijab",
-   "hijab": "#FFC0CB"
+   "voix": "jeune_femme"
   },
   {
    "id": "controleur",
@@ -87,7 +77,8 @@
      "texte": "Mmmh... On est arrivés à Kyoto ?",
      "langue": "fr",
      "trad": {
-      "ja": "Kyōto ni taukidashita ka?"
+      "en": "Mmmh... Have we arrived in Kyoto?",
+      "ja": "京都に到着しましたか？"
      },
      "jeu": "surprised",
      "geste": "hausse",
@@ -107,7 +98,8 @@
      "texte": "Attends... C'est quoi ce panneau ?",
      "langue": "fr",
      "trad": {
-      "ja": "Ano kanban wa nani?"
+      "en": "Wait... What's this sign?",
+      "ja": "待って… あの看板は何？"
      },
      "jeu": "worried",
      "geste": "pointe",
@@ -149,7 +141,8 @@
      "texte": "MONSIEUR ! Hiroshima ? C'est pas possible ! Je devais descendre avant !",
      "langue": "fr",
      "trad": {
-      "ja": "Sumimasen! Hiroshima? Kyōto de oriru hazu deshita!"
+      "en": "SIR! Hiroshima? That's not possible! I was supposed to get off before!",
+      "ja": "すみません！ 広島？ ありえない！ 前で降りるはずだったのに！"
      },
      "jeu": "surprised",
      "geste": "effraye",
@@ -166,10 +159,11 @@
     },
     {
      "qui": "controleur",
-     "texte": "Okyaku-sama, koko wa shūten no Hiroshima desu. Kyōto wa zutto mae ni tōrisugimashita.",
-     "langue": "en",
+     "texte": "お客様、ここは終点の広島です。京都はずっと前に通り過ぎました。",
+     "langue": "ja",
      "trad": {
-      "fr": "Cher client, nous sommes au terminus de Hiroshima. Kyoto est passé depuis longtemps."
+      "fr": "Cher client, nous sommes au terminus de Hiroshima. Kyoto est passé depuis longtemps.",
+      "en": "Dear customer, this is Hiroshima, the last stop. Kyoto was a long time ago."
      },
      "jeu": "neutral",
      "geste": "salue_bas",
@@ -181,7 +175,25 @@
      "son": "",
      "ecran": "",
      "duree": 6,
-     "pause": 1,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "",
+     "texte": "",
+     "langue": "fr",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "",
+     "objet": "",
+     "vers": "",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
      "prise": 0
     }
    ]
@@ -206,7 +218,9 @@
     },
     {
      "id": "amira",
-     "place": "droite"
+     "place": "droite",
+     "jeu": "neutral",
+     "assis": false
     }
    ],
    "plans": [
@@ -215,7 +229,8 @@
      "texte": "Amira ? Réponds ! Je suis à Hiroshima ! Dis au monsieur que c'est pas ma faute !",
      "langue": "fr",
      "trad": {
-      "ja": "Amira? Hiroshima ni iru! Kare ni setsumei shite!"
+      "en": "Amira? Answer! I'm in Hiroshima! Tell the gentleman it's not my fault!",
+      "ja": "アミラ？ 出て！ 広島にいるんだ！ 僕のせいじゃないって説明して！"
      },
      "jeu": "worried",
      "geste": "telephone",
@@ -235,7 +250,8 @@
      "texte": "Il dit que tu as dormi comme un loir et que tu es à 300 kilomètres de ton lit.",
      "langue": "fr",
      "trad": {
-      "ja": "Kare wa anata ga爆睡 shite, 300km mo hanarete iru to itte iru wa yo."
+      "en": "He says you slept like a log and you're 300 kilometers away from your bed.",
+      "ja": "彼は、あなたが爆睡して、家から300キロも離れてるって言ってるわよ。"
      },
      "jeu": "smug",
      "geste": "parle",
@@ -283,7 +299,8 @@
      "texte": "Et arrête de crier au téléphone, je suis juste derrière toi.",
      "langue": "fr",
      "trad": {
-      "ja": "Denwa de sakebu no yamete. Sugasugu ushiro ni iru wa yo."
+      "en": "And stop shouting on the phone, I'm right behind you.",
+      "ja": "電話で叫ぶのはやめて。すぐ後ろにいるんだから。"
      },
      "jeu": "smug",
      "geste": "entre",
@@ -303,7 +320,8 @@
      "texte": "Quoi ?! Mais... toi aussi tu as raté l'arrêt ?",
      "langue": "fr",
      "trad": {
-      "ja": "E?! Kimi mo norisugoshita no?"
+      "en": "What?! But... did you miss the stop too?",
+      "ja": "え？！ まさか… 君も乗り過ごしたの？"
      },
      "jeu": "surprised",
      "geste": "pense",
@@ -323,7 +341,8 @@
      "texte": "Impossible de se réveiller avec tes ronflements. On va manger des Okonomiyaki ?",
      "langue": "fr",
      "trad": {
-      "ja": "Anata no ibiki de oki-rarenakatta wa. Okonomiyaki taberu?"
+      "en": "Impossible to wake up with your snoring. Shall we eat some Okonomiyaki?",
+      "ja": "あなたのいびきのせいで起きられなかったわ。お好み焼き食べる？"
      },
      "jeu": "happy",
      "geste": "parle",
@@ -358,8 +377,6 @@
   "hiroshima"
  ],
  "id": "trainoubli1",
- "prompt": "Une vidéo dans le style animé. Yusuf s'endort dans le shinkansen et rate l'arrêt de Kyoto. Il se réveille à Hiroshima, panique totale. Un vieux contrôleur très calme lui répond en japonais, Amira traduit au téléphone en se moquant gentiment. À la fin on découvre qu'Amira dormait aussi, dans le siège derrière lui. Dialogues en français, le contrôleur en japonais. Ça doit être drôle, avec des silences gênants.",
- "jour": null,
  "discussion": [
   {
    "de": "toi",
@@ -370,6 +387,16 @@
    "de": "studio",
    "texte": "J'ai réalisé ton film dans le style animé en format vertical. J'ai ajouté un décor détaillé pour le Shinkansen et créé un personnage de contrôleur japonais traditionnel. Le twist final montre bien Amira se levant juste derrière Yusuf.",
    "t": "2026-12-23T18:09:03Z"
+  },
+  {
+   "de": "toi",
+   "texte": "Yusuf ne doit pas avoir de barbe ni de chapeau, il garde son look habituel. Le contrôleur doit parler en vrai japonais écrit en kanji. Et ajoute un long silence gênant de 3 secondes après la réponse du contrôleur, où Yusuf et lui se regardent.",
+   "t": "2026-12-23T18:36:32Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai retiré la barbe et le kufi de Yusuf pour son look habituel. Le contrôleur s'exprime désormais en japonais avec kanji et j'ai inséré un silence gênant de 3 secondes après sa réponse dans le Shinkansen.",
+   "t": "2026-12-23T18:36:32Z"
   }
  ],
  "ecrit_par": "gemini-3-flash-preview",
