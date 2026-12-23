@@ -153,10 +153,10 @@
     },
     {
      "qui": "straycat",
-     "texte": "Adopt a toaster? Kid, I can't even afford my own flea collars.",
+     "texte": "Adopt a toaster? Kid, I can't even afford my own flea collar.",
      "langue": "en",
      "trad": {
-      "fr": "Adopter un grille-pain ? Gamin, j'ai même pas de quoi me payer mes propres colliers anti-puces."
+      "fr": "Adopter un grille-pain ? Gamin, je n'ai même pas de quoi me payer un collier anti-puces."
      },
      "jeu": "surprised",
      "geste": "facepalm",
