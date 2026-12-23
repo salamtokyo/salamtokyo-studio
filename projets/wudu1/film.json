@@ -37,12 +37,7 @@
    "id": "amira",
    "nom": "Amira",
    "modele": "amira",
-   "voix": "jeune_femme",
-   "taille": 1.62,
-   "peau": "#E0AC69",
-   "coupe": "hijab",
-   "hijab": "#FFD1DC",
-   "robe": true
+   "voix": "jeune_femme"
   }
  ],
  "scenes": [
