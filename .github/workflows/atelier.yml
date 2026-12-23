@@ -77,6 +77,8 @@ jobs:
         with: { name: "${{ needs.construire.result == 'success' && 'construit' || 'projet' }}", path: "projets/${{ inputs.id }}" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with: { path: ~/outils, key: "outils-v1-${{ runner.os }}" }
       - run: |
           if [ "${{ needs.construire.result }}" = success ] && [ -f "projets/$ID/apercu/liste.json" ]; then echo "Aperçu déjà fait pendant la construction."; exit 0; fi
           bash libre/preparer.sh; cp "projets/$ID/film.json" /tmp/film.json
@@ -147,6 +149,8 @@ jobs:
         with: { name: voix, path: "libre/work/film-${{ inputs.id }}/voix" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with: { path: ~/outils, key: "outils-v1-${{ runner.os }}" }
       - run: bash libre/preparer.sh; bash libre/film.sh images "$ID" ${{ matrix.part }} 6
       - uses: actions/upload-artifact@v4
         with: { name: "seg${{ matrix.part }}", path: /tmp/seg }
