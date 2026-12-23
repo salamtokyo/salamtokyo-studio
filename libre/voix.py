@@ -16,6 +16,17 @@ def compris(y, attendu, langue):
         _W = WhisperModel('small', device='cpu', compute_type='int8')
     z = np.concatenate([np.zeros(4000), resample_poly(y, 2, 3), np.zeros(4000)]).astype('float32')
     return difflib.SequenceMatcher(None, net(' '.join(s.text for s in _W.transcribe(z, language=langue, condition_on_previous_text=False)[0])), net(attendu)).ratio()
+def fin_dite(y, attendu, langue):
+    """Vrai si la fin de la phrase est bien dite : 3 des 4 derniers mots sont entendus dans la fin de la prise."""
+    if langue == 'ja': return True
+    from scipy.signal import resample_poly
+    mots = lambda t: [m for m in re.sub(r"[^\w' ]", ' ', t.lower()).split() if m]
+    a = mots(attendu)[-4:]; h = mots(' '.join(s.text for s in _W.transcribe(np.concatenate([resample_poly(y, 2, 3), np.zeros(8000)]).astype('float32'), language=langue, condition_on_previous_text=False)[0]))[-7:]
+    return sum(any(difflib.SequenceMatcher(None, x, z).ratio() > .7 for z in h) for x in a) >= max(1, len(a) - 1)
+def bonne(y, r):
+    """Note d'une prise. Sous le seuil, il manque une partie du texte : on ne la garde jamais."""
+    c = compris(y, r['texte'], r['langue']); return c if fin_dite(y, r['texte'], r['langue']) else min(c, .5)
+SEUIL = {'ja': .4}
 def finit(y, q):
     y = vox.prep(np.asarray(y, float), VITESSE.get(q, 1.02), .14 if q in VITESSE else .3, .11 if q in VITESSE else .2, 0)
     a = np.abs(y); v = np.where(np.convolve(a, np.ones(480) / 480, 'same') > a.max() * .02)[0]; y = y[max(0, v[0] - 500):v[-1] + 1800] if len(v) else y
@@ -57,8 +68,12 @@ def gemini(ep, d):
             dis(tete + '\n\n'.join(f"[{JEU.get(r.get('jeu'), 'natural')}] {r['texte']}" for _, r in l), VOIX_GEMINI.get(q, 'Puck'), f); return vox.load(f)
         y = prise(l, f'{d}/voix/prise_{q}.wav'); s = coupe(y, [r['texte'] for _, r in l]) or [None] * len(l)
         for (i, r), k in zip(l, s):
-            z = y[max(0, int((k[0] - .05) * SR)):int((k[1] + .1) * SR)] if k else None; c = compris(z, r['texte'], r['langue']) if z is not None else 0
-            if c < (.6 if r['langue'] == 'en' else .3) and len(l) > 1: z = prise([(i, r)], f'{d}/voix/seule_{i}.wav'); c = compris(z, r['texte'], r['langue'])
+            seuil = SEUIL.get(r['langue'], .82); z = y[max(0, int((k[0] - .05) * SR)):int((k[1] + .15) * SR)] if k else None; c = bonne(z, r) if z is not None else 0
+            for essai in range(3):                       # phrase incomplète ou mal dite : on la redemande seule
+                if c >= seuil: break
+                print(f'{q:9}{c:.2f}  à refaire : {r["texte"]}', flush=True); z2 = prise([(i, r)], f'{d}/voix/seule_{i}.wav'); c2 = bonne(z2, r)
+                if c2 > c: z, c = z2, c2
+            if c < seuil: raise RuntimeError(f'phrase jamais dite en entier : {r["texte"]}')
             sf.write(f'{d}/voix/{i}.wav', finit(z, q), SR); print(f'{q:9}{c:.2f}  {r["texte"]}', flush=True)
 def telecharge(nom='Qwen/Qwen3-TTS-12Hz-1.7B-Base'):
     if os.environ.get('TTS_MODELE'): return os.environ['TTS_MODELE']
@@ -77,7 +92,7 @@ def secours(ep, d):
         att = len(net(t)) / 6.6 + .4 if ja else len(t.split()) / 2.7 + .4
         for k in range(4):
             torch.manual_seed(11 + i * 7 + k); w, sr = m.generate_voice_clone(text=t, language='Japanese' if ja else 'English', voice_clone_prompt=P[q], temperature=.85, max_new_tokens=int(12.5 * (2.5 + att * 2)))
-            y = np.asarray(w[0], float); c = compris(y, t, r['langue']) - .5 * abs(np.log(len(y) / sr / att))
+            y = np.asarray(w[0], float); c = bonne(y, r) - .5 * abs(np.log(len(y) / sr / att))
             if best is None or c > best[0]: best = (c, y)
             if c > (.45 if ja else .75): break
         sf.write(f'{d}/voix/{i}.wav', finit(best[1], q), SR); print(f'{q:9}{best[0]:.2f}  {t}', flush=True)
