@@ -1,0 +1,307 @@
+{
+ "titre": "L'énigme du lavabo",
+ "accroche": "WHY FEET IN THE SINK?|A gentle explanation",
+ "style": "3d",
+ "format": "horizontal",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en",
+  "fr"
+ ],
+ "couleur_fond": "#FFFFFF",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "hiroshi",
+   "nom": "Hiroshi",
+   "modele": "homme",
+   "voix": "jeune_homme",
+   "taille": 1.75,
+   "peau": "#FFDBAC",
+   "cheveux": "#000000",
+   "coupe": "court",
+   "lunettes": true
+  },
+  {
+   "id": "tanaka",
+   "nom": "Tanaka",
+   "modele": "homme",
+   "voix": "homme_pose",
+   "taille": 1.7,
+   "peau": "#FFDBAC",
+   "cheveux": "#333333",
+   "coupe": "cote"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme",
+   "taille": 1.62,
+   "peau": "#E0AC69",
+   "coupe": "hijab",
+   "hijab": "#FF69B4"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "bureaupause",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "",
+   "acteurs": [
+    {
+     "id": "hiroshi",
+     "place": "gauche",
+     "jeu": "surprised",
+     "assis": false
+    },
+    {
+     "id": "tanaka",
+     "place": "centre",
+     "jeu": "skeptic",
+     "assis": true
+    }
+   ],
+   "plans": [
+    {
+     "qui": "hiroshi",
+     "texte": "田中さん、今日駅の洗面所で、外国人が足を洗っているのを見たんです！びっくりしました。",
+     "langue": "ja",
+     "trad": {
+      "en": "Tanaka-san, today at the station sink, I saw a foreigner washing their feet! I was so surprised.",
+      "fr": "Tanaka-san, j'ai vu un étranger se laver les pieds dans le lavabo de la gare aujourd'hui ! J'ai été tellement surpris."
+     },
+     "jeu": "surprised",
+     "geste": "parle",
+     "objet": "",
+     "vers": "tanaka",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "tanaka",
+     "texte": "えっ、足？それは珍しいね。マナー違反かな、それとも何か理由があるのかな？",
+     "langue": "ja",
+     "trad": {
+      "en": "Eh, feet? That's unusual. Is it bad manners, or is there a reason?",
+      "fr": "Hein, les pieds ? C'est inhabituel. Est-ce un manque de savoir-vivre ou y a-t-il une raison ?"
+     },
+     "jeu": "skeptic",
+     "geste": "pense",
+     "objet": "",
+     "vers": "hiroshi",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "bureaupause",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "",
+   "acteurs": [
+    {
+     "id": "hiroshi",
+     "place": "gauche",
+     "jeu": "neutral",
+     "assis": false
+    },
+    {
+     "id": "tanaka",
+     "place": "centre",
+     "jeu": "neutral",
+     "assis": true
+    },
+    {
+     "id": "amira",
+     "place": "droite",
+     "jeu": "happy",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "お疲れ様です！それ、実は理由があるんですよ。ムスリムの「ウドゥ」というお清めなんです。",
+     "langue": "ja",
+     "trad": {
+      "en": "Hi everyone! Actually, there's a reason for that. It's a ritual cleansing called 'Wudu' for Muslims.",
+      "fr": "Salut tout le monde ! En fait, il y a une raison. C'est une ablution rituelle appelée 'Wudu' pour les musulmans."
+     },
+     "jeu": "happy",
+     "geste": "entre",
+     "objet": "☕",
+     "vers": "hiroshi",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pas",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "お祈りの前に、神様とお話しするために体を綺麗にするんです。足もその一部なんですよ。",
+     "langue": "ja",
+     "trad": {
+      "en": "Before prayer, we clean ourselves to talk to God. Feet are part of that process.",
+      "fr": "Avant la prière, nous nous purifions pour parler à Dieu. Les pieds font partie de ce processus."
+     },
+     "jeu": "friendly",
+     "geste": "parle",
+     "objet": "",
+     "vers": "tanaka",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "hiroshi",
+     "texte": "なるほど！マナーが悪いわけじゃなくて、神聖な準備だったんですね。でも、ちょっと驚きますよね。",
+     "langue": "ja",
+     "trad": {
+      "en": "I see! It wasn't bad manners, it was a sacred preparation. But it's a bit surprising.",
+      "fr": "Je vois ! Ce n'était pas de l'impolitesse, c'était une préparation sacrée. Mais c'est un peu surprenant."
+     },
+     "jeu": "surprised",
+     "geste": "pense",
+     "objet": "",
+     "vers": "amira",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "そうですよね（笑）。もし見かけたら、そっと見守ってくれるだけで嬉しいです。",
+     "langue": "ja",
+     "trad": {
+      "en": "True (laughs). If you see it, just a gentle smile or watching over us quietly is appreciated.",
+      "fr": "C'est vrai (rires). Si vous le voyez, un simple sourire ou nous laisser faire tranquillement est apprécié."
+     },
+     "jeu": "laugh",
+     "geste": "rit",
+     "objet": "",
+     "vers": "hiroshi",
+     "autres": "happy",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "「お疲れ様です」と笑顔で声をかけてくれたら、最高に親切な対応ですよ！",
+     "langue": "ja",
+     "trad": {
+      "en": "Saying 'Otsukaresama' with a smile would be the ultimate kindness!",
+      "fr": "Dire 'Otsukaresama' avec un sourire serait le comble de la gentillesse !"
+     },
+     "jeu": "happy",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "hiroshi",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "tanaka",
+     "texte": "日本の習慣とは違うけど、理由を知れば安心だね。次からは笑顔でいよう。",
+     "langue": "ja",
+     "trad": {
+      "en": "It's different from Japanese customs, but knowing the reason is reassuring. I'll smile next time.",
+      "fr": "C'est différent des coutumes japonaises, mais connaître la raison est rassurant. Je sourirai la prochaine fois."
+     },
+     "jeu": "friendly",
+     "geste": "salue",
+     "objet": "",
+     "vers": "amira",
+     "autres": "happy",
+     "cadrage": "large",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "phrase",
+  "jp": [
+   "足洗いの理由は",
+   "お祈りのための",
+   "大切なお清めです"
+  ],
+  "jp2": [
+   "笑顔で見守って",
+   "いただけると",
+   "嬉しいです！"
+  ],
+  "en": "Washing feet is a sacred ritual for prayer.",
+  "en2": "A kind smile is the best reaction!"
+ },
+ "fin": "Arigato!",
+ "legende": "Understanding 'Wudu' in Japan: Why tourists wash their feet and how to react with kindness. 🕌🇯🇵",
+ "hashtags": [
+  "JapanTravel",
+  "IslamInJapan",
+  "Wudu",
+  "CultureGap",
+  "Kindness"
+ ],
+ "id": "wudu1",
+ "prompt": "Explique en japonais, avec sous-titres anglais, à des Japonais curieux pourquoi des touristes musulmans se lavent les pieds dans un lavabo public avant la prière, et comment réagir avec gentillesse. Ton doux et drôle, deux collègues de bureau japonais qui discutent, puis Amira arrive et répond. Pas de limite de temps, prends ton temps.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Explique en japonais, avec sous-titres anglais, à des Japonais curieux pourquoi des touristes musulmans se lavent les pieds dans un lavabo public avant la prière, et comment réagir avec gentillesse. Ton doux et drôle, deux collègues de bureau japonais qui discutent, puis Amira arrive et répond. Pas de limite de temps, prends ton temps.",
+   "t": "2026-12-23T18:08:59Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai créé une scène dans une salle de pause de bureau entre deux collègues japonais intrigués, avant qu'Amira n'intervienne pour expliquer le 'Wudu' avec douceur et humour. Le film est en japonais sous-titré en anglais, au format horizontal.",
+   "t": "2026-12-23T18:08:59Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}

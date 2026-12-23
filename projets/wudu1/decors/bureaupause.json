@@ -1,0 +1,52 @@
+{
+ "nom": "Salle de pause",
+ "description": "Salle de pause de bureau japonais moderne : distributeur de boissons, petite table ronde, chaises design, fenêtre donnant sur des gratte-ciels, plante verte, machine à café, poubelles de tri sélectif, calendrier mural.",
+ "plats": [],
+ "ambiance": "konbini",
+ "interieur": true,
+ "places": {
+  "yusuf": [
+   -0.42,
+   0,
+   0.0
+  ],
+  "amira": [
+   0.3,
+   0,
+   -0.15
+  ],
+  "marchand": [
+   1.02,
+   0,
+   -1.75
+  ],
+  "client1": [
+   -1.15,
+   0,
+   -2.3
+  ],
+  "client2": [
+   1.0,
+   0,
+   -2.6
+  ]
+ },
+ "large": [
+  [
+   0.12,
+   1.55,
+   5.0,
+   0.12,
+   1.25,
+   -1.0
+  ],
+  [
+   0.08,
+   1.5,
+   4.6,
+   0.12,
+   1.25,
+   -1.0
+  ]
+ ]
+}
