@@ -1,0 +1,416 @@
+{
+ "prompt": "Le chef de ramen avoue honnêtement que tout est au porc",
+ "jour": 11,
+ "titre": "RAMEN HONESTY",
+ "accroche": "RAMEN HONESTY|All broth has pork bones",
+ "style": "semi3d",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en",
+  "fr",
+  "ar"
+ ],
+ "original": true,
+ "couleur_fond": "",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme"
+  },
+  {
+   "id": "homme",
+   "nom": "Homme",
+   "modele": "homme",
+   "voix": "homme_energique",
+   "taille": 1.7,
+   "coupe": "court"
+  },
+  {
+   "id": "vendeur",
+   "nom": "Vendeur",
+   "modele": "vendeur",
+   "voix": "homme_pose",
+   "taille": 1.7
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "ramen",
+   "moment": "soir",
+   "particules": "",
+   "ambiance": "cuisine",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche",
+     "jeu": "neutral",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "centre",
+     "jeu": "neutral",
+     "assis": false
+    },
+    {
+     "id": "homme",
+     "place": "fond1",
+     "jeu": "neutral",
+     "assis": true
+    },
+    {
+     "id": "vendeur",
+     "place": "comptoir",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "homme",
+     "texte": "うわ、この濃厚スープ、たまらん！",
+     "langue": "ja",
+     "trad": {
+      "en": "Whoa, this rich soup is unreal!"
+     },
+     "jeu": "delight",
+     "geste": "mange",
+     "objet": "ramen",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "croc",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Day 11. That man is speaking directly to my soul, Amira. I can smell pure happiness from here.",
+     "langue": "en",
+     "trad": {
+      "fr": "Jour 11. Cet homme parle directement à mon âme, Amira. Je sens le pur bonheur d'ici.",
+      "ar": "اليوم 11. هذا الرجل يخاطب روحي مباشرة يا أميرة. أستطيع شم رائحة السعادة من هنا."
+     },
+     "jeu": "longing",
+     "geste": "parle",
+     "objet": "",
+     "vers": "amira",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 7,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "That smell is boiled pork bones. Traditional ramen broth simmers with lard for twelve hours.",
+     "langue": "en",
+     "trad": {
+      "fr": "Cette odeur, ce sont des os de porc bouillis. Le bouillon traditionnel mijote avec du saindoux pendant douze heures.",
+      "ar": "تلك الرائحة هي عظام خنزير مغلية. المرق التقليدي يغلي مع شحم الخنزير لاثنتي عشرة ساعة."
+     },
+     "jeu": "friendly",
+     "geste": "parle",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 8,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "I will just ask for the vegetarian noodles! Water, wheat, and dreams. Nothing porky about wheat.",
+     "langue": "en",
+     "trad": {
+      "fr": "Je vais juste demander les nouilles végétariennes ! De l'eau, du blé et des rêves. Rien de porcin là-dedans.",
+      "ar": "سأطلب المعكرونة النباتية فقط! ماء وقمح وأحلام. لا علاقة للقمح بالخنزير."
+     },
+     "jeu": "skeptic",
+     "geste": "parle",
+     "objet": "",
+     "vers": "amira",
+     "autres": "smug",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 7,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "どうぞ。",
+     "langue": "ja",
+     "trad": {
+      "en": "Here you go."
+     },
+     "jeu": "smug",
+     "geste": "montre",
+     "objet": "carte",
+     "vers": "vendeur",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "vendeur",
+     "texte": "あー、うちは全メニューのスープに豚骨とラードを使っているんです。",
+     "langue": "ja",
+     "trad": {
+      "en": "Ah, every single soup on our menu uses pork bones and lard."
+     },
+     "jeu": "neutral",
+     "geste": "parle",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "worried",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Wait, even the simple soy sauce one? With the cute little seaweed sheet?",
+     "langue": "en",
+     "trad": {
+      "fr": "Attends, même celui à la sauce soja ? Avec la mignonne petite feuille d'algue ?",
+      "ar": "مهلاً، حتى البسيط بصلصة الصويا؟ مع ورقة الأعشاب البحرية اللطيفة؟"
+     },
+     "jeu": "worried",
+     "geste": "parle",
+     "objet": "",
+     "vers": "vendeur",
+     "autres": "friendly",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "vendeur",
+     "texte": "はい、醤油ダレにも豚エキスとみりんが入ってます。ごめんなさいね！",
+     "langue": "ja",
+     "trad": {
+      "en": "Yes, even the soy sauce base has pork extract and mirin. Truly sorry!"
+     },
+     "jeu": "friendly",
+     "geste": "parle",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "The seaweed lied to me. But I respect a chef who tells the bitter truth.",
+     "langue": "en",
+     "trad": {
+      "fr": "L'algue m'a menti. Mais je respecte un chef qui dit la vérité crue.",
+      "ar": "لقد كذبت علي الأعشاب البحرية. لكني أحترم الطاهي الذي يقول الحقيقة الصادقة."
+     },
+     "jeu": "surprised",
+     "geste": "parle",
+     "objet": "",
+     "vers": "amira",
+     "autres": "smug",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Honest chefs save our stomachs. And the guide has an actual halal-certified shop five minutes away.",
+     "langue": "en",
+     "trad": {
+      "fr": "Les chefs honnêtes sauvent nos estomacs. Et le guide a une vraie adresse certifiée halal à cinq minutes.",
+      "ar": "الطهاة الصادقون ينقذون بطوننا. والدليل يحتوي على مطعم معتمد حلال على بعد خمس دقائق."
+     },
+     "jeu": "smug",
+     "geste": "parle",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "longing",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 7,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Five minutes? If we don't start walking right now, I will eat this wooden counter.",
+     "langue": "en",
+     "trad": {
+      "fr": "Cinq minutes ? Si on ne commence pas à marcher maintenant, je vais manger ce comptoir en bois.",
+      "ar": "خمس دقائق؟ إن لم نبدأ بالمشي الآن، سآكل هذه المنضدة الخشبية."
+     },
+     "jeu": "longing",
+     "geste": "parle",
+     "objet": "",
+     "vers": "amira",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Check the Salam Tokyo guide to spot real halal ramen before your hunger takes over.",
+     "langue": "en",
+     "trad": {
+      "fr": "Regarde le guide Salam Tokyo pour repérer les vrais ramen halal avant que la faim ne prenne le dessus.",
+      "ar": "تحقق من دليل سلام طوكيو لتجد الرامن الحلال الحقيقي قبل أن يسيطر الجوع عليك."
+     },
+     "jeu": "happy",
+     "geste": "parle",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 7,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Want the guide?",
+     "langue": "en",
+     "trad": {
+      "fr": "Vous voulez le guide ?",
+      "ar": "هل تريد الدليل؟"
+     },
+     "jeu": "happy",
+     "geste": "parle",
+     "objet": "",
+     "vers": "",
+     "autres": "happy",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Get yours at salamtokyo.com!",
+     "langue": "en",
+     "trad": {
+      "fr": "Obtenez le vôtre sur salamtokyo.com !",
+      "ar": "احصل على نسختك من salamtokyo.com!"
+     },
+     "jeu": "happy",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "SALAMTOKYO.COM",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "phrase",
+  "jp": [
+   "豚肉やみりんを",
+   "使っていない",
+   "ラーメンは",
+   "ありますか？"
+  ],
+  "jp2": [
+   "ムスリムなので、",
+   "豚やアルコールは",
+   "食べられません。"
+  ],
+  "en": "Do you have ramen without pork or mirin?",
+  "en2": "I'm Muslim, so I cannot consume pork or alcohol."
+ },
+ "fin": "halal",
+ "legende": "Would you have guessed even the soy ramen had pork? 🍜 Get your guide at salamtokyo.com",
+ "hashtags": [
+  "#halaljapan",
+  "#tokyofood",
+  "#halalramen",
+  "#salamtokyo"
+ ],
+ "id": "ramenz79l8k",
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Le chef de ramen avoue honnêtement que tout est au porc",
+   "t": "2026-12-23T21:00:58Z"
+  },
+  {
+   "de": "toi",
+   "texte": "Ajouter la fin de la vidéo classique : want the guide ? Get yours at salamtokyo.com \nEtc etc",
+   "t": "2026-12-23T21:00:58Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai ajouté la fin classique avec Yusuf et Amira pour l'appel à l'action vers le site salamtokyo.com, tout en conservant l'intégralité de tes répliques précédentes.",
+   "t": "2026-12-23T21:00:58Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}
