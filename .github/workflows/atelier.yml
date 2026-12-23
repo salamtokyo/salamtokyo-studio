@@ -169,7 +169,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: voixmp3, path: /tmp/a/voixmp3 }
       - run: |
-          command -v ffmpeg >/dev/null || { sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg >/dev/null; }
+          for k in 1 2 3; do command -v ffmpeg >/dev/null && fc-list | grep -qi "Noto Sans CJK" && break; sudo timeout 300 apt-get -qq update || true; sudo timeout 300 apt-get -qq install -y ffmpeg fonts-noto-cjk >/dev/null || true; done
           pip install -q numpy scipy soundfile pillow; bash libre/film.sh montage "$ID"; mkdir -p /tmp/a/video; cp out/$ID.mp4 out/$ID.jpg out/$ID.json /tmp/a/video/
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: bash libre/ranger_film.sh "$ID" "Vidéo $ID (atelier)"
