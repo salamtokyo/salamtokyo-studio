@@ -1,0 +1,210 @@
+{
+ "titre": "Scrap Metal and Fur",
+ "accroche": "TOKYO NIGHTS|The Stray and the Machine",
+ "style": "argile",
+ "format": "carre",
+ "style_texte": "boite",
+ "sous_titres": [
+  "fr"
+ ],
+ "original": false,
+ "couleur_fond": "",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "straycat",
+   "nom": "Stray Cat",
+   "modele": "chat",
+   "change": true,
+   "voix": "grave",
+   "taille": 0.4,
+   "peau": "#555555"
+  },
+  {
+   "id": "robotunit",
+   "nom": "Delivery Bot",
+   "modele": "robot",
+   "change": true,
+   "voix": "aigue",
+   "taille": 0.5,
+   "peau": "#FFFFFF"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "ruenuit",
+   "moment": "nuit",
+   "particules": "pluie",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "straycat",
+     "place": "gauche",
+     "jeu": "smug",
+     "assis": true
+    },
+    {
+     "id": "robotunit",
+     "place": "droite",
+     "jeu": "worried",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "straycat",
+     "texte": "Hey, shiny box. Tokyo doesn't have a map for lost souls, especially ones made of plastic.",
+     "langue": "en",
+     "trad": {
+      "fr": "Hé, boîte brillante. Tokyo n'a pas de carte pour les âmes perdues, surtout celles en plastique."
+     },
+     "jeu": "smug",
+     "geste": "parle",
+     "objet": "",
+     "vers": "robotunit",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pluie",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "robotunit",
+     "texte": "Signal lost. Recalculating... Purpose not found in current database.",
+     "langue": "en",
+     "trad": {
+      "fr": "Signal perdu. Recalcul... But non trouvé dans la base de données."
+     },
+     "jeu": "worried",
+     "geste": "refuse",
+     "objet": "",
+     "vers": "straycat",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "secousse",
+     "son": "ding",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "straycat",
+     "texte": "Here's a tip: dreams rust faster than your cheap circuits in this rain. Stop searching for an address.",
+     "langue": "en",
+     "trad": {
+      "fr": "Un conseil : les rêves rouillent plus vite que tes circuits bas de gamme sous cette pluie. Arrête de chercher une adresse."
+     },
+     "jeu": "skeptic",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "robotunit",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "straycat",
+     "texte": "The only real destination in this city is the recycling bin, eventually. At least I get to keep my whiskers.",
+     "langue": "en",
+     "trad": {
+      "fr": "La seule vraie destination ici, c'est la benne de recyclage, tôt ou tard. Au moins, je garde mes moustaches."
+     },
+     "jeu": "grin",
+     "geste": "parle",
+     "objet": "",
+     "vers": "robotunit",
+     "autres": "neutral",
+     "cadrage": "tres_gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 6,
+     "pause": 1,
+     "prise": 0
+    },
+    {
+     "qui": "robotunit",
+     "texte": "You possess advanced survival logic. Will you adopt me, organic entity?",
+     "langue": "en",
+     "trad": {
+      "fr": "Tu possèdes une logique de survie avancée. Veux-tu m'adopter, entité organique ?"
+     },
+     "jeu": "longing",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "straycat",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "straycat",
+     "texte": "Adopt a toaster? Kid, I can't even afford my own flea collars.",
+     "langue": "en",
+     "trad": {
+      "fr": "Adopter un grille-pain ? Gamin, j'ai même pas de quoi me payer mes propres colliers anti-puces."
+     },
+     "jeu": "surprised",
+     "geste": "facepalm",
+     "objet": "",
+     "vers": "robotunit",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "The End... of Battery.",
+ "legende": "A sarcastic cat meets a lost robot in Tokyo. Claymation style.",
+ "hashtags": [
+  "claymation",
+  "tokyo",
+  "robot",
+  "catlife",
+  "sarcasm"
+ ],
+ "id": "testcarre1",
+ "prompt": "Un chat errant de Tokyo donne des conseils de vie très sarcastiques à un robot livreur perdu sous la pluie, la nuit. Le robot finit par demander au chat s'il veut l'adopter. En anglais.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Un chat errant de Tokyo donne des conseils de vie très sarcastiques à un robot livreur perdu sous la pluie, la nuit. Le robot finit par demander au chat s'il veut l'adopter. En anglais.",
+   "t": "2026-12-23T19:00:17Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai réalisé une scène en pâte à modeler (argile) mettant en scène un chat de gouttière blasé et un petit robot livreur sous la pluie de Tokyo. Le chat utilise un ton cynique avant que le robot ne lui demande de l'adopter.",
+   "t": "2026-12-23T19:00:17Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}
