@@ -3,7 +3,7 @@
 set -e; cd "$(dirname "$0")/.."; I=$2; D=libre/work/film-$I; python libre/film.py prepare "$I"; F=$(python -c "import json;print(round(json.load(open('$D/chrono.json'))['duree']*30))")
 if [ $1 = images ]; then
   K=$3; N=$4; Q=$(( (F+N-1)/N )); A=$((K*Q)); Z=$(( (K+1)*Q < F ? (K+1)*Q : F )); P=$(nproc); S=$(( (Z-A+P-1)/P )); mkdir -p /tmp/seg; rm -rf $D/img; echo "== images $A à $Z sur $F"; [ $A -lt $F ] || { touch /tmp/seg/vide; exit 0; }
-  for p in $(seq 0 $((P-1))); do a=$((A+p*S)); z=$((a+S < Z ? a+S : Z)); [ $a -lt $Z ] && python libre/film.py images "$I" $a $z & done; wait
+  for p in $(seq 0 $((P-1))); do a=$((A+p*S)); z=$((a+S < Z ? a+S : Z)); [ $a -lt $Z ] && { for e in 1 2 3; do timeout $((600+(z-a)*9)) python libre/film.py images "$I" $a $z && break; echo "nouvel essai $a-$z"; done; } & done; wait
   [ "$(ls $D/img | wc -l)" -eq $((Z-A)) ] || { echo "::error::Il manque des images"; exit 1; }
   ffmpeg -loglevel error -y -framerate 30 -start_number $A -i "$D/img/f%05d.jpg" -c:v libx264 -preset veryfast -crf 13 -pix_fmt yuv420p "/tmp/seg/s$K.mp4"
 else

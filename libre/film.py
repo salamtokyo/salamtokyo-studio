@@ -280,4 +280,4 @@ if __name__ == '__main__':
         f, m = repare(lit(sys.argv[2])); d = travail(sys.argv[2]); os.makedirs(d, exist_ok=True)
         if m: raise SystemExit('::error::' + ' ; '.join(m))
         carte.fais(f, d + '/carte.png'); film_son.main(f, d); json.dump(f, open(d + '/film.json', 'w'), ensure_ascii=False)
-    else: d = travail(sys.argv[2]); f = json.load(open(d + '/film.json')); tl = json.load(open(d + '/chrono.json')); n = int(round(tl['duree'] * FPS)); asyncio.run(rendre(f, tl, d, d + '/img', range(int(sys.argv[3]), min(n, int(sys.argv[4])))))
+    else: d = travail(sys.argv[2]); f = json.load(open(d + '/film.json')); tl = json.load(open(d + '/chrono.json')); n = int(round(tl['duree'] * FPS)); asyncio.run(rendre(f, tl, d, d + '/img', [k for k in range(int(sys.argv[3]), min(n, int(sys.argv[4]))) if not os.path.exists(f'{d}/img/f{k:05d}.jpg')]))
