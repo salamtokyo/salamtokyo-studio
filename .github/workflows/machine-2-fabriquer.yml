@@ -16,6 +16,11 @@ jobs:
       LLM_MODEL: ${{ secrets.LLM_MODEL }}
     steps:
       - uses: actions/checkout@v4
+      - name: Réécrire les scripts manqués
+        run: |
+          python machine/reessayer.py
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          git add machine episodes; git commit -m "Machine : scripts réessayés" || true; git pull --rebase -q; git push
       - name: Vidéos en attente
         id: file
         run: |
