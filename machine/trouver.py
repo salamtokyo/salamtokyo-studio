@@ -109,11 +109,13 @@ def main():
                  "Objectif : des vues ET des commentaires HALAL. Format imposé : « stand du shotengai » (Yusuf et Amira devant un "
                  "stand ; aliments possibles : taiyaki, senbei, dango, onigiri ; marchand obaachan ou vendor ; carte phrase ou halal). "
                  f"Propose exactement {n} épisodes. Chaque idée tient en une phrase et contient un risque halal vrai et précis, un "
+                 "PRIS UNIQUEMENT dans cette liste de risques vérifiés (n'en invente pas, n'exagère pas : « parfois » / « peut », jamais « souvent ») : "
+                 + " | ".join(f"{k} : {v}" for k, v in write_stall.FOODS.items()) + ". Rien de débattu entre savants (ex. cochenille). Un "
                  "moment réel du quotidien japonais, et une accroche de 3 lignes forte dès la 1re seconde. Varie les aliments, "
                  "les marchands, les cartes, les accroches. Pas de doublon avec les idées déjà faites. "
                  + ("Le gagnant ci-dessous a beaucoup mieux marché que les autres : 2 des épisodes sont des REMAKES de son sujet "
                     "avec une accroche différente. " if gagnant else "")
-                 + "Réponds UNIQUEMENT en JSON : {\"episodes\":[{\"idee\":\"...\",\"accroche\":\"3 lignes séparées par /\","
+                 + "Réponds UNIQUEMENT en JSON : {\"episodes\":[{\"idee\":\"...\",\"accroche\":\"3 lignes EN ANGLAIS séparées par /\","
                  "\"pourquoi\":\"en une phrase, ce qui doit faire des vues et des commentaires\",\"remake\":true|false}]}")
     entree = ("Leçons de nos Reels :\n" + lecons[-3000:] + "\n\nGagnant à refaire :\n" + json.dumps(gagnant, ensure_ascii=False)
               + "\n\nCe qui marche chez les autres (vues, légende) :\n"
