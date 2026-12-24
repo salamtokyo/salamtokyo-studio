@@ -1,0 +1,80 @@
+{
+ "id": "m2612245",
+ "day": 15,
+ "food": "senbei",
+ "vendor": "obaachan",
+ "vendor_label": "SENBEI OBAACHAN",
+ "card": "phrase",
+ "card_jp": [
+  "お酒やみりんは",
+  "入っていますか？"
+ ],
+ "card_jp2": [
+  "ムスリムなので、",
+  "お酒が入ったものは",
+  "食べられません。"
+ ],
+ "card_en": "Does this contain alcohol or mirin?",
+ "card_en2": "Because I am Muslim, I cannot consume anything with alcohol.",
+ "cover": [
+  "Day 15 in Tokyo…",
+  "CRUNCHY TOKYO SENBEI",
+  "Salt is safe",
+  "Shotengai"
+ ],
+ "y1": {
+  "dir": "watching locals crunching on fresh senbei, mouth watering",
+  "en": "Day 15. The sound of that crunch! Everyone is grabbing warm rice crackers, I need one right now.",
+  "fr": "Jour 15. Ce croustillant ! Tout le monde prend des crackers de riz chauds, il m'en faut un !",
+  "ar": "اليوم 15. صوت القرمشة رائع! الجميع يأكل بسكويت الأرز الطازج، أريد واحدة الآن."
+ },
+ "a1": {
+  "dir": "stopping him gently, pointing to the glazed crackers",
+  "en": "Careful, Yusuf! Traditional soy sauce glazes often use mirin or cooking alcohol. Check first.",
+  "fr": "Attention Yusuf ! Le glaçage à la sauce soja contient souvent du mirin ou de l'alcool de cuisine. Vérifie d'abord.",
+  "ar": "احذر يا يوسف! صلصة الصويا التقليدية غالباً ما تحتوي على الميرين أو كحول الطهي. تحقق أولاً."
+ },
+ "y2": {
+  "dir": "surprised and skeptical",
+  "en": "In a plain rice cracker? Really?",
+  "fr": "Dans un simple cracker de riz ? Vraiment ?",
+  "ar": "في بسكويت أرز بسيط؟ حقاً؟"
+ },
+ "v1": {
+  "ja": "醤油味にはみりんを使っているけど、塩せんべいならお米と塩だけだよ。",
+  "en": "The soy sauce ones contain mirin, but our salt senbei is just rice and salt!",
+  "fr": "Ceux à la sauce soja contiennent du mirin, mais nos senbei au sel, c'est juste du riz et du sel !",
+  "ar": "نكهة صلصة الصويا تحتوي على الميرين، لكن بسكويت الملح مجرد أرز وملح فقط!"
+ },
+ "y3": {
+  "dir": "relieved and smiling widely",
+  "en": "Salt senbei it is!",
+  "fr": "Ce sera au sel alors !",
+  "ar": "سنأخذ بالملح إذن!"
+ },
+ "y4": {
+  "dir": "happy, in clear Japanese",
+  "ja": "塩せんべいを二つください！",
+  "en": "Two salt senbei, please!",
+  "fr": "Deux senbei au sel, s'il vous plaît !",
+  "ar": "اثنان من بسكويت الملح، من فضلك!"
+ },
+ "v2": {
+  "ja": "はい、どうぞ。焼きたてだから熱いよ、気をつけてね！",
+  "en": "Here you go! They're freshly grilled and hot, so be careful!",
+  "fr": "Et voilà ! C'est tout juste grillé et c'est chaud, fais attention !",
+  "ar": "تفضل! طازج وساخن جداً، انتبه!"
+ },
+ "y5": {
+  "dir": "taking a huge satisfying bite",
+  "en": "Bismillah… best crunch in Tokyo!",
+  "fr": "Bismillah… le meilleur croustillant de Tokyo !",
+  "ar": "بسم الله... أروع قرمشة في طوكيو!"
+ },
+ "a2": {
+  "dir": "crunching with a smile to the camera",
+  "en": "Eat safely in street markets with our Phrase Cards.",
+  "fr": "Mangez en toute sérénité dans les marchés grâce à nos cartes de phrases.",
+  "ar": "تناول طعام الشارع بأمان مع بطاقات العبارات الخاصة بنا."
+ }
+}

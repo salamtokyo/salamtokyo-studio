@@ -1,0 +1,79 @@
+{
+ "id": "m2612244",
+ "day": 14,
+ "food": "dango",
+ "vendor": "obaachan",
+ "vendor_label": "DANGO GRANDMA",
+ "card": "phrase",
+ "card_jp": [
+  "みたらしのタレに、",
+  "みりんやお酒は",
+  "入っていますか？"
+ ],
+ "card_jp2": [
+  "イスラム教徒なので、",
+  "お酒・アルコール入りは",
+  "食べられません。"
+ ],
+ "card_en": "Does the mitarashi glaze contain mirin or alcohol?",
+ "card_en2": "We are Muslim, so we cannot consume alcohol.",
+ "cover": [
+  "Day 14 in Tokyo…",
+  "MITARASHI DANGO TRAP",
+  "hidden mirin risk",
+  "Shotengai"
+ ],
+ "y1": {
+  "dir": "pointing excitedly at the grill with glowing eyes",
+  "en": "Day 14. Look at those glossy dango skewers! Everyone is eating them warm, I need three right now!",
+  "fr": "Jour 14. Regarde ces brochettes de dango bien luisantes ! Tout le monde en mange, il m'en faut trois !",
+  "ar": "اليوم 14. انظري إلى أسياخ الدانغو اللامعة! الجميع يتناولها ساخنة، أريد ثلاثة فوراً!"
+ },
+ "a1": {
+  "dir": "holding him back gently, pointing to the glaze",
+  "en": "Wait Yusuf, mitarashi sauce usually contains mirin. Let’s check with the card before ordering.",
+  "fr": "Attends Yusuf, le glaçage mitarashi contient souvent du mirin. Vérifions d'abord avec la carte.",
+  "ar": "انتظر يا يوسف، صلصة الميتاراشي تحتوي غالباً على الميرين. لنتأكد بالبطاقة أولاً."
+ },
+ "y2": {
+  "dir": "confused and skeptical",
+  "en": "Wait, alcohol inside sweet soy glaze?",
+  "fr": "Attends, de l'alcool dans un glaçage sucré ?",
+  "ar": "لحظة، كحول داخل صلصة صويا حلوة؟"
+ },
+ "v1": {
+  "ja": "タレにはみりんを使ってるよ。あんこならお酒は入ってないよ！",
+  "en": "The glaze has mirin! But our red bean anko has zero alcohol!",
+  "fr": "La sauce contient du mirin ! Mais notre anko aux haricots rouges n'a pas d'alcool !",
+  "ar": "الصلصة نستخدم فيها الميرين! لكن حشوة الأنكو لا تحتوي على أي كحول!"
+ },
+ "y3": {
+  "dir": "relieved and smiling",
+  "en": "Anko dango is totally safe?",
+  "fr": "Le dango anko est sans souci ?",
+  "ar": "دانغو الأنكو آمن تماماً؟"
+ },
+ "y4": {
+  "dir": "happy, in clear Japanese",
+  "ja": "じゃあ、あんこを二本ください！",
+  "en": "Then, two anko skewers please!"
+ },
+ "v2": {
+  "ja": "はーい、どうぞ！焼きたてで温かいよ。",
+  "en": "Here you go! Freshly grilled and warm.",
+  "fr": "Et voilà ! Tout juste grillé et bien chaud.",
+  "ar": "تفضل! مشوي طازج ودافئ."
+ },
+ "y5": {
+  "dir": "taking a big bite, eyes wide with joy",
+  "en": "Bismillah… so warm, chewy, and delicious!",
+  "fr": "Bismillah… tellement moelleux, tiède et délicieux !",
+  "ar": "بسم الله... طري ودافئ ولذيذ جداً!"
+ },
+ "a2": {
+  "dir": "smiling warmly holding the guide on her phone",
+  "en": "Street snacks made stress-free with the Salam Tokyo guide.",
+  "fr": "La street food sans stress grâce au guide Salam Tokyo.",
+  "ar": "أكلات الشارع بدون قلق مع دليل سلام طوكيو."
+ }
+}

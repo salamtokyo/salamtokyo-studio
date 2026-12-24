@@ -1,0 +1,80 @@
+{
+ "id": "m2612241",
+ "day": 11,
+ "food": "taiyaki",
+ "vendor": "obaachan",
+ "vendor_label": "TAIYAKI OBAACHAN",
+ "card": "halal",
+ "card_jp": [
+  "豚肉やアルコールは",
+  "入っていますか？"
+ ],
+ "card_jp2": [
+  "ムスリムなので、",
+  "食べられないんです。"
+ ],
+ "card_en": "Does this contain pork or alcohol?",
+ "card_en2": "I'm Muslim, so I can't eat it.",
+ "cover": [
+  "Day 11 in Tokyo...",
+  "TAIYAKI RISK?",
+  "Check the batter",
+  "Shotengai"
+ ],
+ "y1": {
+  "dir": "excited, looking at the street food stall",
+  "en": "Day 11. Look at these golden fish! Everyone is eating them, I need one right now.",
+  "fr": "Jour 11. Regarde ces poissons dorés ! Tout le monde en mange, il m'en faut un tout de suite.",
+  "ar": "اليوم 11. انظر إلى هذه الأسماك الذهبية! الجميع يأكلها، أحتاج واحدة الآن."
+ },
+ "a1": {
+  "dir": "stopping him, holding the Halal Card",
+  "en": "Wait, Yusuf! Some taiyaki batter uses lard or even alcohol for the texture. どうぞ。",
+  "fr": "Attends Yusuf ! Certaines pâtes contiennent du saindoux ou de l'alcool pour la texture. どうぞ。",
+  "ar": "انتظر يا يوسف! بعض العجينة تحتوي على دهن الخنزير أو الكحول من أجل القوام. どうぞ。",
+  "card": true
+ },
+ "y2": {
+  "dir": "sceptical, looking at the cute fish cake",
+  "en": "Lard in a pancake? Are you sure?",
+  "fr": "Du saindoux dans un gâteau ? Tu es sûre ?",
+  "ar": "دهن خنزير في كعكة؟ هل أنتِ متأكدة؟"
+ },
+ "v1": {
+  "ja": "うちは植物性の油を使っていますよ。お酒も入っていません。",
+  "en": "We use vegetable oil here. There's no alcohol either.",
+  "fr": "Nous utilisons de l'huile végétale ici. Il n'y a pas d'alcool non plus.",
+  "ar": "نحن نستخدم الزيت النباتي هنا. لا يوجد كحول أيضاً."
+ },
+ "y3": {
+  "dir": "relieved and surprised",
+  "en": "She says it's okay!",
+  "fr": "Elle dit que c'est bon !",
+  "ar": "قالت إنه حلال!"
+ },
+ "y4": {
+  "dir": "happy, in clear Japanese",
+  "ja": "たい焼きを二つください！",
+  "en": "Two taiyaki, please!",
+  "fr": "Deux taiyaki s'il vous plaît !",
+  "ar": "اثنان تاياكي من فضلك!"
+ },
+ "v2": {
+  "ja": "はい、どうぞ。焼きたてだよ！",
+  "en": "Here you go. It's freshly baked!",
+  "fr": "Et voilà. C'est tout chaud !",
+  "ar": "تفضل. إنها طازجة!"
+ },
+ "y5": {
+  "dir": "taking a big bite",
+  "en": "Bismillah... Wow, this red bean is amazing!",
+  "fr": "Bismillah... Waouh, cet anko est incroyable !",
+  "ar": "بسم الله... واو، عجينة الفاصوليا هذه مذهلة!"
+ },
+ "a2": {
+  "dir": "smiling at the camera",
+  "en": "Eat like a local with our Salam Tokyo guide.",
+  "fr": "Mangez comme un local avec notre guide Salam Tokyo.",
+  "ar": "استمتعوا بالأكل كأنكم من أهل البلد مع دليل سلام توكيو."
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "videos": [
+  {
+   "id": "m2612241",
+   "day": 11,
+   "date": "2026-12-28",
+   "idee": "Yusuf s'apprête à croquer dans un taiyaki fumant devant un stand de temple, mais Amira sort sa carte pour vérifier si la pâte contient du saindoux ou de l'alcool.",
+   "accroche": "NEW YEAR IN TOKYO / WATCH OUT FOR THIS FISH / IT MIGHT NOT BE HALAL",
+   "pourquoi": "Le contraste entre le décor festif du Nouvel An et le risque caché du saindoux incite à la vigilance et au commentaire.",
+   "remake": false,
+   "statut": "script"
+  },
+  {
+   "id": "m2612242",
+   "day": 12,
+   "date": "2026-12-29",
+   "idee": "Amira admire des senbei brillants chez un marchand traditionnel, mais Yusuf explique que ce glaçage à la sauce soja peut contenir du mirin et de l'alcool.",
+   "accroche": "JAPANESE CRACKERS ALERT / MIRIN IS EVERYWHERE / SAVE THIS FOR TOKYO",
+   "pourquoi": "L'aspect visuel appétissant du senbei glacé opposé à la présence d'alcool invisible génère de la frustration positive et des clics.",
+   "remake": false,
+   "statut": "idee",
+   "erreur": "script : aucun LLM disponible : HTTP Error 503: Service Unavailable"
+  },
+  {
+   "id": "m2612243",
+   "day": 13,
+   "date": "2026-12-30",
+   "idee": "Yusuf montre un onigiri au porc miso dans un shotengai bondé, rappelant que certaines garnitures et assaisonnements au mirin sont à éviter contrairement au saumon grillé.",
+   "accroche": "HUNGRY IN SHIBUYA? / DON'T GRAB THAT ONIGIRI / CHECK THE FILLING FIRST",
+   "pourquoi": "L'onigiri est l'en-cas numéro 1 au Japon, savoir lesquels éviter est une information cruciale qui booste les enregistrements.",
+   "remake": false,
+   "statut": "idee",
+   "erreur": "script : aucun LLM disponible : The read operation timed out"
+  },
+  {
+   "id": "m2612244",
+   "day": 14,
+   "date": "2026-12-31",
+   "idee": "Devant un stand de dango, Amira hésite sur la sauce mitarashi car elle peut contenir du mirin, préférant demander au vendeur un dango nature ou à l'anko.",
+   "accroche": "CUTEST JAPANESE SNACK / BUT THE SAUCE IS TRICKY / COMMENT HALAL TO BE SAFE",
+   "pourquoi": "Le dango est ultra instagrammable, et l'astuce pour choisir les versions sûres comme l'anko rassure les voyageurs.",
+   "remake": false,
+   "statut": "script"
+  },
+  {
+   "id": "m2612245",
+   "day": 15,
+   "date": "2027-01-01",
+   "idee": "Une obaachan propose un senbei au sel (shio) à Yusuf, qui explique que c'est l'option la plus sûre car elle ne contient pas de sauce soja alcoolisée.",
+   "accroche": "TOKYO STREET FOOD 101 / THE SECRET TO SAFE SNACKS / WATCH UNTIL THE END",
+   "pourquoi": "L'interaction authentique avec une locale (obaachan) crée de l'émotion et de la confiance envers le compte.",
+   "remake": false,
+   "statut": "script"
+  },
+  {
+   "id": "m2612246",
+   "day": 16,
+   "date": "2027-01-02",
+   "idee": "Yusuf et Amira comparent deux onigiris devant un stand : celui au kombu nature est validé, tandis que celui avec un assaisonnement au saké est écarté.",
+   "accroche": "FIRST TRIP TO JAPAN? / ONIGIRI IS A TRAP / HERE IS WHAT TO ORDER",
+   "pourquoi": "Le format 'ceci vs cela' est très efficace pour l'éducation rapide et incite à demander la carte pour faire de même.",
+   "remake": false,
+   "statut": "script"
+  },
+  {
+   "id": "m2612247",
+   "day": 17,
+   "date": "2027-01-03",
+   "idee": "Yusuf utilise sa carte phrase face à un vendeur de taiyaki pour confirmer l'absence d'alcool dans la garniture, une étape indispensable pour un voyage serein.",
+   "accroche": "BEST STREET FOOD EVER? / WAIT UNTIL YOU SEE INSIDE / HIDDEN INGREDIENTS ALERT",
+   "pourquoi": "Montrer l'outil (la carte) en action prouve son utilité immédiate et pousse à commenter le mot-clé.",
+   "remake": false,
+   "statut": "idee",
+   "erreur": "script : aucun LLM disponible : HTTP Error 503: Service Unavailable"
+  }
+ ],
+ "maj": "2026-12-24T21:50:47Z"
+}

@@ -1,0 +1,78 @@
+{
+ "id": "m2612246",
+ "day": 16,
+ "food": "onigiri",
+ "vendor": "obaachan",
+ "vendor_label": "ONIGIRI GRANDMA",
+ "card": "phrase",
+ "card_jp": [
+  "お酒やみりんは",
+  "使っていますか？"
+ ],
+ "card_jp2": [
+  "イスラム教徒なので、",
+  "お酒が入ったものは",
+  "食べられません。"
+ ],
+ "card_en": "Do you use alcohol or mirin?",
+ "card_en2": "As a Muslim, I cannot consume alcohol.",
+ "cover": [
+  "Day 16 in Tokyo…",
+  "ONIGIRI SECRET",
+  "Check the seasoning",
+  "Shotengai"
+ ],
+ "y1": {
+  "dir": "watching locals buy fresh onigiri, super excited",
+  "en": "Day 16. Look how fresh these onigiri are! Everyone is grabbing one, I want one too!",
+  "fr": "Jour 16. Regarde ces onigiris tout frais ! Tout le monde en prend un, j'en veux aussi !",
+  "ar": "اليوم 16. انظري كم هي طازجة كرات الأونيغيري! الجميع يشتري منها، أريد واحدة أيضاً!"
+ },
+ "a1": {
+  "dir": "pointing gently at the counter, cautious",
+  "en": "Careful Yusuf, some fillings and seasonings include cooking sake or mirin. Let's ask first.",
+  "fr": "Attention Yusuf, certaines garnitures ou assaisonnements contiennent du saké de cuisine ou du mirin. Demandons d'abord.",
+  "ar": "على مهلك يا يوسف، بعض الحشوات والتتبيلات تحتوي على ساكي الطبخ أو الميرين. فلنسألها أولاً."
+ },
+ "y2": {
+  "dir": "frowning, surprised",
+  "en": "Wait, alcohol inside simple rice balls?",
+  "fr": "Attends, de l'alcool dans un simple onigiri ?",
+  "ar": "لحظة، كحول داخل كرة أرز بسيطة؟"
+ },
+ "v1": {
+  "ja": "こっちはお酒を使ってるけど、昆布はお酒もみりんも入ってないよ！",
+  "en": "This one uses cooking sake, but our kombu has no alcohol or mirin!",
+  "fr": "Celui-ci contient du saké de cuisine, mais notre kombu n'a ni saké ni mirin !",
+  "ar": "هذا يحتوي على ساكي الطبخ، لكن الكومبو لا يحتوي على كحول أو ميرين!"
+ },
+ "y3": {
+  "dir": "relieved, smiling big",
+  "en": "Alhamdulillah, this kombu one is okay!",
+  "fr": "Alhamdulillah, celui au kombu est bon !",
+  "ar": "الحمد لله، هذا الذي بالكومبو مناسب!"
+ },
+ "y4": {
+  "dir": "happy, in clear Japanese",
+  "ja": "昆布をひとつください！",
+  "en": "One kombu onigiri, please!"
+ },
+ "v2": {
+  "ja": "はーい、どうぞ。握りたてだよ！",
+  "en": "Yes! Here you go, freshly made!",
+  "fr": "Et voilà ! C'est tout juste préparé !",
+  "ar": "تفضل! أعددتها للتو!"
+ },
+ "y5": {
+  "dir": "taking a big bite, amazed",
+  "en": "Bismillah… warm rice and savory kombu!",
+  "fr": "Bismillah… le riz chaud et le kombu savoureux !",
+  "ar": "بسم الله... أرز دافئ ونكهة كومبو رائعة!"
+ },
+ "a2": {
+  "dir": "smiling to camera, holding her onigiri",
+  "en": "Check every local snack easily with the Salam Tokyo guide!",
+  "fr": "Vérifiez chaque street food facilement avec le guide Salam Tokyo !",
+  "ar": "تحققوا من كل طعام محلي بسهولة عبر دليل سلام طوكيو!"
+ }
+}
