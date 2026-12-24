@@ -1,0 +1,81 @@
+{
+ "id": "m2612244",
+ "day": 14,
+ "food": "onigiri",
+ "vendor": "vendor",
+ "vendor_label": "YAKI-ONIGIRI VENDOR",
+ "card": "phrase",
+ "card_jp": [
+  "醤油のタレに",
+  "お酒やみりんは",
+  "入っていますか？"
+ ],
+ "card_jp2": [
+  "ムスリムなので、",
+  "アルコールは",
+  "食べられないんです。"
+ ],
+ "card_en": "Is there alcohol or mirin in the soy sauce glaze?",
+ "card_en2": "As a Muslim, I cannot consume alcohol.",
+ "cover": [
+  "Day 14 in Tokyo…",
+  "GRILLED RICE BALLS",
+  "Is the sauce safe?",
+  "Shotengai"
+ ],
+ "y1": {
+  "dir": "watching the grill with hunger",
+  "en": "Day 14. Look at that grill! The smell is incredible. Everyone is queuing up, I need one right now!",
+  "fr": "Jour 14. Regarde ce grill ! L'odeur est incroyable. Tout le monde fait la queue, il m'en faut un tout de suite !",
+  "ar": "اليوم 14. انظر إلى تلك الشواية! الرائحة لا تُصدق. الجميع يصطفون، أحتاج واحدة الآن!"
+ },
+ "a1": {
+  "dir": "pointing at the dark glaze",
+  "en": "Wait, Yusuf. That soy sauce glaze often contains mirin or cooking sake. We should check first.",
+  "fr": "Attends, Yusuf. Ce glaçage à la sauce soja contient souvent du mirin ou du saké de cuisine. Vérifions d'abord.",
+  "ar": "انتظر يا يوسف. غالباً ما تحتوي صلصة الصويا هذه على الميرين أو ساكي الطبخ. يجب أن نتأكد أولاً."
+ },
+ "y2": {
+  "dir": "skeptical, looking at the rice",
+  "en": "Really? It's just rice and soy sauce, right?",
+  "fr": "Vraiment ? C'est juste du riz et de la sauce soja, non ?",
+  "ar": "حقاً؟ إنه مجرد أرز وصلصة صويا، أليس كذلك؟"
+ },
+ "v1": {
+  "ja": "いらっしゃい！このタレにはみりんやお酒は使っていませんよ。醤油だけです！",
+  "en": "Welcome! We don't use mirin or sake in this sauce. It's just soy sauce!",
+  "fr": "Bienvenue ! On n'utilise ni mirin ni saké dans cette sauce. C'est juste de la sauce soja !",
+  "ar": "أهلاً بك! هذه الصلصة لا تحتوي على الميرين أو الساكي. إنها مجرد صلصة صويا!"
+ },
+ "y3": {
+  "dir": "relieved and surprised",
+  "en": "Oh, that's good to know! Awesome.",
+  "fr": "Oh, c'est bon à savoir ! Génial.",
+  "ar": "أوه، من الجيد معرفة ذلك! رائع."
+ },
+ "y4": {
+  "dir": "happy, in clear Japanese",
+  "ja": "焼きおにぎり、二つください！",
+  "en": "Two grilled rice balls, please!",
+  "fr": "Deux onigiris grillés, s'il vous plaît !",
+  "ar": "كرتي أرز مشويتين، من فضلك!"
+ },
+ "v2": {
+  "ja": "はい、どうぞ。焼きたてで熱いから気をつけてね！",
+  "en": "Here you go. They're freshly grilled, so be careful, they're hot!",
+  "fr": "Voici. C'est fraîchement grillé, attention c'est chaud !",
+  "ar": "تفضل. إنها مشوية طازجة، كن حذراً فهي ساخنة!"
+ },
+ "y5": {
+  "dir": "taking a big bite",
+  "en": "Bismillah… Wow, the crunch is perfect!",
+  "fr": "Bismillah… Wow, le croquant est parfait !",
+  "ar": "بسم الله... واو، القرمشة مثالية!"
+ },
+ "a2": {
+  "dir": "smiling at the camera",
+  "en": "Eat like a local with the Salam Tokyo guide.",
+  "fr": "Mangez comme un local avec le guide Salam Tokyo.",
+  "ar": "كل كأنك ياباني مع دليل سلام توكيو."
+ }
+}

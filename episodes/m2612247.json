@@ -1,0 +1,88 @@
+{
+ "id": "m2612247",
+ "day": 17,
+ "food": "dango",
+ "vendor": "obaachan",
+ "vendor_label": "DANGO GRANDMA",
+ "card": "phrase",
+ "card_jp": [
+  "このピンク色には",
+  "コチニール色素が",
+  "使われていますか？"
+ ],
+ "card_jp2": [
+  "ムスリムなので、",
+  "虫由来の成分は",
+  "食べられないんです。"
+ ],
+ "card_en": "Is cochineal coloring used for this pink color?",
+ "card_en2": "As a Muslim, I cannot eat ingredients derived from insects.",
+ "cover": [
+  "Day 17 in Tokyo…",
+  "DANGO HALAL RISK",
+  "Watch the pink!",
+  "Shotengai"
+ ],
+ "y1": {
+  "dir": "excited, looking at the street food stall",
+  "en": "Day 17. Look at these colorful dango! Everyone is queuing up, I have to try one right now!",
+  "fr": "Jour 17. Regarde ces dango colorés ! Tout le monde fait la queue, je dois absolument goûter ça !",
+  "ar": "اليوم 17. انظر إلى كرات الدانغو الملونة هذه! الجميع يصطفون، يجب أن أجربها الآن!"
+ },
+ "a1": {
+  "dir": "serious, pointing at the pink dango",
+  "en": "Stop, Yusuf! That pink dye might be cochineal, made from insects. We need to be sure.",
+  "fr": "Attends, Yusuf ! Ce colorant rose pourrait être de la cochenille, extraite d'insectes. Il vaut mieux vérifier.",
+  "ar": "توقف يا يوسف! قد يكون ذلك الصبغ الوردي من الكوشينيل المصنوع من الحشرات. يجب أن نتأكد."
+ },
+ "y2": {
+  "dir": "shocked and skeptical",
+  "en": "Insects? In a sweet dessert? No way!",
+  "fr": "Des insectes ? Dans un dessert ? C'est pas vrai !",
+  "ar": "حشرات؟ في حلوى سكرية؟ مستحيل!"
+ },
+ "a1_card": {
+  "dir": "calmly handing the phrase card to the vendor",
+  "en": "Let's ask. どうぞ。",
+  "fr": "Demandons. どうぞ。",
+  "ar": "لننسأل. どうぞ。",
+  "card": true
+ },
+ "v1": {
+  "ja": "これはコチニールではなく、植物由来の着色料ですよ。安心してお召し上がりください。",
+  "en": "This isn't cochineal, it's plant-based coloring. You can eat it with peace of mind.",
+  "fr": "Ce n'est pas de la cochenille, c'est un colorant d'origine végétale. Vous pouvez en manger sans crainte.",
+  "ar": "هذا ليس كوشينيل، إنه ملون نباتي. يمكنك تناوله باطمئنان."
+ },
+ "y3": {
+  "dir": "relieved and happy",
+  "en": "Oh, it's safe! Awesome!",
+  "fr": "Oh, c'est bon alors ! Génial !",
+  "ar": "أوه، إنه حلال! رائع!"
+ },
+ "y4": {
+  "dir": "happy, in clear Japanese",
+  "ja": "三色団子を二つください！",
+  "en": "Two three-color dango, please!",
+  "fr": "Deux dango tricolores, s'il vous plaît !",
+  "ar": "اثنان من الدانغو ثلاثي الألوان، من فضلك!"
+ },
+ "v2": {
+  "ja": "はい、どうぞ。作りたてで美味しいですよ！",
+  "en": "Here you go. They're freshly made and delicious!",
+  "fr": "Voici. Ils sont fraîchement faits et délicieux !",
+  "ar": "تفضل. إنها طازجة ولذيذة!"
+ },
+ "y5": {
+  "dir": "taking a big bite",
+  "en": "Bismillah… Wow, the texture is so chewy!",
+  "fr": "Bismillah… Wow, la texture est tellement moelleuse !",
+  "ar": "بسم الله... واو، القوام مطاطي ولذيذ جداً!"
+ },
+ "a2": {
+  "dir": "smiling to the camera",
+  "en": "Eat like a local with our Salam Tokyo guide!",
+  "fr": "Mangez comme un local avec notre guide Salam Tokyo !",
+  "ar": "كل مثل أهل البلد مع دليل سلام توكيو الخاص بنا!"
+ }
+}

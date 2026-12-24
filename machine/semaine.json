@@ -1,0 +1,75 @@
+{
+ "videos": [
+  {
+   "id": "m2612241",
+   "day": 11,
+   "date": "2026-12-28",
+   "idee": "Yusuf tend sa Halal Card à une obaachan devant ses Taiyakis fumants car la pâte contient souvent du saindoux ou de l'alcool pour la texture.",
+   "accroche": "STOP ! C'EST PAS QUE DU HARICOT / LE PIÈGE CACHÉ DU TAIYAKI / VÉRIFIE TA PÂTE MAINTENANT",
+   "pourquoi": "Le contraste entre la douceur du stand et le choc de l'ingrédient porcin pousse à la sauvegarde et au commentaire.",
+   "remake": false,
+   "statut": "script"
+  },
+  {
+   "id": "m2612242",
+   "day": 12,
+   "date": "2026-12-29",
+   "idee": "Amira hésite devant un stand de Senbei artisanaux car le mirin utilisé pour le glaçage brillant contient un taux d'alcool élevé.",
+   "accroche": "LE RIZ C'EST HALAL ? / PAS CE BISCUIT JAPONAIS / L'ALCOOL EST DANS LE GLAÇAGE",
+   "pourquoi": "L'aspect visuel du pinceau qui étale le mirin crée un signal d'alerte fort pour l'audience musulmane.",
+   "remake": false,
+   "statut": "script"
+  },
+  {
+   "id": "m2612243",
+   "day": 13,
+   "date": "2026-12-30",
+   "idee": "Yusuf montre sa carte de phrases au vendeur de Dango pour vérifier si la sauce Mitarashi contient des extraits de viande ou du mirin.",
+   "accroche": "NE MANGE PAS CE DANGO / LA SAUCE EST TROMPEUSE / REGARDE BIEN CETTE CARTE",
+   "pourquoi": "L'utilisation pratique de la carte en situation réelle montre l'utilité immédiate du bonus gratuit.",
+   "remake": false,
+   "statut": "script"
+  },
+  {
+   "id": "m2612244",
+   "day": 14,
+   "date": "2026-12-31",
+   "idee": "Yusuf et Amira s'arrêtent devant un stand de Yaki-Onigiri où le riz est grillé avec une sauce soja contenant souvent de l'alcool résiduel.",
+   "accroche": "ONIGIRI AU THON ? / ATTENTION AU RIZ GRILLÉ / C'EST PAS QUE DU POISSON",
+   "pourquoi": "Le Onigiri est l'aliment de base, savoir qu'il peut être problématique génère un fort taux d'engagement par peur de l'erreur.",
+   "remake": false,
+   "statut": "script"
+  },
+  {
+   "id": "m2612245",
+   "day": 15,
+   "date": "2027-01-01",
+   "idee": "Amira pointe du doigt les Taiyakis à la crème pâtissière car la vanille utilisée contient souvent de l'alcool et la crème de la gélatine animale.",
+   "accroche": "CRÈME PÂTISSIÈRE = DANGER / L'INGRÉDIENT SECRET CACHÉ / SAUVE TON VOYAGE ICI",
+   "pourquoi": "Beaucoup pensent que le sucré est sans risque, briser ce mythe incite à demander la Halal Card.",
+   "remake": false,
+   "statut": "script"
+  },
+  {
+   "id": "m2612246",
+   "day": 16,
+   "date": "2027-01-02",
+   "idee": "Yusuf utilise sa carte pour demander si les Senbei au sel contiennent des extraits de poulet ou de porc souvent utilisés comme exhausteurs de goût.",
+   "accroche": "C'EST JUSTE DU SEL ? / DÉTROMPE-TOI VITE / REGARDE L'ÉTIQUETTE CACHÉE",
+   "pourquoi": "La révélation d'extraits de viande dans un produit 'nature' choque et pousse au partage massif.",
+   "remake": false,
+   "statut": "script"
+  },
+  {
+   "id": "m2612247",
+   "day": 17,
+   "date": "2027-01-03",
+   "idee": "Devant un stand de dango colorés de fin d'année, Amira explique que le colorant rose peut provenir de l'insecte cochenille (E120).",
+   "accroche": "ROSE, BLANC, VERT / MAIS PAS FORCÉMENT HALAL / LE SECRET DE L'OBAACHAN",
+   "pourquoi": "Le débat sur les colorants à base d'insectes est un sujet brûlant qui génère énormément de commentaires et de débats.",
+   "remake": false,
+   "statut": "script"
+  }
+ ],
+ "maj": "2026-12-24T21:24:14Z"
+}

@@ -1,0 +1,81 @@
+{
+ "id": "m2612246",
+ "day": 16,
+ "food": "senbei",
+ "vendor": "obaachan",
+ "vendor_label": "SENBEI OBAACHAN",
+ "card": "halal",
+ "card_jp": [
+  "豚肉、鶏肉、",
+  "アルコールは",
+  "入っていますか？"
+ ],
+ "card_jp2": [
+  "イスラム教徒なので",
+  "これらは",
+  "食べられません。"
+ ],
+ "card_en": "Does this contain pork, chicken, or alcohol?",
+ "card_en2": "I am Muslim and cannot consume these ingredients.",
+ "cover": [
+  "Day 16 in Tokyo…",
+  "CRISPY RICE CRACKERS",
+  "Hidden ingredients?",
+  "Shotengai"
+ ],
+ "y1": {
+  "dir": "looking at locals crunching on crackers with envy",
+  "en": "Day 16. Look at those crispy senbei! Everyone in this shotengai is snacking, I need that crunch right now!",
+  "fr": "Jour 16. Regarde ces senbei croustillants ! Tout le monde en grignote dans ce shotengai, j'en veux un tout de suite !",
+  "ar": "اليوم 16. انظر إلى كعك الأرز المقرمش! الجميع في هذا الشارع يأكلونه، أحتاج لتذوق هذه القرمشة الآن!"
+ },
+ "a1": {
+  "dir": "pointing at the crackers seriously",
+  "en": "Wait, Yusuf. Some rice crackers use chicken or pork extract for flavor, or even mirin in the glaze.",
+  "fr": "Attends, Yusuf. Certains crackers utilisent des extraits de poulet ou de porc pour le goût, ou du mirin.",
+  "ar": "انتظر يا يوسف. بعض كعك الأرز يستخدم خلاصة الدجاج أو الخنزير للنكهة، أو حتى الميرين."
+ },
+ "y2": {
+  "dir": "looking skeptical and hungry",
+  "en": "On rice? Are you sure?",
+  "fr": "Sur du riz ? Tu es sûre ?",
+  "ar": "في الأرز؟ هل أنتِ متأكدة؟"
+ },
+ "v1": {
+  "ja": "ああ、これは塩味ですから、肉のエキスやお酒は入っていませんよ。",
+  "en": "Ah, this is salt flavor, so there is no meat extract or alcohol inside.",
+  "fr": "Ah, c'est au sel, donc il n'y a pas d'extrait de viande ou d'alcool dedans.",
+  "ar": "آه، هذا بنكهة الملح، لذا لا يوجد فيه خلاصة لحم أو كحول."
+ },
+ "y3": {
+  "dir": "relieved and smiling",
+  "en": "Safe and salty! Awesome.",
+  "fr": "Sûr et salé ! Génial.",
+  "ar": "حلال ومالح! رائع."
+ },
+ "y4": {
+  "dir": "happy, in clear Japanese",
+  "ja": "塩せんべいを二つください！",
+  "en": "Two salt senbei, please!",
+  "fr": "Deux senbei au sel, s'il vous plaît !",
+  "ar": "اثنان من سنبي الملح، من فضلك!"
+ },
+ "v2": {
+  "ja": "はい、どうぞ。焼きたてで熱いから気をつけてくださいね！",
+  "en": "Yes, here you go. It's freshly grilled and hot, so be careful!",
+  "fr": "Oui, voilà. C'est fraîchement grillé et c'est chaud, alors faites attention !",
+  "ar": "حاضر، تفضل. إنها مشوية للتو وساخنة، فكن حذراً!"
+ },
+ "y5": {
+  "dir": "taking a big bite with a loud crunch",
+  "en": "Bismillah... Wow, that crunch is incredible!",
+  "fr": "Bismillah... Waouh, ce croquant est incroyable !",
+  "ar": "بسم الله... واو، هذه القرمشة مذهلة!"
+ },
+ "a2": {
+  "dir": "smiling at the camera",
+  "en": "Check our guide to enjoy every snack in Japan safely.",
+  "fr": "Consultez notre guide pour profiter de chaque snack au Japon en toute sécurité.",
+  "ar": "تحقق من دليلنا لتستمتع بكل وجبة خفيفة في اليابان بأمان."
+ }
+}
