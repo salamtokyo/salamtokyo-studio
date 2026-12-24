@@ -1,0 +1,244 @@
+{
+ "titre": "The Halal Shortcut",
+ "accroche": "HUNGRY IN TOKYO?|Finding the right spot",
+ "style": "semi3d",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "fr"
+ ],
+ "original": true,
+ "couleur_fond": "#222222",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "ruenuit",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche",
+     "jeu": "worried",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "droite",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "Amira, I'm starving! But everything I find on social media is either an hour away or totally unverified.",
+     "langue": "en",
+     "trad": {
+      "fr": "Amira, je meurs de faim ! Mais tout ce que je trouve sur les réseaux est soit à une heure d'ici, soit pas vérifié."
+     },
+     "jeu": "worried",
+     "geste": "telephone",
+     "objet": "📱",
+     "vers": "amira",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Look at this one... it looks great, but the comments are literally arguing if it's even halal or not!",
+     "langue": "en",
+     "trad": {
+      "fr": "Regarde celui-là... ça a l'air super, mais les commentaires se disputent pour savoir si c'est halal ou pas !"
+     },
+     "jeu": "skeptic",
+     "geste": "montre",
+     "objet": "📱",
+     "vers": "amira",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Wait, let me check the interactive map from the guide.",
+     "langue": "en",
+     "trad": {
+      "fr": "Attends, laisse-moi voir la carte interactive du guide."
+     },
+     "jeu": "smug",
+     "geste": "telephone",
+     "objet": "📱",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Look! Just two subway stations away, we can eat halal ramen without any headache.",
+     "langue": "en",
+     "trad": {
+      "fr": "Regarde ! À seulement deux stations de métro, on peut manger des ramen halal sans se casser la tête."
+     },
+     "jeu": "happy",
+     "geste": "montre",
+     "objet": "📱",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "tres_gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Let's go!",
+     "langue": "en",
+     "trad": {
+      "fr": "Allons-y !"
+     },
+     "jeu": "delight",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Oh, thank goodness! You're a life saver, Amira.",
+     "langue": "en",
+     "trad": {
+      "fr": "Oh, merci mon Dieu ! Tu me sauves la vie, Amira."
+     },
+     "jeu": "delight",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "amira",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 4,
+     "pause": 1,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "studio",
+   "moment": "",
+   "particules": "confettis",
+   "ambiance": "aucune",
+   "acteurs": [
+    {
+     "id": "amira",
+     "place": "centre",
+     "jeu": "friendly",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "Do you want the map? Get yours at salamtokyo.com, link in bio!",
+     "langue": "en",
+     "trad": {
+      "fr": "Vous voulez la carte ? Obtenez la vôtre sur salamtokyo.com, lien en bio !"
+     },
+     "jeu": "grin",
+     "geste": "parle",
+     "objet": "carte",
+     "vers": "",
+     "autres": "",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "salamtokyo.com",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "halal",
+  "jp": [
+   "ハラール",
+   "ラーメン"
+  ],
+  "jp2": [
+   "2駅先"
+  ],
+  "en": "HALAL RAMEN",
+  "en2": "2 STATIONS AWAY"
+ },
+ "fin": "halal",
+ "legende": "Stop wasting time searching! 🍜 Use our interactive map to find the best halal spots in Tokyo. Link in bio! #SalamTokyo #HalalJapan #TokyoEats",
+ "hashtags": [
+  "halaltokyo",
+  "japanvlog",
+  "muslimtravel",
+  "ramen"
+ ],
+ "id": "veulent1s9nnm",
+ "prompt": "Yusuf et Amira ont faim et veulent trouver une bonne adresse halal dans Tokyo. Yusuf lui parle de tout ce qu’il a trouvé sur les réseaux sociaux mais chaque adresse est soit très loin, soit non vérifiée. Amira lui dis attend laisse moi voir la carte interactive du guide. Regarde à seulement deux stations de métro on peut manger des ramen halal sans se casser la tête. Allons y ! \nYusuf est soulagé, Amira sure d’elle. \nElle dis à la fin, vous voulez la carte ? Get yours at salamtokyo.com, link in bio",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Yusuf et Amira ont faim et veulent trouver une bonne adresse halal dans Tokyo. Yusuf lui parle de tout ce qu’il a trouvé sur les réseaux sociaux mais chaque adresse est soit très loin, soit non vérifiée. Amira lui dis attend laisse moi voir la carte interactive du guide. Regarde à seulement deux stations de métro on peut manger des ramen halal sans se casser la tête. Allons y ! \nYusuf est soulagé, Amira sure d’elle. \nElle dis à la fin, vous voulez la carte ? Get yours at salamtokyo.com, link in bio",
+   "t": "2026-12-24T16:36:27Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai mis en scène Yusuf stressé dans une rue de Tokyo la nuit, cherchant désespérément sur les réseaux sociaux, avant qu'Amira n'utilise la carte interactive. Le film se termine par un appel à l'action face caméra comme demandé.",
+   "t": "2026-12-24T16:36:27Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}
