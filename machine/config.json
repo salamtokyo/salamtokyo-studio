@@ -1,0 +1,16 @@
+{
+ "notre_compte": "salamtokyo.jp",
+ "comptes_a_etudier": ["nazayazulaikha", "findingfoood", "japan.muslim.tour", "japan_halal_info", "japantravelislam", "aufatokyo", "halalmediajapan", "navito_halal", "veiloria", "getripping"],
+ "reels_par_compte": 12,
+ "videos_par_semaine": 7,
+ "fabrications_par_jour": 3,
+ "heure_publication": "19:00",
+ "fuseau": "Europe/Paris",
+ "buffer": {
+  "organisation": "6b09ea80853cce49a62afc54",
+  "instagram": "6b09eb378541f09ecbc7946b",
+  "tiktok": "6b0a3b9c8541f09ecbcc5079",
+  "youtube": "6b0a3b3d8541f09ecbcc4d56"
+ },
+ "lien_video": "https://raw.githubusercontent.com/salamtokyo/salamtokyo-studio/main/out/{id}.mp4"
+}

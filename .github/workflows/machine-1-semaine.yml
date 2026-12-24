@@ -1,0 +1,23 @@
+name: "Machine 1 · Préparer la semaine"
+# Bilan + leçons, recherche, accroches, stratégie (avec remakes), 7 scripts écrits et relus. Jeudi 20 h (Paris).
+on:
+  schedule: [{ cron: "0 19 * * 4" }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: machine, cancel-in-progress: false }
+jobs:
+  semaine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+      LLM_KEY: ${{ secrets.LLM_KEY }}
+      LLM_MODEL: ${{ secrets.LLM_MODEL }}
+      APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python machine/trouver.py
+      - run: |
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          git add machine episodes; git commit -m "Machine : semaine préparée" || true; git pull --rebase -q; git push

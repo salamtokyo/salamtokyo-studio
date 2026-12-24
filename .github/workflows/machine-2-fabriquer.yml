@@ -1,0 +1,46 @@
+name: "Machine 2 · Fabriquer les vidéos suivantes"
+# Chaque nuit : fabrique jusqu'à 3 scripts en attente (quota gratuit des voix Gemini), contrôle les images, écrit la légende.
+on:
+  schedule: [{ cron: "30 1 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: machine, cancel-in-progress: false }
+jobs:
+  fabriquer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+      LLM_KEY: ${{ secrets.LLM_KEY }}
+      LLM_MODEL: ${{ secrets.LLM_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vidéos en attente
+        id: file
+        run: |
+          IDS=$(python3 -c "import json;c=json.load(open('machine/config.json'));v=json.load(open('machine/semaine.json'))['videos'] if __import__('os').path.exists('machine/semaine.json') else [];print(' '.join(x['id'] for x in v if x['statut']=='script'][:c['fabrications_par_jour']]))")
+          echo "ids=$IDS" >> $GITHUB_OUTPUT; echo "À fabriquer : ${IDS:-rien}"
+      - name: Installer le moteur
+        if: steps.file.outputs.ids != ''
+        run: |
+          sudo ln -sfn "$GITHUB_WORKSPACE/engine" /home/claude
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg fonts-noto-cjk
+          pip install -q playwright numpy opencv-python-headless soundfile scipy pillow
+          python -m playwright install --with-deps chromium
+          (cd engine/three && npm ci --silent || npm install --silent)
+          (cd engine/video && npm ci --silent || npm install --silent)
+      - name: Fabriquer, contrôler, légender
+        if: steps.file.outputs.ids != ''
+        run: |
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          for ID in ${{ steps.file.outputs.ids }}; do
+            echo "::group::$ID"
+            if bash engine/render_tpl.sh "$ID" && [ -s "out/$ID.mp4" ]; then
+              python machine/apres.py "$ID"
+            else
+              python3 -c "import json,sys;p='machine/semaine.json';s=json.load(open(p));[v.update(statut='a_revoir',erreur='fabrication échouée') for v in s['videos'] if v['id']=='$ID'];json.dump(s,open(p,'w'),ensure_ascii=False,indent=1)"
+            fi
+            git add out machine; git commit -m "Machine : $ID" || true; git pull --rebase -q; git push
+            echo "::endgroup::"
+          done

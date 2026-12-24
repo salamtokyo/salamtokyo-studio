@@ -1,0 +1,27 @@
+name: "Machine 3 · Publier (ton oui)"
+run-name: "publier:${{ inputs.id }}:${{ inputs.decision }}"
+# Lancé seulement par ton bouton Oui / Non sur la page de validation. Programme dans Buffer à 19 h (Paris).
+on:
+  workflow_dispatch:
+    inputs:
+      id: { description: "Identifiant de la vidéo", required: true }
+      decision: { description: "oui ou non", type: choice, options: ["oui", "non"], default: "oui" }
+permissions: { contents: write }
+concurrency: { group: "publier-${{ inputs.id }}", cancel-in-progress: false }
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      ID: ${{ inputs.id }}
+      DECISION: ${{ inputs.decision }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          [[ "$ID" =~ ^[a-z0-9]{2,24}$ ]] || { echo "::error::Identifiant invalide"; exit 1; }
+          python machine/publier.py "$ID" "$DECISION"
+      - if: always()
+        run: |
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          git add machine/decisions; git commit -m "Machine : $ID $DECISION" || true; git pull --rebase -q; git push
