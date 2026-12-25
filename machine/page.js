@@ -1,7 +1,7 @@
 const API='https://api.github.com/repos/salamtokyo/salamtokyo-studio';
 const jeton=(()=>{try{return JSON.parse(localStorage.getItem('salam.jeton'))||''}catch{return ''}})();
 const $=s=>document.querySelector(s), el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
-const NOMS={idee:'Idée',script:'Script écrit, vidéo en fabrication',a_valider:'Prête : à toi de choisir',a_revoir:'Prête, mais à revoir',programme:'Programmée',refuse:'Refusée'};
+const NOMS={a_fabriquer:'En attente de fabrication',en_fabrication:'En fabrication dans l\'atelier',refuse_regle:'Refusée par la règle anti-répétition',annule:'Annulée',idee:'Idée',script:'Script écrit, vidéo en fabrication',a_valider:'Prête : à toi de choisir',a_revoir:'Prête, mais à revoir',programme:'Programmée',refuse:'Refusée'};
 const jour=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'numeric'});
 async function lire(p){const r=await fetch(p+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw r.status;return r.json()}
 async function lancer(id,decision,box){
@@ -12,7 +12,7 @@ async function lancer(id,decision,box){
 }
 (async()=>{
   let sem;try{sem=await lire('semaine.json')}catch{$('#sub').textContent='La machine n\'a pas encore préparé de semaine.';return}
-  const vids=sem.videos.slice(-14).sort((a,b)=>a.date.localeCompare(b.date));
+  const vids=sem.videos.filter(v=>v.statut!=='annule').slice(-14).sort((a,b)=>a.date.localeCompare(b.date));
   const dec={};await Promise.all(vids.map(async v=>{try{dec[v.id]=await lire('decisions/'+v.id+'.json')}catch{}}));
   const leg={};await Promise.all(vids.filter(v=>v.statut==='a_valider'||v.statut==='a_revoir').map(async v=>{try{leg[v.id]=await lire('legendes/'+v.id+'.json')}catch{}}));
   const pret=v=>!dec[v.id]&&(v.statut==='a_valider'||v.statut==='a_revoir');vids.sort((a,b)=>pret(b)-pret(a)||a.date.localeCompare(b.date));
@@ -21,7 +21,7 @@ async function lancer(id,decision,box){
   const m=$('#m');if(!vids.length)m.append(el('div',{className:'vide',textContent:'Vide.'}));
   for(const v of vids){
     const st=dec[v.id]?.statut||v.statut, c=el('div',{className:'c'});
-    c.append(el('h2',{textContent:jour(v.date)+(v.remake?' · remake':'')}),el('div',{className:'t',textContent:v.idee}),el('div',{className:'etat',textContent:NOMS[st]||st}));
+    c.append(el('h2',{textContent:jour(v.date)+(v.titre?' · '+v.titre:'')+(v.remake?' · remake':'')}),el('div',{className:'tags',textContent:[v.decor&&'décor : '+v.decor,v.intro&&'intro : '+v.intro,v.format&&'format : '+v.format,v.style&&'style : '+v.style,v.scenario&&'scénario : '+v.scenario].filter(Boolean).join(' · ')}),el('div',{className:'t',textContent:v.idee}),el('div',{className:'etat',textContent:NOMS[st]||st}));
     if(dec[v.id]?.programme_le)c.append(el('div',{className:'t',textContent:'Sortie : '+new Date(dec[v.id].programme_le).toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}));
     if(v.statut==='a_valider'||v.statut==='a_revoir'){
       c.append(el('video',{src:'../out/'+v.id+'.mp4',controls:true,preload:'metadata',playsInline:true}));

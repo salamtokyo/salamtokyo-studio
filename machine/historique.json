@@ -1,0 +1,254 @@
+{
+ "note": "Une ligne par vidéo publiée : décor, intro, format, style, scénario, puis mesures (vues, durée moyenne regardée, rétention = durée moyenne / durée). Mis à jour par la machine.",
+ "videos": [
+  {
+   "date": "2026-12-09",
+   "titre": "EP10 Halal Card",
+   "decor": "restaurant",
+   "intro": "outil",
+   "format": "tuto",
+   "style": "2d",
+   "scenario": "nourriture",
+   "publie": true,
+   "cadrage": "vertical",
+   "mesures": {
+    "vues": 6617,
+    "duree_moyenne_s": 24.2,
+    "partages": 90,
+    "enregistrements": 196,
+    "releve": "2026-12-14 (Instagram)"
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "titre": "appel au téléphone dans le train",
+   "decor": "train",
+   "intro": "ami_type",
+   "format": "sketch",
+   "style": "2d",
+   "scenario": "culture",
+   "publie": true,
+   "cadrage": "vertical",
+   "mesures": {
+    "vues": 1308,
+    "duree_moyenne_s": 11.3,
+    "duree_s": 36,
+    "retention": 0.31,
+    "partages": 1,
+    "enregistrements": 3,
+    "commentaires": 1,
+    "releve": "2026-12-25 (Buffer)"
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "titre": "sushi : vinaigre, mirin et sauce soja",
+   "decor": "sushi",
+   "intro": "ami_type",
+   "format": "sketch",
+   "style": "2d",
+   "scenario": "nourriture",
+   "publie": true,
+   "cadrage": "vertical",
+   "mesures": {
+    "vues": 1329,
+    "duree_moyenne_s": 12.51,
+    "duree_s": 40,
+    "retention": 0.31,
+    "partages": 3,
+    "enregistrements": 5,
+    "commentaires": 1,
+    "releve": "2026-12-25 (Buffer)"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "titre": "prière d'Asr sur un parking à Kamakura",
+   "decor": "parking",
+   "intro": "histoire_vraie",
+   "format": "sketch",
+   "style": "2d",
+   "scenario": "priere",
+   "publie": true,
+   "cadrage": "vertical",
+   "mesures": {
+    "vues": 1376,
+    "duree_moyenne_s": 11.6,
+    "duree_s": 49,
+    "retention": 0.24,
+    "partages": 1,
+    "enregistrements": 5,
+    "commentaires": 1,
+    "releve": "2026-12-25 (Buffer)"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "titre": "gaufrettes au chocolat avec du saké (souvenirs)",
+   "decor": "magasin",
+   "intro": "sketch_souvenir",
+   "format": "sketch",
+   "style": "2d",
+   "scenario": "nourriture",
+   "publie": true,
+   "cadrage": "vertical",
+   "mesures": {
+    "vues": 1383,
+    "duree_moyenne_s": 11.74,
+    "duree_s": 42,
+    "retention": 0.28,
+    "partages": 3,
+    "enregistrements": 16,
+    "commentaires": 1,
+    "releve": "2026-12-25 (Buffer)"
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "titre": "EP18 Gyomu Super près de l'hôtel",
+   "decor": "supermarche",
+   "intro": "day_x",
+   "format": "sketch",
+   "style": "2d",
+   "scenario": "budget",
+   "publie": true,
+   "cadrage": "vertical",
+   "mesures": {
+    "vues": 1366,
+    "duree_moyenne_s": 13.52,
+    "duree_s": 59,
+    "retention": 0.23,
+    "partages": 6,
+    "enregistrements": 30,
+    "commentaires": 7,
+    "releve": "2026-12-25 (Buffer)"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "titre": "EP19 Dhuhr au parc Yoyogi",
+   "decor": "parc",
+   "intro": "day_x",
+   "format": "sketch",
+   "style": "2d",
+   "scenario": "priere",
+   "publie": true,
+   "cadrage": "vertical",
+   "mesures": {
+    "vues": 1123,
+    "duree_moyenne_s": 12.55,
+    "duree_s": 56,
+    "retention": 0.22,
+    "partages": 2,
+    "enregistrements": 10,
+    "commentaires": 3,
+    "releve": "2026-12-25 (Buffer)"
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "titre": "EP20 poubelles du konbini",
+   "decor": "konbini",
+   "intro": "day_x",
+   "format": "sketch",
+   "style": "2d",
+   "scenario": "culture",
+   "publie": true,
+   "cadrage": "vertical",
+   "mesures": {
+    "vues": 371,
+    "duree_moyenne_s": 11.61,
+    "duree_s": 50,
+    "retention": 0.23,
+    "partages": 0,
+    "enregistrements": 2,
+    "commentaires": 1,
+    "releve": "2026-12-25 (Buffer)"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "titre": "EP22 Jumu'ah à Masjid Otsuka",
+   "decor": "mosquee",
+   "intro": "day_x",
+   "format": "sketch",
+   "style": "3d",
+   "scenario": "priere",
+   "publie": true,
+   "cadrage": "vertical",
+   "mesures": {
+    "vues": 1169,
+    "duree_moyenne_s": 11.7,
+    "duree_s": 60,
+    "retention": 0.19,
+    "partages": 5,
+    "enregistrements": 16,
+    "commentaires": 1,
+    "releve": "2026-12-25 (Buffer)"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "titre": "EP23 taiyaki au shotengai",
+   "decor": "shotengai",
+   "intro": "passant_japonais",
+   "format": "sketch",
+   "style": "semi3d",
+   "scenario": "nourriture",
+   "publie": true,
+   "cadrage": "vertical",
+   "mesures": {
+    "vues": 1430,
+    "duree_moyenne_s": 16.68,
+    "duree_s": 64,
+    "retention": 0.26,
+    "partages": 8,
+    "enregistrements": 16,
+    "commentaires": 1,
+    "releve": "2026-12-25 (Buffer)"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "EP24 senbei au shotengai",
+   "decor": "shotengai",
+   "intro": "passant_japonais",
+   "format": "sketch",
+   "style": "semi3d",
+   "scenario": "nourriture",
+   "publie": true,
+   "cadrage": "vertical",
+   "mesures": {
+    "vues": 1162,
+    "duree_moyenne_s": 17.7,
+    "duree_s": 74,
+    "retention": 0.24,
+    "partages": 0,
+    "enregistrements": 4,
+    "commentaires": 1,
+    "releve": "2026-12-25 (Buffer)"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "titre": "Day 13 kanji de l'onigiri (quai)",
+   "decor": "quai",
+   "intro": "passant_japonais",
+   "format": "sketch",
+   "style": "semi3d",
+   "scenario": "nourriture",
+   "publie": true,
+   "cadrage": "vertical",
+   "mesures": {
+    "vues": 421,
+    "duree_moyenne_s": 14.28,
+    "duree_s": 69,
+    "retention": 0.21,
+    "partages": 0,
+    "enregistrements": 6,
+    "commentaires": 3,
+    "releve": "2026-12-25 (Buffer)"
+   }
+  }
+ ]
+}

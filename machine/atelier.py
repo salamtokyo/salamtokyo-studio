@@ -1,0 +1,36 @@
+"""Relie la machine à l'Atelier libre du studio (E-COMMERCE VIDEO y fabrique les décors ; la machine ne touche pas à libre/).
+python machine/atelier.py lancer   → envoie à l'Atelier les vidéos « a_fabriquer » (règle anti-répétition vérifiée avant)
+python machine/atelier.py finir    → pour chaque vidéo « en_fabrication » dont out/<id>.mp4 existe : contrôle + légende → « a_valider »"""
+import json, os, pathlib, subprocess, sys
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'machine'))
+import variete
+SEM = ROOT / 'machine/semaine.json'
+
+def lancer(limite=7):
+    s = json.loads(SEM.read_text())
+    h = [x for x in variete.historique()['videos'] if x.get('publie')]
+    avant = list(h); n = 0
+    for v in sorted([x for x in s['videos'] if x.get('statut') not in ('refuse', 'annule')], key=lambda x: x['date']):
+        if v.get('statut') == 'a_fabriquer' and n < limite:
+            r = variete.refus(v, avant)
+            if r:
+                v['statut'] = 'refuse_regle'; v['refus'] = ' ; '.join(r); print('refusé', v['id'], r)
+            else:
+                cmd = ['gh', 'workflow', 'run', 'atelier.yml', '-f', f"id={v['id']}", '-f', 'etape=ecrire',
+                       '-f', f"message={v['message']}", '-f', f"reglages={json.dumps(v['reglages'], ensure_ascii=False)}"]
+                subprocess.run(cmd, check=True); v['statut'] = 'en_fabrication'; n += 1; print('lancé', v['id'])
+        avant.append(v)
+    SEM.write_text(json.dumps(s, ensure_ascii=False, indent=1))
+
+def finir():
+    s = json.loads(SEM.read_text())
+    for v in s['videos']:
+        if v.get('statut') == 'en_fabrication' and (ROOT / f"out/{v['id']}.mp4").exists():
+            SEM.write_text(json.dumps(s, ensure_ascii=False, indent=1))
+            subprocess.run([sys.executable, str(ROOT / 'machine/apres.py'), v['id']], check=False)
+            s = json.loads(SEM.read_text())
+    SEM.write_text(json.dumps(s, ensure_ascii=False, indent=1))
+
+if __name__ == '__main__':
+    {'lancer': lancer, 'finir': finir}[sys.argv[1]]()

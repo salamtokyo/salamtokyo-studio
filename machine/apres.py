@@ -47,13 +47,19 @@ def legende(ep, v):
         "Titre YouTube ≤ 90 caractères avec #shorts ; titre TikTok ≤ 90 caractères. "
         "Réponds UNIQUEMENT en JSON : {\"instagram\":\"...\",\"youtube_titre\":\"...\",\"tiktok_titre\":\"...\"}",
         json.dumps({"day": ep.get('day'), "cover": ep.get('cover'), "idee": v.get('idee'), "accroche": v.get('accroche'),
-                    "dialogues": {k: ep[k].get('en') for k in ('y1', 'a1', 'v1', 'a2') if k in ep}}, ensure_ascii=False),
+                    "dialogues": {k: ep[k].get('en') for k in ('y1', 'a1', 'v1', 'a2') if k in ep} or [(q, tr or t) for q, t, tr in ep.get('script', [])][:12],
+                    "regle": "parle de nourriture seulement en termes simples (porc, alcool), sans détail d'ingrédient"}, ensure_ascii=False),
         temperature=0.6)
 
 def main(eid):
     sem = json.loads((ROOT / 'machine/semaine.json').read_text())
     v = next(x for x in sem['videos'] if x['id'] == eid)
-    ep = json.loads((ROOT / f'episodes/{eid}.json').read_text())
+    epf = ROOT / f'episodes/{eid}.json'
+    if epf.exists(): ep = json.loads(epf.read_text())
+    else:                                              # vidéo de l'Atelier : on lit le film rangé dans out/
+        o = json.loads((ROOT / f'out/{eid}.json').read_text())
+        ep = {"cover": [o.get('titre', '')], "day": None, "script": [[q, t, tr] for q, t, tr in (o.get('script') or [])],
+              "card_jp": None, "card_en": None}
     mp4 = str(ROOT / f'out/{eid}.mp4')
     c = controle(mp4, ep)
     leg = legende(ep, v)

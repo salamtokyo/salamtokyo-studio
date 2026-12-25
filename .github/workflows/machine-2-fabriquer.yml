@@ -1,9 +1,9 @@
 name: "Machine 2 · Fabriquer les vidéos suivantes"
 # Chaque nuit : fabrique jusqu'à 3 scripts en attente (quota gratuit des voix Gemini), contrôle les images, écrit la légende.
 on:
-  schedule: [{ cron: "30 1 * * *" }]
+  schedule: [{ cron: "30 1 * * *" }, { cron: "15 */3 * * *" }]
   workflow_dispatch:
-permissions: { contents: write }
+permissions: { contents: write, actions: write }
 concurrency: { group: machine, cancel-in-progress: false }
 jobs:
   fabriquer:
@@ -16,6 +16,14 @@ jobs:
       LLM_MODEL: ${{ secrets.LLM_MODEL }}
     steps:
       - uses: actions/checkout@v4
+      - name: "Atelier : finir les vidéos arrivées, lancer les nouvelles"
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          grep -q '"en_fabrication"' machine/semaine.json && { which ffmpeg >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg; }; } || true
+          python machine/atelier.py finir
+          python machine/atelier.py lancer
+          git add machine; git commit -m "Machine : atelier" || true; git pull --rebase -q; git push
       - name: Réécrire les scripts manqués
         run: |
           python machine/reessayer.py
