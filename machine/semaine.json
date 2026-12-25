@@ -80,7 +80,8 @@
    "accroche": "FIRST TRIP TO JAPAN? / ONIGIRI IS A TRAP / HERE IS WHAT TO ORDER",
    "pourquoi": "Le format 'ceci vs cela' est très efficace pour l'éducation rapide et incite à demander la carte pour faire de même.",
    "remake": false,
-   "statut": "script"
+   "statut": "a_revoir",
+   "erreur": "fabrication échouée"
   },
   {
    "id": "m2612247",
