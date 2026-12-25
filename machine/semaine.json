@@ -52,7 +52,14 @@
    "accroche": "CUTEST JAPANESE SNACK / BUT THE SAUCE IS TRICKY / COMMENT HALAL TO BE SAFE",
    "pourquoi": "Le dango est ultra instagrammable, et l'astuce pour choisir les versions sûres comme l'anko rassure les voyageurs.",
    "remake": false,
-   "statut": "script"
+   "statut": "a_valider",
+   "controle": {
+    "ok": null,
+    "problemes": [
+     "contrôle automatique indisponible (HTTP Error 503: Service Unavailable)"
+    ],
+    "duree": 71
+   }
   },
   {
    "id": "m2612245",
