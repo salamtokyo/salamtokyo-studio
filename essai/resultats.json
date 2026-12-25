@@ -1,0 +1,162 @@
+[
+ {
+  "voix": "yusuf",
+  "langue": "fr",
+  "guidage": 0.3,
+  "temperature": 0.75,
+  "note": 0.92,
+  "brut": 0.92,
+  "duree": 4.6,
+  "calcul": 47
+ },
+ {
+  "voix": "yusuf",
+  "langue": "fr",
+  "guidage": 0.0,
+  "temperature": 0.7,
+  "note": 0.94,
+  "brut": 0.94,
+  "duree": 6.4,
+  "calcul": 45
+ },
+ {
+  "voix": "yusuf",
+  "langue": "fr",
+  "guidage": 0.5,
+  "temperature": 0.6,
+  "note": 1.0,
+  "brut": 1.0,
+  "duree": 6.2,
+  "calcul": 42
+ },
+ {
+  "voix": "yusuf",
+  "langue": "fr",
+  "guidage": 0.0,
+  "temperature": 0.85,
+  "note": 0.84,
+  "brut": 0.84,
+  "duree": 6.5,
+  "calcul": 41
+ },
+ {
+  "voix": "yusuf",
+  "langue": "fr",
+  "guidage": 0.2,
+  "temperature": 0.55,
+  "note": 1.0,
+  "brut": 1.0,
+  "duree": 7.0,
+  "calcul": 43
+ },
+ {
+  "voix": "yusuf",
+  "langue": "fr",
+  "guidage": 0.3,
+  "temperature": 0.75,
+  "note": 0.5,
+  "brut": 0.95,
+  "duree": 4.0,
+  "calcul": 30
+ },
+ {
+  "voix": "yusuf",
+  "langue": "fr",
+  "guidage": 0.0,
+  "temperature": 0.7,
+  "note": 0.91,
+  "brut": 0.91,
+  "duree": 4.6,
+  "calcul": 34
+ },
+ {
+  "voix": "yusuf",
+  "langue": "fr",
+  "guidage": 0.5,
+  "temperature": 0.6,
+  "note": 0.84,
+  "brut": 0.84,
+  "duree": 3.6,
+  "calcul": 29
+ },
+ {
+  "voix": "yusuf",
+  "langue": "fr",
+  "guidage": 0.0,
+  "temperature": 0.85,
+  "note": 0.93,
+  "brut": 0.93,
+  "duree": 4.2,
+  "calcul": 32
+ },
+ {
+  "voix": "yusuf",
+  "langue": "fr",
+  "guidage": 0.2,
+  "temperature": 0.55,
+  "note": 0.94,
+  "brut": 0.94,
+  "duree": 4.0,
+  "calcul": 31
+ },
+ {
+  "voix": "yusuf",
+  "langue": "ar",
+  "guidage": 0.3,
+  "temperature": 0.75,
+  "note": 0.95,
+  "brut": 0.95,
+  "duree": 6.3,
+  "calcul": 42
+ },
+ {
+  "voix": "yusuf",
+  "langue": "ar",
+  "guidage": 0.0,
+  "temperature": 0.7,
+  "note": 0.95,
+  "brut": 0.95,
+  "duree": 6.2,
+  "calcul": 41
+ },
+ {
+  "voix": "yusuf",
+  "langue": "ar",
+  "guidage": 0.5,
+  "temperature": 0.6,
+  "note": 0.94,
+  "brut": 0.94,
+  "duree": 4.5,
+  "calcul": 33
+ },
+ {
+  "voix": "yusuf",
+  "langue": "ar",
+  "guidage": 0.0,
+  "temperature": 0.85,
+  "note": 0.91,
+  "brut": 0.91,
+  "duree": 6.4,
+  "calcul": 42
+ },
+ {
+  "voix": "yusuf",
+  "langue": "ar",
+  "guidage": 0.2,
+  "temperature": 0.55,
+  "note": 1.0,
+  "brut": 1.0,
+  "duree": 6.0,
+  "calcul": 41
+ },
+ {
+  "voix": "yusuf",
+  "langue": "en",
+  "guidage": 0.5,
+  "temperature": 0.75,
+  "note": 0.94,
+  "brut": 0.94,
+  "duree": 5.9,
+  "calcul": 41
+ }
+]
