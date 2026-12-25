@@ -24,7 +24,7 @@ jobs:
       - name: Vidéos en attente
         id: file
         run: |
-          IDS=$(python3 -c "import json;c=json.load(open('machine/config.json'));v=json.load(open('machine/semaine.json'))['videos'] if __import__('os').path.exists('machine/semaine.json') else [];print(' '.join(x['id'] for x in v if x['statut']=='script'][:c['fabrications_par_jour']]))")
+          IDS=$(python3 machine/en_attente.py)
           echo "ids=$IDS" >> $GITHUB_OUTPUT; echo "À fabriquer : ${IDS:-rien}"
       - name: Installer le moteur
         if: steps.file.outputs.ids != ''
