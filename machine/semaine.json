@@ -54,11 +54,10 @@
    "remake": false,
    "statut": "a_valider",
    "controle": {
-    "ok": null,
-    "problemes": [
-     "contrôle automatique indisponible (HTTP Error 503: Service Unavailable)"
-    ],
-    "duree": 71
+    "ok": true,
+    "problemes": [],
+    "duree": 71,
+    "note": "contrôlé à la main le 25/12 (IA indisponible), image de fin effacée"
    }
   },
   {
@@ -69,8 +68,7 @@
    "accroche": "TOKYO STREET FOOD 101 / THE SECRET TO SAFE SNACKS / WATCH UNTIL THE END",
    "pourquoi": "L'interaction authentique avec une locale (obaachan) crée de l'émotion et de la confiance envers le compte.",
    "remake": false,
-   "statut": "a_revoir",
-   "erreur": "fabrication échouée"
+   "statut": "script"
   },
   {
    "id": "m2612246",
@@ -80,8 +78,7 @@
    "accroche": "FIRST TRIP TO JAPAN? / ONIGIRI IS A TRAP / HERE IS WHAT TO ORDER",
    "pourquoi": "Le format 'ceci vs cela' est très efficace pour l'éducation rapide et incite à demander la carte pour faire de même.",
    "remake": false,
-   "statut": "a_revoir",
-   "erreur": "fabrication échouée"
+   "statut": "script"
   },
   {
    "id": "m2612247",
