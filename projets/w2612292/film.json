@@ -1,0 +1,214 @@
+{
+ "titre": "Where to pray in Tokyo",
+ "accroche": "PRAYER SPACES|IN TOKYO",
+ "style": "semi3d",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": false,
+ "couleur_fond": "",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "change": true,
+   "voix": "jeune_homme",
+   "taille": 1.78,
+   "haut": "#008000"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "change": true,
+   "voix": "jeune_femme",
+   "taille": 1.62,
+   "hijab": "#FFC0CB"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "mosquee",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "",
+   "acteurs": [
+    {
+     "id": "amira",
+     "place": "centre",
+     "jeu": "friendly",
+     "assis": false
+    },
+    {
+     "id": "yusuf",
+     "place": "fond1",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "Where do you pray in Tokyo? Three places.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "talk",
+     "geste": "salue",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "WHERE TO PRAY?",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "One: mosques. Tokyo has more than one, with space for sisters too.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "talk",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "1",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Two: prayer rooms. Some malls and big stores have a quiet room, often with a place for wudu.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "talk",
+     "geste": "parle",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "2",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "In a shopping mall? Subhanallah.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "surprised",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "amira",
+     "autres": "smug",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "2",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Three: the airport. Haneda and Narita both have prayer rooms, so you can pray the moment you land.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "talk",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "3",
+     "duree": 7,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "priere",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Every mosque and prayer room is in the guide, airports included. Get yours at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "salamtokyo.com",
+     "duree": 7,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "Where to pray in Tokyo? 🕌✨ Explore the best spots with Yusuf and Amira. #SalamTokyo #TokyoMuslim #HalalJapan",
+ "hashtags": [
+  "SalamTokyo",
+  "MuslimTravel",
+  "JapanGuide"
+ ],
+ "id": "w2612292",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (question à la caméra) : 1re seconde, Amira regarde la caméra : \"Where do you pray in Tokyo? Three places.\" Gros chiffres 1, 2, 3 qui s'affichent à l'écran au fil de la vidéo. Décor : salle de prière lumineuse (décor mosquee), lieu respecté. 1 : Amira : \"One: mosques. Tokyo has more than one, with space for sisters too.\" 2 : Amira : \"Two: prayer rooms. Some malls and big stores have a quiet room, often with a place for wudu.\" Yusuf, étonné : \"In a shopping mall? Subhanallah.\" 3 : Amira : \"Three: the airport. Haneda and Narita both have prayer rooms, so you can pray the moment you land.\" Yusuf se met en rang pour prier, calme. Amira : \"Every mosque and prayer room is in the guide, airports included. Get yours at salamtokyo.com!\" Ton doux, aucune blague sur la prière elle-même.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (question à la caméra) : 1re seconde, Amira regarde la caméra : \"Where do you pray in Tokyo? Three places.\" Gros chiffres 1, 2, 3 qui s'affichent à l'écran au fil de la vidéo. Décor : salle de prière lumineuse (décor mosquee), lieu respecté. 1 : Amira : \"One: mosques. Tokyo has more than one, with space for sisters too.\" 2 : Amira : \"Two: prayer rooms. Some malls and big stores have a quiet room, often with a place for wudu.\" Yusuf, étonné : \"In a shopping mall? Subhanallah.\" 3 : Amira : \"Three: the airport. Haneda and Narita both have prayer rooms, so you can pray the moment you land.\" Yusuf se met en rang pour prier, calme. Amira : \"Every mosque and prayer room is in the guide, airports included. Get yours at salamtokyo.com!\" Ton doux, aucune blague sur la prière elle-même.",
+   "t": "2026-12-25T17:57:18Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai réalisé une vidéo verticale rythmée de 34 secondes mettant en scène Yusuf et Amira dans une salle de prière. Les répliques sont intégrées mot à mot, avec les grands chiffres 1, 2, 3 à l'écran et une ambiance calme.",
+   "t": "2026-12-25T17:57:18Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}
