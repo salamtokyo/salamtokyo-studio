@@ -1,0 +1,210 @@
+{
+ "titre": "Fajr à Tokyo",
+ "accroche": "FAJR IN TOKYO|Where is the qibla?",
+ "style": "3d",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": false,
+ "couleur_fond": "",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "femme_vive"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "salon",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "aucune",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche",
+     "jeu": "neutral",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "droite",
+     "jeu": "skeptic",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "priere",
+     "objet": "",
+     "vers": "",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "30 seconds earlier…",
+     "duree": 2.5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Fajr in a room this small? Where is the qibla even?",
+     "langue": "en",
+     "trad": {},
+     "jeu": "worried",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "amira",
+     "autres": "smug",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Step one: in Tokyo the qibla is west-northwest, about 293 degrees. Check your compass app.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "montre",
+     "objet": "📱",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "STEP 1: 293° WNW",
+     "duree": 6,
+     "pause": 0.3,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Step two: Fajr is early, around 5:15 in winter. Set an alarm the night before.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "talk",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "STEP 2: FAJR ~5:15 AM",
+     "duree": 5.5,
+     "pause": 0.3,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Step three: no prayer mat? A clean towel works.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "parle",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "delight",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "STEP 3: CLEAN TOWEL",
+     "duree": 4,
+     "pause": 0.4,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "So the air conditioner wasn't the qibla.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "grin",
+     "geste": "facepalm",
+     "objet": "",
+     "vers": "amira",
+     "autres": "laugh",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 3.5,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "No. Prayer times and tips are all in the guide. Get yours at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "friendly",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "salamtokyo.com",
+     "duree": 5.5,
+     "pause": 0.5,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "Praying Fajr in a tiny Tokyo hotel room? Amira has the 3 steps you need! 🧭",
+ "hashtags": [
+  "#SalamTokyo",
+  "#MuslimInJapan",
+  "#TokyoTravel",
+  "#HalalTokyo",
+  "#Qibla"
+ ],
+ "id": "w2612303",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (la fin d'abord) : 1re image, Yusuf en position de prière… face au climatiseur, Amira le regarde, bras croisés. Texte à l'écran : \"30 seconds earlier…\" Décor : petite chambre d'hôtel japonaise (décor salon), il fait encore nuit dehors. Yusuf, endormi : \"Fajr in a room this small? Where is the qibla even?\" Amira (tuto, 3 étapes affichées à l'écran) : \"Step one: in Tokyo the qibla is west-northwest, about 293 degrees. Check your compass app.\" \"Step two: Fajr is early, around 5:15 in winter. Set an alarm the night before.\" \"Step three: no prayer mat? A clean towel works.\" Yusuf se tourne dans la bonne direction, sourit. Yusuf : \"So the air conditioner wasn't the qibla.\" Amira : \"No. Prayer times and tips are all in the guide. Get yours at salamtokyo.com!\"",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (la fin d'abord) : 1re image, Yusuf en position de prière… face au climatiseur, Amira le regarde, bras croisés. Texte à l'écran : \"30 seconds earlier…\" Décor : petite chambre d'hôtel japonaise (décor salon), il fait encore nuit dehors. Yusuf, endormi : \"Fajr in a room this small? Where is the qibla even?\" Amira (tuto, 3 étapes affichées à l'écran) : \"Step one: in Tokyo the qibla is west-northwest, about 293 degrees. Check your compass app.\" \"Step two: Fajr is early, around 5:15 in winter. Set an alarm the night before.\" \"Step three: no prayer mat? A clean towel works.\" Yusuf se tourne dans la bonne direction, sourit. Yusuf : \"So the air conditioner wasn't the qibla.\" Amira : \"No. Prayer times and tips are all in the guide. Get yours at salamtokyo.com!\"",
+   "t": "2026-12-25T17:57:14Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai réalisé l'épisode au format vertical en 3D avec Yusuf et Amira dans leur chambre d'hôtel à Tokyo avant l'aube. L'accroche démarre directement sur Yusuf face au climatiseur avant le flash-back de 30 secondes, et toutes les répliques sont reproduites mot pour mot.",
+   "t": "2026-12-25T17:57:14Z"
+  }
+ ],
+ "ecrit_par": "gemini-flash-latest",
+ "a_construire": []
+}
