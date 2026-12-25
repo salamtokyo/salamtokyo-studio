@@ -1,0 +1,449 @@
+{
+ "titre": "The Power of Sumimasen",
+ "accroche": "1 WORD. 3 MEANINGS.|POV: you only learned one Japanese word.",
+ "style": "anime",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": true,
+ "couleur_fond": "#000000",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "change": true,
+   "voix": "jeune_homme",
+   "taille": 1.75,
+   "haut": "#228B22"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "change": true,
+   "voix": "jeune_femme",
+   "taille": 1.62,
+   "hijab": "#FF69B4"
+  },
+  {
+   "id": "sarariman",
+   "nom": "Salaryman",
+   "modele": "homme",
+   "voix": "grave",
+   "taille": 1.7
+  },
+  {
+   "id": "waiter",
+   "nom": "Waiter",
+   "modele": "vendeur",
+   "voix": "homme_energique",
+   "taille": 1.72
+  },
+  {
+   "id": "passerby",
+   "nom": "Japanese Woman",
+   "modele": "femme",
+   "voix": "douce",
+   "taille": 1.6
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "ruenuit",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "smug",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "large",
+     "effet": "",
+     "son": "",
+     "ecran": "1 WORD. 3 MEANINGS.",
+     "duree": 1.5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "large",
+     "effet": "",
+     "son": "",
+     "ecran": "POV: you only learned one Japanese word.",
+     "duree": 2,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "ruenuit",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "droite",
+     "jeu": "worried",
+     "assis": false
+    },
+    {
+     "id": "sarariman",
+     "place": "gauche",
+     "jeu": "surprised",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "「すみません！」",
+     "langue": "ja",
+     "trad": {
+      "en": "Sorry!"
+     },
+     "jeu": "worried",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "sarariman",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "secousse",
+     "son": "pas",
+     "ecran": "",
+     "duree": 2.5,
+     "pause": 0.5,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "ruenuit",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "smug",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "parle",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 1.5,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "terrasse",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche",
+     "jeu": "happy",
+     "assis": true
+    },
+    {
+     "id": "waiter",
+     "place": "fond1",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "「すみません！」",
+     "langue": "ja",
+     "trad": {
+      "en": "Excuse me!"
+     },
+     "jeu": "happy",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "waiter",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0.5,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "ruenuit",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "grin",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "grin",
+     "geste": "parle",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 1.5,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "konbini",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "konbini",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "delight",
+     "assis": false
+    },
+    {
+     "id": "passerby",
+     "place": "droite",
+     "jeu": "friendly",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "「すみません！」",
+     "langue": "ja",
+     "trad": {
+      "en": "Thank you!"
+     },
+     "jeu": "happy",
+     "geste": "salue",
+     "objet": "",
+     "vers": "passerby",
+     "autres": "friendly",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2.5,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
+     "qui": "passerby",
+     "texte": "「日本語、上手ですね！」",
+     "langue": "ja",
+     "trad": {
+      "en": "Your Japanese is good!"
+     },
+     "jeu": "happy",
+     "geste": "applaudit",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "smug",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "ruenuit",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "smug",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "droite",
+     "jeu": "friendly",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "I know ONE word.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "",
+     "autres": "skeptic",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 2,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "parle",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5.5,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Five phrases and you'll get smiles everywhere. They're in the guide.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "",
+     "autres": "happy",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4.5,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Get yours at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.5,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "One word to rule them all in Tokyo! 🇯🇵 Learn how to use 'Sumimasen' like a pro.",
+ "hashtags": [
+  "salamtokyo",
+  "sumimasen",
+  "japaneselesson",
+  "musliminjapan",
+  "tokyovibes"
+ ],
+ "id": "w2612281",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (chiffre-choc) : 1re seconde, en très gros : \"1 WORD. 3 MEANINGS.\" puis \"POV: you only learned one Japanese word.\" Décor : rue de Tokyo la nuit, néons (décor ruenuit). Format POV : Yusuf parle face caméra entre chaque mini-scène. Yusuf bouscule quelqu'un : 「すみません！」 (sous-titre : Sorry!). Yusuf appelle un serveur depuis une terrasse : 「すみません！」 (sous-titre : Excuse me!). On lui tient la porte : 「すみません！」 (sous-titre : Thank you!). Une passante japonaise sourit : 「日本語、上手ですね！」 (sous-titre : Your Japanese is good!) Yusuf, fier : \"I know ONE word.\" Amira : \"Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.\" Amira : \"Five phrases and you'll get smiles everywhere. They're in the guide. Get yours at salamtokyo.com!\" Humour gentil, jamais sur les Japonais ni leur accent.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (chiffre-choc) : 1re seconde, en très gros : \"1 WORD. 3 MEANINGS.\" puis \"POV: you only learned one Japanese word.\" Décor : rue de Tokyo la nuit, néons (décor ruenuit). Format POV : Yusuf parle face caméra entre chaque mini-scène. Yusuf bouscule quelqu'un : 「すみません！」 (sous-titre : Sorry!). Yusuf appelle un serveur depuis une terrasse : 「すみません！」 (sous-titre : Excuse me!). On lui tient la porte : 「すみません！」 (sous-titre : Thank you!). Une passante japonaise sourit : 「日本語、上手ですね！」 (sous-titre : Your Japanese is good!) Yusuf, fier : \"I know ONE word.\" Amira : \"Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.\" Amira : \"Five phrases and you'll get smiles everywhere. They're in the guide. Get yours at salamtokyo.com!\" Humour gentil, jamais sur les Japonais ni leur accent.",
+   "t": "2026-12-25T17:57:11Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai réalisé une vidéo verticale au style animé de 34 secondes, centrée sur le mot multifonction 'Sumimasen'. Yusuf utilise ce seul mot dans trois contextes différents (excuse, appel, merci) avant qu'Amira n'explique son usage et propose le guide.",
+   "t": "2026-12-25T17:57:11Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}
