@@ -1,0 +1,248 @@
+{
+ "titre": "Don't Do This in Tokyo",
+ "accroche": "DON'T DO THIS|in Tokyo",
+ "style": "pixel",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": false,
+ "couleur_fond": "#FFD54F",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "femme_vive"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "studio",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "aucune",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche",
+     "jeu": "neutral",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "droite",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "large",
+     "effet": "noir",
+     "son": "ding",
+     "ecran": "DON'T DO THIS IN TOKYO.",
+     "duree": 1.2,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "The menu says pork-free, so it's halal.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "parle",
+     "objet": "",
+     "vers": "amira",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "1",
+     "duree": 3.2,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Pork-free isn't the same as halal. Check the label: certified, Muslim-owned, or pork-free only.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "stern",
+     "geste": "refuse",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "worried",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5.4,
+     "pause": 0.3,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Tokyo has one mosque, right?",
+     "langue": "en",
+     "trad": {},
+     "jeu": "talk",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "amira",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "2",
+     "duree": 2.5,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Wrong. There are several, plus prayer rooms in malls and airports.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4.5,
+     "pause": 0.3,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "I don't speak Japanese, so I can't ask.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "worried",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "amira",
+     "autres": "smug",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "3",
+     "duree": 3,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Show this card. It asks for you, politely.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "donne",
+     "objet": "carte",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 3.6,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Three mistakes, zero dignity.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "worried",
+     "geste": "facepalm",
+     "objet": "",
+     "vers": "amira",
+     "autres": "laugh",
+     "cadrage": "moyen",
+     "effet": "secousse",
+     "son": "boum",
+     "ecran": "",
+     "duree": 2.8,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "All three are fixed in the guide. Get yours at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "large",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 4.5,
+     "pause": 0.2,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "halal",
+  "jp": [
+   "ハラール対応",
+   "していますか？"
+  ],
+  "jp2": [],
+  "en": "Is this halal?",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "3 mistakes every Muslim tourist makes in Tokyo! 🗼 Don't get caught out, grab your guide at salamtokyo.com",
+ "hashtags": [
+  "#SalamTokyo",
+  "#MuslimTravel",
+  "#HalalJapan",
+  "#TokyoTips"
+ ],
+ "id": "w2701026",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (texte seul) : 1re seconde, carton texte seul, en très gros : \"DON'T DO THIS IN TOKYO.\" Puis le fond uni coloré (décor studio). Chiffres 1, 2, 3 à l'écran. 1 : Yusuf : \"The menu says pork-free, so it's halal.\" Amira : \"Pork-free isn't the same as halal. Check the label: certified, Muslim-owned, or pork-free only.\" 2 : Yusuf : \"Tokyo has one mosque, right?\" Amira : \"Wrong. There are several, plus prayer rooms in malls and airports.\" 3 : Yusuf : \"I don't speak Japanese, so I can't ask.\" Amira lui tend une carte : \"Show this card. It asks for you, politely.\" Yusuf : \"Three mistakes, zero dignity.\" Amira : \"All three are fixed in the guide. Get yours at salamtokyo.com!\"",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (texte seul) : 1re seconde, carton texte seul, en très gros : \"DON'T DO THIS IN TOKYO.\" Puis le fond uni coloré (décor studio). Chiffres 1, 2, 3 à l'écran. 1 : Yusuf : \"The menu says pork-free, so it's halal.\" Amira : \"Pork-free isn't the same as halal. Check the label: certified, Muslim-owned, or pork-free only.\" 2 : Yusuf : \"Tokyo has one mosque, right?\" Amira : \"Wrong. There are several, plus prayer rooms in malls and airports.\" 3 : Yusuf : \"I don't speak Japanese, so I can't ask.\" Amira lui tend une carte : \"Show this card. It asks for you, politely.\" Yusuf : \"Three mistakes, zero dignity.\" Amira : \"All three are fixed in the guide. Get yours at salamtokyo.com!\"",
+   "t": "2026-12-25T17:57:21Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai créé la vidéo au format vertical en pixel art dans le décor studio, en reprenant mot pour mot chaque réplique et les 3 erreurs de Yusuf. L'accroche démarre directement avec le carton textuel d'avertissement et se conclut sur l'écran halal de la série.",
+   "t": "2026-12-25T17:57:21Z"
+  }
+ ],
+ "ecrit_par": "gemini-flash-latest",
+ "a_construire": []
+}
