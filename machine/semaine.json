@@ -8,7 +8,14 @@
    "accroche": "NEW YEAR IN TOKYO / WATCH OUT FOR THIS FISH / IT MIGHT NOT BE HALAL",
    "pourquoi": "Le contraste entre le décor festif du Nouvel An et le risque caché du saindoux incite à la vigilance et au commentaire.",
    "remake": false,
-   "statut": "script"
+   "statut": "a_revoir",
+   "controle": {
+    "ok": false,
+    "problemes": [
+     "Image 6 : présence d'une icône d'image cassée / non chargée au-dessus du bouton de redirection."
+    ],
+    "duree": 65
+   }
   },
   {
    "id": "m2612242",
