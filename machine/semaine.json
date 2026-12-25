@@ -37,8 +37,15 @@
    "accroche": "HUNGRY IN SHIBUYA? / DON'T GRAB THAT ONIGIRI / CHECK THE FILLING FIRST",
    "pourquoi": "L'onigiri est l'en-cas numéro 1 au Japon, savoir lesquels éviter est une information cruciale qui booste les enregistrements.",
    "remake": false,
-   "statut": "script",
-   "essais": 1
+   "statut": "a_revoir",
+   "essais": 1,
+   "controle": {
+    "ok": false,
+    "problemes": [
+     "Image 6 : présence d'une icône d'image manquante/cassée au-dessus du bouton."
+    ],
+    "duree": 65
+   }
   },
   {
    "id": "m2612244",
