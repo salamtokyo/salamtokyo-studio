@@ -6,7 +6,7 @@ D = M.decors(); R = M.RACINE
 C = dict(decors={k: dict(nom=d['nom'], nom_en=d.get('nom_en', d['nom']), description=d.get('description', ''), idees=d.get('idees', ''), stand=bool(d.get('stand')), interieur=bool(d.get('interieur')), sans_chaussures=bool(d.get('sans_chaussures')), image=f'libre/apercus/{k}.jpg') for k, d in D.items()},
          designs={k: v for k, v in M.STYLES.items()}, intros={k: dict(duree=v[0], description=v[2]) for k, v in intros.INTROS.items()}, cameras={k: v[2] for k, v in intros.CAMERAS.items()}, moments=[m for m in M.MOMENTS if m], formats=list(M.FORMATS), plats=list(PLATS))
 json.dump(C, open(R + '/libre/catalogue.json', 'w'), ensure_ascii=False, indent=1); L = ['''# Catalogue du studio : décors, designs, intros, caméras
-Fichier écrit par `python libre/catalogue.py`. La même liste est dans `libre/catalogue.json`. Tenu par le chat du studio (décors, designs, voix) ; la machine le lit sans le modifier.
+Fichier écrit par `python libre/faire_catalogue.py`. La même liste est dans `libre/catalogue.json`. Tenu par le chat du studio (décors, designs, voix) ; la machine le lit sans le modifier.
 
 ## Pour la machine
 Tout se choisit par son nom dans `reglages`, envoyé à `atelier.yml` :

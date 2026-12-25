@@ -1,5 +1,5 @@
 # Catalogue du studio : décors, designs, intros, caméras
-Fichier écrit par `python libre/catalogue.py`. La même liste est dans `libre/catalogue.json`. Tenu par le chat du studio (décors, designs, voix) ; la machine le lit sans le modifier.
+Fichier écrit par `python libre/faire_catalogue.py`. La même liste est dans `libre/catalogue.json`. Tenu par le chat du studio (décors, designs, voix) ; la machine le lit sans le modifier.
 
 ## Pour la machine
 Tout se choisit par son nom dans `reglages`, envoyé à `atelier.yml` :

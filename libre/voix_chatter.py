@@ -12,6 +12,7 @@ def modele():
         torch.set_num_threads(os.cpu_count())
         for k in range(5):
             try: _M = ChatterboxMultilingualTTS.from_pretrained(device='cpu'); break
+            except (AttributeError, ImportError, TypeError): raise           # erreur de programme : inutile d'attendre
             except Exception as e:
                 print('modèle de voix : nouvel essai', type(e).__name__, str(e)[:200], flush=True); time.sleep(30 * (k + 1))
         if _M is None: raise RuntimeError('modèle Chatterbox indisponible')
