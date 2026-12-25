@@ -1,0 +1,242 @@
+{
+ "titre": "Le kanji qui sauve le dîner",
+ "accroche": "LE KANJI À RETENIR|豚 = PORK",
+ "style": "papier",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": true,
+ "couleur_fond": "#F4EBD9",
+ "voix_narration": "narrateur",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "femme_vive"
+  },
+  {
+   "id": "employe",
+   "nom": "Employé konbini",
+   "modele": "vendeur",
+   "voix": "homme_pose",
+   "taille": 1.72,
+   "peau": "#F0C8A0",
+   "cheveux": "#111111",
+   "coupe": "court",
+   "couvre": "casquette",
+   "couvre_couleur": "#1E3A8A",
+   "haut": "#2563EB",
+   "interieur": "#FFFFFF",
+   "bas": "#1E293B",
+   "tablier": "#1E3A8A"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "konbini",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "konbini",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche",
+     "jeu": "longing",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "centre",
+     "jeu": "neutral",
+     "assis": false
+    },
+    {
+     "id": "employe",
+     "place": "droite",
+     "jeu": "friendly",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "gros",
+     "effet": "flash",
+     "son": "ding",
+     "ecran": "豚 : buta = PORK",
+     "duree": 1.5,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "I'm starving. They all look the same anyway.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "longing",
+     "geste": "tient",
+     "objet": "onigiri",
+     "vers": "amira",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 3.8,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "See this one? 豚. Buta. Pork. Learn this one first.",
+     "langue": "ja",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 4.5,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "employe",
+     "texte": "こちらは豚肉入りです。鮭はお肉なしですよ。",
+     "langue": "ja",
+     "trad": {
+      "en": "This one has pork. The salmon one has no meat."
+     },
+     "jeu": "friendly",
+     "geste": "montre",
+     "objet": "onigiri",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4.8,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "鮭、ひとつください！",
+     "langue": "ja",
+     "trad": {
+      "en": "One salmon, please!"
+     },
+     "jeu": "happy",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "employe",
+     "autres": "delight",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 2.2,
+     "pause": 0.3,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "One kanji just saved my dinner.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "mange",
+     "objet": "onigiri",
+     "vers": "amira",
+     "autres": "grin",
+     "cadrage": "tres_gros",
+     "effet": "",
+     "son": "croc",
+     "ecran": "",
+     "duree": 3.2,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Learn the kanji for pork and alcohol in the guide. Get yours at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 5.2,
+     "pause": 0.4,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "phrase",
+  "jp": [
+   "こちらは豚肉",
+   "入りです。"
+  ],
+  "jp2": [
+   "鮭はお肉なし",
+   "ですよ。"
+  ],
+  "en": "This one has pork.",
+  "en2": "The salmon one has no meat."
+ },
+ "fin": "halal",
+ "legende": "One kanji can save your dinner in Tokyo! Memorize 豚 (buta = pork) before stepping into any konbini.",
+ "hashtags": [
+  "#SalamTokyo",
+  "#HalalJapan",
+  "#TokyoKonbini",
+  "#HalalTravel",
+  "#JapanTips"
+ ],
+ "id": "w2612314",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (mot japonais) : 1re seconde, le kanji 豚 en énorme au centre de l'écran, avec « buta = PORK » en dessous. Puis la scène. Décor : konbini la nuit (décor konbini), étagère d'onigiri. Yusuf attrape un onigiri au hasard : \"I'm starving. They all look the same anyway.\" Amira lui montre l'étiquette du doigt : \"See this one? 豚. Buta. Pork. Learn this one first.\" Employé du konbini (japonais, poli) : 「こちらは豚肉入りです。鮭はお肉なしですよ。」 (sous-titre : This one has pork. The salmon one has no meat.) Yusuf : 「鮭、ひとつください！」 (sous-titre : One salmon, please!) Yusuf, la bouche pleine : \"One kanji just saved my dinner.\" Amira : \"Learn the kanji for pork and alcohol in the guide. Get yours at salamtokyo.com!\" Ne parle que du porc : aucun ingrédient précis en plus.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (mot japonais) : 1re seconde, le kanji 豚 en énorme au centre de l'écran, avec « buta = PORK » en dessous. Puis la scène. Décor : konbini la nuit (décor konbini), étagère d'onigiri. Yusuf attrape un onigiri au hasard : \"I'm starving. They all look the same anyway.\" Amira lui montre l'étiquette du doigt : \"See this one? 豚. Buta. Pork. Learn this one first.\" Employé du konbini (japonais, poli) : 「こちらは豚肉入りです。鮭はお肉なしですよ。」 (sous-titre : This one has pork. The salmon one has no meat.) Yusuf : 「鮭、ひとつください！」 (sous-titre : One salmon, please!) Yusuf, la bouche pleine : \"One kanji just saved my dinner.\" Amira : \"Learn the kanji for pork and alcohol in the guide. Get yours at salamtokyo.com!\" Ne parle que du porc : aucun ingrédient précis en plus.",
+   "t": "2026-12-25T17:57:24Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai adapté votre scène au mot près dans le style papier découpé en format vertical, avec l'ambiance sonore du konbini de nuit et sans musique. L'intro démarre immédiatement avec le kanji 豚 géant à l'écran, avant d'enchaîner sur la dispute amicale autour du rayon onigiri et le carton final Halal.",
+   "t": "2026-12-25T17:57:24Z"
+  }
+ ],
+ "ecrit_par": "gemini-flash-latest",
+ "a_construire": []
+}
