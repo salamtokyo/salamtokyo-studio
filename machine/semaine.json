@@ -25,8 +25,9 @@
    "accroche": "JAPANESE CRACKERS ALERT / MIRIN IS EVERYWHERE / SAVE THIS FOR TOKYO",
    "pourquoi": "L'aspect visuel appétissant du senbei glacé opposé à la présence d'alcool invisible génère de la frustration positive et des clics.",
    "remake": false,
-   "statut": "script",
-   "essais": 1
+   "statut": "a_revoir",
+   "essais": 1,
+   "erreur": "fabrication échouée"
   },
   {
    "id": "m2612243",
