@@ -1,0 +1,224 @@
+{
+ "titre": "Perdus à Shibuya",
+ "accroche": "NOT LOST|Definitely lost",
+ "style": "anime",
+ "intro": "tableau",
+ "camera": "cinema",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": true,
+ "couleur_fond": "",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme"
+  },
+  {
+   "id": "passant",
+   "nom": "Passant japonais",
+   "modele": "homme",
+   "voix": "homme_pose",
+   "taille": 1.7,
+   "peau": "#E0AC69",
+   "cheveux": "#111111",
+   "coupe": "court",
+   "lunettes": true
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "shibuya",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "smug",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "droite",
+     "jeu": "skeptic",
+     "assis": false
+    },
+    {
+     "id": "passant",
+     "place": "gauche"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "We are not lost. I know exactly where we are.",
+     "langue": "en",
+     "trad": {
+      "fr": "On n'est pas perdus. Je sais exactement où on est."
+     },
+     "jeu": "talk",
+     "geste": "bras_croises",
+     "objet": "",
+     "vers": "amira",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Yusuf, on est passés devant ce feu trois fois.",
+     "langue": "fr",
+     "trad": {
+      "en": "Yusuf, we've passed this light three times."
+     },
+     "jeu": "stern",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "すみません、駅はどこですか？",
+     "langue": "ja",
+     "trad": {
+      "fr": "Excusez-moi, où est la gare ?",
+      "en": "Excuse me, where is the station?"
+     },
+     "jeu": "friendly",
+     "geste": "salue",
+     "objet": "",
+     "vers": "passant",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "passant",
+     "texte": "駅ですか？後ろですよ。",
+     "langue": "ja",
+     "trad": {
+      "fr": "La gare ? C'est derrière vous.",
+      "en": "The station? It's behind you."
+     },
+     "jeu": "talk",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "الحمد لله، وجدناها أخيراً!",
+     "langue": "ar",
+     "trad": {
+      "fr": "Dieu soit loué, on l'a enfin trouvée !",
+      "en": "Praise be to God, we finally found it!"
+     },
+     "jeu": "happy",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Je le savais, je voulais juste te montrer la vue.",
+     "langue": "fr",
+     "trad": {
+      "en": "I knew it, I just wanted to show you the view."
+     },
+     "jeu": "smug",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "amira",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 1,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "",
+ "legende": "Yusuf et sa légendaire orientation... #Shibuya #LostInTokyo #AnimeStyle",
+ "hashtags": [
+  "Tokyo",
+  "Shibuya",
+  "Lost",
+  "Travel",
+  "Japan"
+ ],
+ "id": "essaideco2",
+ "prompt": "Yusuf et Amira au grand carrefour de Shibuya la nuit. Utilise exactement ces répliques, rien d'autre. Yusuf en anglais : « We are not lost. I know exactly where we are. ». Amira en français : « Yusuf, on est passés devant ce feu trois fois. ». Yusuf en japonais à un passant (homme japonais) : « すみません、駅はどこですか？ ». Le passant en japonais : « 駅ですか？後ろですよ。 ». Amira en arabe : « الحمد لله، وجدناها أخيراً! ». Yusuf en français : « Je le savais, je voulais juste te montrer la vue. ». Accroche : NOT LOST|Definitely lost",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Yusuf et Amira au grand carrefour de Shibuya la nuit. Utilise exactement ces répliques, rien d'autre. Yusuf en anglais : « We are not lost. I know exactly where we are. ». Amira en français : « Yusuf, on est passés devant ce feu trois fois. ». Yusuf en japonais à un passant (homme japonais) : « すみません、駅はどこですか？ ». Le passant en japonais : « 駅ですか？後ろですよ。 ». Amira en arabe : « الحمد لله، وجدناها أخيراً! ». Yusuf en français : « Je le savais, je voulais juste te montrer la vue. ». Accroche : NOT LOST|Definitely lost",
+   "t": "2026-12-25T18:35:10Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai réalisé ton film à Shibuya avec Yusuf et Amira dans le style animé que tu as demandé. J'ai respecté scrupuleusement tes répliques multilingues (anglais, français, japonais, arabe) et l'intro par tableau de gare.",
+   "t": "2026-12-25T18:35:10Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}
