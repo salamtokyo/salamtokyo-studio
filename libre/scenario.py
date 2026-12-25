@@ -42,7 +42,7 @@ def repare(f):
             pl = a.get('place') if a.get('place') in M.PLACES and a.get('place') not in pris else next((x for x in M.PLACES if x not in pris and x != 'comptoir'), None)
             if not pl: continue
             pris.add(pl); A.append(dict(a, id=i, place=pl))
-        s['acteurs'] = A; s['particules'] = proche(s.get('particules'), M.PARTICULES, ''); s['moment'] = proche(s.get('moment'), M.MOMENTS, ''); s['ambiance'] = s.get('ambiance') if s.get('ambiance') in ('rue', 'konbini', 'cuisine', 'aucune') else ''; Q = []
+        s['acteurs'] = A; s['particules'] = proche(s.get('particules') if s.get('particules') is not None else (D.get(l) or {}).get('particules'), M.PARTICULES, ''); s['moment'] = proche(s.get('moment'), M.MOMENTS, ''); s['ambiance'] = s.get('ambiance') if s.get('ambiance') in ('rue', 'konbini', 'cuisine', 'aucune') else ''; Q = []
         for p in s.get('plans') or []:
             q = vus.get(p.get('qui'), net(p.get('qui') or '')); p['qui'] = q if q in ids else ''; p['vers'] = vus.get(p.get('vers'), net(p.get('vers') or ''))
             p['texte'] = str(p.get('texte') or '').strip(); t = p['texte']

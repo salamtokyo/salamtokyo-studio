@@ -1,0 +1,3 @@
+{"nom":"Salle de prière","description":"Salle de prière calme d'une gare ou d'un centre commercial de Tokyo : moquette verte à places marquées, claustras en bois, direction de la qibla, tapis roulés et foulards à disposition, meuble à chaussures. On est sans chaussures. Ton respectueux, jamais de moquerie ici.","plats":[],"ambiance":"aucune","interieur":true,"sans_chaussures":true,
+"places":{"yusuf":[-0.44,0,0.0],"amira":[0.3,0,-0.12],"marchand":[0.95,0,-1.5],"client1":[-1.1,0,-2.2],"client2":[1.35,0,-2.4]},
+"large":[[-0.1,1.65,5.0,0.0,1.45,-1.0],[0.08,1.55,4.6,0.0,1.45,-1.0]]}

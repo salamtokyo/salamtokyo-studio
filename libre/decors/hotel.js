@@ -1,0 +1,25 @@
+import {base} from './_base.js';
+export default k=>{const {T,s,r,M,add,B,RB,tex,spot}=k,{jp,lum,uni,plan,cyl,bou,panneau,point,hemi}=base(k);
+ s.background=new T.Color('#1a1b2e');r.toneMappingExposure=1.2;hemi('#ffe9cf','#6d5a4c',1.15);
+ const mo=tex(256,256,g=>{g.fillStyle='#6d6a78';g.fillRect(0,0,256,256);for(let i=0;i<1500;i++){g.fillStyle=['#63606e','#777484','#5a5766'][i%3];g.fillRect((i*57)%256,(i*101)%256,2,3)}});mo.wrapS=mo.wrapT=T.RepeatWrapping;mo.repeat.set(5,6);plan(8,10,new T.MeshStandardMaterial({map:mo,roughness:1}),0,0,-1,-Math.PI/2);
+ const mur=M('#e9dcc9'),bois=M('#8a5f3f',{roughness:.6}),bf=M('#6b472e');B(8,3.2,.1,mur,0,1.6,-4.3);B(.1,3.2,10,mur,-2.35,1.6,0);B(.1,3.2,10,mur,2.55,1.6,0);B(8,.08,10,M('#f5eee3'),0,3.12,0);B(8,.12,.04,bf,0,.06,-4.23);
+ // grande fenêtre : Tokyo la nuit
+ const vue=tex(1100,760,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#0c1236');q.addColorStop(.55,'#3a2f6b');q.addColorStop(1,'#b0587a');g.fillStyle=q;g.fillRect(0,0,w,h);for(let i=0;i<50;i++){g.fillStyle='rgba(255,255,255,.7)';g.fillRect((i*211)%w,(i*97)%(h*.4),2,2)}g.fillStyle='#fdf3d0';g.beginPath();g.arc(190,130,44,0,7);g.fill();
+  for(let p=0;p<3;p++)for(let i=0;i<26;i++){const x=i*46-20+p*13,a=[230,190,130][p]+(i*(67+p*20))%[260,190,110][p];g.fillStyle=['#2b2a58','#1f2148','#14163a'][p];g.fillRect(x,h-a,44,a);for(let y=h-a+10;y<h-8;y+=17)for(let c=0;c<4;c++)if((i*3+c*5+y+p)%7<3){g.fillStyle=['#ffe39a','#ffd27a','#cfe6ff'][(i+c)%3];g.fillRect(x+5+c*10,y,6,9)}if((i+p)%5===1){g.fillStyle='#ff5a5a';g.beginPath();g.arc(x+22,h-a-6,4,0,7);g.fill()}}
+  g.strokeStyle='#ff8a4a';g.lineWidth=7;g.shadowColor='#ff7a3a';g.shadowBlur=22;const X=720,b=h-60,t=170;for(const c of[-1,1]){g.beginPath();g.moveTo(X+c*78,b);g.quadraticCurveTo(X+c*16,b-240,X,t);g.stroke()}g.lineWidth=4;for(let i=0;i<9;i++){const y=b-20-i*42,l=78*Math.pow(1-(b-y)/(b-t),1.5)+4;g.beginPath();g.moveTo(X-l,y);g.lineTo(X+l,y);g.stroke()}g.fillStyle='#ffd9a0';g.fillRect(X-24,b-215,48,18)});
+ plan(2.9,1.95,lum(vue),-.35,1.72,-4.2);const ca=M('#4b3426');for(const[w,h,x,y]of[[3.05,.08,-.35,2.73],[3.05,.08,-.35,.72],[.08,2.05,-1.84,1.72],[.08,2.05,1.14,1.72],[.05,1.95,-.35,1.72]])B(w,h,.09,ca,x,y,-4.17);
+ const ri=M('#b9785f',{roughness:.95});for(const[a,c]of[[-1.98,1],[1.32,1]])for(let i=0;i<5;i++)cyl(.065,.075,2.55,ri,a+i*.1-.1,1.5,-4.02+(i%2)*.05);B(3.9,.05,.05,ca,-.35,2.84,-4);
+ // lit
+ RB(1.75,.3,2.1,.06,bois,1.45,.2,-2.75);RB(1.7,.26,2.05,.1,M('#fbfaf6'),1.45,.46,-2.72);RB(1.74,.14,1.15,.07,M('#f4f1ea'),1.45,.6,-2.3);RB(1.76,.05,.42,.02,M('#8d4f5b'),1.45,.69,-1.98);for(const x of[1.05,1.82]){const o=RB(.66,.2,.4,.09,M('#ffffff'),x,.72,-3.5);o.rotation.x=-.35}RB(1.9,1.05,.1,.05,M('#9c7350'),1.45,.85,-3.88);
+ // yukata plié et chaussons
+ RB(.42,.07,.3,.03,M('#35507a'),1.2,.76,-2.02);B(.44,.02,.06,M('#c94f4f'),1.2,.8,-2.02);for(const x of[.52,.7]){RB(.11,.05,.27,.04,M('#f1efe8'),x,.03,-1.35);RB(.12,.07,.12,.04,M('#d9d2c2'),x,.06,-1.27)}
+ // bureau, télé, lampe, bouilloire
+ RB(1.15,.06,.5,.02,bois,-1.72,.76,-3.1);for(const x of[-2.2,-1.22])B(.05,.75,.44,bf,x,.38,-3.1);RB(.86,.52,.05,.02,M('#15171b'),-1.8,1.12,-3.28);plan(.8,.46,lum(tex(400,230,g=>{const q=g.createLinearGradient(0,0,400,230);q.addColorStop(0,'#7cc7e8');q.addColorStop(1,'#f3b8c8');g.fillStyle=q;g.fillRect(0,0,400,230);g.fillStyle='#fff';g.beginPath();g.moveTo(90,230);g.lineTo(210,70);g.lineTo(330,230);g.fill();g.fillStyle='#5c7fa8';g.beginPath();g.moveTo(60,230);g.lineTo(178,112);g.lineTo(200,130);g.lineTo(222,112);g.lineTo(242,128);g.lineTo(360,230);g.fill();g.fillStyle='#1c2a3a';g.font=jp(30);g.fillText('ようこそ Welcome',70,40)})),-1.8,1.12,-3.25);
+ cyl(.07,.09,.2,M('#e9e9ea',{metalness:.4,roughness:.3}),-1.32,.89,-3.0);B(.03,.12,.03,M('#333'),-1.22,.9,-3);for(const x of[-1.55,-1.44])cyl(.035,.03,.08,M('#fff'),x,.83,-2.95);
+ const lampe=(x,y,z)=>{cyl(.02,.02,.3,M('#caa25a',{metalness:.6,roughness:.3}),x,y+.15,z);cyl(.1,.16,.22,new T.MeshStandardMaterial({color:'#ffe9c4',emissive:'#ffcf87',emissiveIntensity:1.1}),x,y+.4,z)};RB(.4,.45,.36,.03,bois,.3,.23,-3.7);lampe(.3,.45,-3.7);point('#ffc477',9,.3,1.1,-3.3,6);point('#ffd9a6',8,-1.6,2.4,-1.4,7);
+ // valise ouverte et tapis de prière plié
+ RB(.62,.16,.44,.04,M('#3f7d5e'),-1.55,.09,-1.45);const cv=RB(.62,.44,.1,.04,M('#3f7d5e'),-1.55,.36,-1.72);cv.rotation.x=-.18;for(const[x,c]of[[-1.72,'#e8a0b4'],[-1.52,'#f2efe6'],[-1.36,'#4b6a9a']])RB(.17,.08,.32,.03,M(c),x,.2,-1.44);RB(.5,.09,.28,.03,M('#7a2f45'),.98,.76,-2.35).rotation.y=.2;
+ // carte de Tokyo au mur (dessin générique) et climatiseur
+ const pl=panneau(.7,.9,[],-2.28,1.75,-1.7,{fond:'#f4efe2',ry:Math.PI/2,ep:.03});plan(.6,.8,lum(tex(360,480,g=>{g.fillStyle='#eef2e6';g.fillRect(0,0,360,480);const L=['#e0554d','#3f8ec9','#4fa95c','#f0a030'];L.forEach((c,i)=>{g.strokeStyle=c;g.lineWidth=9;g.beginPath();if(i<1)g.ellipse(180,250,110,140,0,0,7);else{g.moveTo(20,110+i*90);g.bezierCurveTo(130,60+i*80,220,330-i*40,345,130+i*80)}g.stroke()});g.fillStyle='#223';g.font=jp(36);g.fillText('東京 MAP',90,52)})),0,0,.01,0,0,pl);RB(1,.26,.24,.05,M('#f7f6f2'),1.9,2.72,-4.1);
+ spot('#ffe2b8',26,-.2,2.95,2.4,0,.9,-.4,.85,true);
+ return {}};
