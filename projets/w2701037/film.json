@@ -1,0 +1,275 @@
+{
+ "titre": "Hanami paisible à Tokyo",
+ "accroche": "CHERRY BLOSSOMS|Halal Hanami Guide",
+ "style": "aquarelle",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": true,
+ "couleur_fond": "#FCE4EC",
+ "voix_narration": "jeune_femme",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme"
+  },
+  {
+   "id": "fetejp",
+   "nom": "Kenji",
+   "modele": "homme",
+   "change": true,
+   "voix": "homme_energique",
+   "taille": 1.72,
+   "peau": "#F5D0A9",
+   "cheveux": "#1A1A1A",
+   "coupe": "court",
+   "haut": "#3B5998",
+   "bas": "#2C3E50"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "parc",
+   "moment": "jour",
+   "particules": "petales",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "fetejp",
+     "place": "gauche",
+     "jeu": "happy",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "droite",
+     "jeu": "friendly",
+     "assis": true
+    },
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "delight",
+     "assis": true
+    }
+   ],
+   "plans": [
+    {
+     "qui": "fetejp",
+     "texte": "かんぱーい！",
+     "langue": "ja",
+     "trad": {
+      "en": "Cheers!"
+     },
+     "jeu": "happy",
+     "geste": "tient",
+     "objet": "🥤",
+     "vers": "",
+     "autres": "delight",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 2.0,
+     "pause": 0.2,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "parc",
+   "moment": "jour",
+   "particules": "petales",
+   "ambiance": "",
+   "acteurs": [
+    {
+     "id": "amira",
+     "place": "droite",
+     "jeu": "friendly",
+     "assis": false
+    },
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "delight",
+     "assis": true
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "Planning cherry blossoms in Tokyo?",
+     "langue": "en",
+     "trad": {},
+     "jeu": "talk",
+     "geste": "parle",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "large",
+     "effet": "",
+     "son": "souffle",
+     "ecran": "",
+     "duree": 2.5,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "In an average year, the first flowers open around March 24 and peak around March 31.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "montre",
+     "objet": "",
+     "vers": "",
+     "autres": "delight",
+     "cadrage": "tour",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5.5,
+     "pause": 0.3,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Most hanami spots are full of drinking groups.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "skeptic",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.0,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Shinjuku Gyoen bans alcohol inside. Same sakura, calm picnic, 500 yen to enter.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 5.0,
+     "pause": 0.3,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Best picnic of my life.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "bras_croises",
+     "objet": "",
+     "vers": "",
+     "autres": "grin",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2.5,
+     "pause": 0.3,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Book early, dates change every year.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2.8,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Get yours at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "salue",
+     "objet": "📱",
+     "vers": "",
+     "autres": "laugh",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 2.4,
+     "pause": 0.2,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "halal",
+  "jp": [
+   "新宿御苑",
+   "アルコール禁止",
+   "お花見スポット"
+  ],
+  "jp2": [],
+  "en": "Alcohol-free cherry blossom spot",
+  "en2": "Shinjuku Gyoen Park"
+ },
+ "fin": "halal",
+ "legende": "Planning cherry blossoms in Tokyo? Here is the secret to a calm, alcohol-free hanami picnic at Shinjuku Gyoen! 🌸✨",
+ "hashtags": [
+  "#SalamTokyo",
+  "#Sakura2025",
+  "#TokyoTravel",
+  "#MuslimTravel",
+  "#Hanami"
+ ],
+ "id": "w2701037",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (avant / après) : 1re seconde, écran coupé en deux. À gauche : un groupe japonais trinque sous les cerisiers, 「かんぱーい！」 (sous-titre : Cheers!). À droite : Yusuf et Amira pique-niquent au calme dans un jardin. Puis le parc aux cerisiers (décor parc), format mini-documentaire : voix off d'Amira sur des plans du parc, pétales qui tombent. Amira (voix off) : \"Planning cherry blossoms in Tokyo? In an average year, the first flowers open around March 24 and peak around March 31.\" \"Most hanami spots are full of drinking groups. Shinjuku Gyoen bans alcohol inside. Same sakura, calm picnic, 500 yen to enter.\" Yusuf, allongé sous un arbre : \"Best picnic of my life.\" Amira : \"Book early, dates change every year. Get yours at salamtokyo.com!\"",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (avant / après) : 1re seconde, écran coupé en deux. À gauche : un groupe japonais trinque sous les cerisiers, 「かんぱーい！」 (sous-titre : Cheers!). À droite : Yusuf et Amira pique-niquent au calme dans un jardin. Puis le parc aux cerisiers (décor parc), format mini-documentaire : voix off d'Amira sur des plans du parc, pétales qui tombent. Amira (voix off) : \"Planning cherry blossoms in Tokyo? In an average year, the first flowers open around March 24 and peak around March 31.\" \"Most hanami spots are full of drinking groups. Shinjuku Gyoen bans alcohol inside. Same sakura, calm picnic, 500 yen to enter.\" Yusuf, allongé sous un arbre : \"Best picnic of my life.\" Amira : \"Book early, dates change every year. Get yours at salamtokyo.com!\"",
+   "t": "2026-12-25T17:57:21Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai adapté ta vidéo sur le hanami paisible à Tokyo avec Amira et Yusuf au style aquarelle vertical demandé. L'introduction démarre sur le contraste du hanami animé avant d'enchaîner sur la voix off documentaire d'Amira et le pique-nique calme, avec tes répliques exactes et le carton de fin de la série.",
+   "t": "2026-12-25T17:57:21Z"
+  }
+ ],
+ "ecrit_par": "gemini-flash-latest",
+ "a_construire": []
+}
