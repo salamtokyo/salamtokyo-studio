@@ -1,0 +1,205 @@
+{
+ "titre": "First Steps in Tokyo",
+ "accroche": "LOST IN TOKYO?|Not for long.",
+ "style": "magazine",
+ "intro": "tampon",
+ "camera": "dynamique",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": true,
+ "couleur_fond": "",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme"
+  },
+  {
+   "id": "vendeur",
+   "nom": "Employee",
+   "modele": "femme",
+   "voix": "femme_vive",
+   "taille": 1.6,
+   "cheveux": "#222222",
+   "coupe": "bob",
+   "haut": "#334466",
+   "bas": "#334466"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "aeroport",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "smug",
+     "assis": false
+    },
+    {
+     "id": "vendeur",
+     "place": "comptoir",
+     "jeu": "friendly",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "gauche",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "すみません、祈祷室はどこですか？",
+     "langue": "ja",
+     "trad": {
+      "en": "Excuse me, where is the prayer room?",
+      "fr": "Excusez-moi, où est la salle de prière ?"
+     },
+     "jeu": "smug",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "vendeur",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "vendeur",
+     "texte": "二階にございます。ご案内しますね。",
+     "langue": "ja",
+     "trad": {
+      "en": "It's on the second floor. I'll guide you.",
+      "fr": "C'est au deuxième étage. Je vais vous accompagner."
+     },
+     "jeu": "friendly",
+     "geste": "salue",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "ما شاء الله، هذا سهل جداً!",
+     "langue": "ar",
+     "trad": {
+      "en": "Ma sha' Allah, this is very easy!",
+      "fr": "Ma sha' Allah, c'est très facile !"
+     },
+     "jeu": "happy",
+     "geste": "applaudit",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "smug",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "I am totally fluent in Japanese, you see.",
+     "langue": "en",
+     "trad": {
+      "fr": "Je parle couramment japonais, tu vois."
+     },
+     "jeu": "smug",
+     "geste": "bras_croises",
+     "objet": "",
+     "vers": "amira",
+     "autres": "skeptic",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "You learned that five minutes ago in the plane.",
+     "langue": "en",
+     "trad": {
+      "fr": "Tu as appris ça il y a cinq minutes dans l'avion."
+     },
+     "jeu": "skeptic",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "Yusuf is a Japanese master... since 5 minutes.",
+ "hashtags": [
+  "Tokyo",
+  "Travel",
+  "MuslimTravel",
+  "Japan"
+ ],
+ "id": "essaideco1",
+ "prompt": "Yusuf et Amira viennent d'atterrir à Tokyo. Yusuf, trop sûr de lui, demande son chemin en japonais à une employée du comptoir d'information (femme japonaise) : « すみません、祈祷室はどこですか？ ». Elle répond en japonais : « 二階にございます。ご案内しますね。 ». Amira dit en arabe : « ما شاء الله، هذا سهل جداً! ». Yusuf conclut en anglais qu'il parle couramment japonais, Amira répond en anglais qu'il l'a appris il y a cinq minutes dans l'avion. Accroche : LOST IN TOKYO?|Not for long. Utilise exactement ces répliques, rien d'autre.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Yusuf et Amira viennent d'atterrir à Tokyo. Yusuf, trop sûr de lui, demande son chemin en japonais à une employée du comptoir d'information (femme japonaise) : « すみません、祈祷室はどこですか？ ». Elle répond en japonais : « 二階にございます。ご案内しますね。 ». Amira dit en arabe : « ما شاء الله، هذا سهل جداً! ». Yusuf conclut en anglais qu'il parle couramment japonais, Amira répond en anglais qu'il l'a appris il y a cinq minutes dans l'avion. Accroche : LOST IN TOKYO?|Not for long. Utilise exactement ces répliques, rien d'autre.",
+   "t": "2026-12-25T18:13:08Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai mis en scène l'arrivée de Yusuf et Amira à l'aéroport avec les répliques exactes en japonais, arabe et anglais. Le style magazine et l'intro tampon sont appliqués ; la fluidité des mouvements en style magazine sera un peu hachée par design.",
+   "t": "2026-12-25T18:13:08Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}
