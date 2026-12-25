@@ -1,0 +1,81 @@
+{
+ "id": "m2612242",
+ "day": 12,
+ "food": "senbei",
+ "vendor": "obaachan",
+ "vendor_label": "SENBEI OBAACHAN",
+ "card": "halal",
+ "card_jp": [
+  "お肉やアルコールは",
+  "入っていますか？"
+ ],
+ "card_jp2": [
+  "ムスリムなので",
+  "豚肉とお酒が",
+  "食べられません。"
+ ],
+ "card_en": "Does it contain meat or alcohol?",
+ "card_en2": "I am Muslim and cannot eat pork or alcohol.",
+ "cover": [
+  "Day 12 in Tokyo...",
+  "THE SENBEI RISK",
+  "Mirin in glaze?",
+  "Shotengai"
+ ],
+ "y1": {
+  "dir": "excited, pointing at the shiny rice crackers",
+  "en": "Day 12. Look at those shiny senbei! Everyone is buying them. I need to try these right now!",
+  "fr": "Jour 12. Regarde ces senbei brillants ! Tout le monde en achète. Je dois goûter ça tout de suite !",
+  "ar": "اليوم ١٢. انظر إلى هذا السينبي اللامع! الجميع يشتريه. يجب أن أجربه الآن!"
+ },
+ "a1": {
+  "dir": "calmly stopping him and preparing the card",
+  "en": "Wait, Yusuf. That shiny soy sauce glaze often contains mirin or alcohol. Check first. どうぞ。",
+  "fr": "Attends, Yusuf. Ce glaçage brillant à la sauce soja contient souvent du mirin ou de l'alcool. Vérifie d'abord. どうぞ。",
+  "ar": "انتظر يا يوسف. هذا الطلاء اللامع بصلصة الصويا غالباً ما يحتوي على الميرين أو الكحول. تحقق أولاً. どうぞ。",
+  "card": true
+ },
+ "y2": {
+  "dir": "skeptical, looking at the simple crackers",
+  "en": "Alcohol in rice crackers? You're being too careful, Amira!",
+  "fr": "De l'alcool dans des crackers de riz ? Tu es trop prudente, Amira !",
+  "ar": "كحول في مقرمشات الأرز؟ أنتِ حذرة أكثر من اللازم يا أميرة!"
+ },
+ "v1": {
+  "ja": "あ、醤油ダレにはお酒やみりんが入っています。こちらの塩味なら、お肉やお酒は使っていませんよ。",
+  "en": "Ah, the soy sauce glaze contains alcohol and mirin. But we don't use meat or alcohol in this salt version!",
+  "fr": "Ah, le glaçage à la sauce soja contient de l'alcool et du mirin. Mais nous n'utilisons ni viande ni alcool dans cette version au sel !",
+  "ar": "آه، طلاء صلصة الصويا يحتوي على الكحول والميرين. لكننا لا نستخدم اللحم أو الكحول في نكهة الملح هذه!"
+ },
+ "y3": {
+  "dir": "surprised, eyes wide",
+  "en": "Whoa, you were actually right!",
+  "fr": "Ouah, tu avais raison en fait !",
+  "ar": "واو، لقد كنتِ على حق حقاً!"
+ },
+ "y4": {
+  "dir": "happy, in clear Japanese",
+  "ja": "じゃあ、塩せんべいを2つください！",
+  "en": "Then, two salt senbei please!",
+  "fr": "Alors, deux senbei au sel s'il vous plaît !",
+  "ar": "إذاً، قطعتين من سينبي الملح من فضلك!"
+ },
+ "v2": {
+  "ja": "はい、どうぞ。焼きたてで美味しいですよ！",
+  "en": "Yes, here you go. They're freshly toasted and delicious!",
+  "fr": "Oui, voici. Ils sont fraîchement grillés et délicieux !",
+  "ar": "أجل، تفضل. إنها محمصة طازجة ولذيذة!"
+ },
+ "y5": {
+  "dir": "taking a big, crunchy bite",
+  "en": "Bismillah... Wow, so crunchy and perfectly salty!",
+  "fr": "Bismillah... Wow, si croquant et parfaitement salé !",
+  "ar": "بسم الله... واو، مقرمشة جداً ومملحة بشكل مثالي!"
+ },
+ "a2": {
+  "dir": "smiling at the camera",
+  "en": "Travel Japan with peace of mind using our Salam Tokyo guide.",
+  "fr": "Voyagez au Japon l'esprit tranquille avec notre guide Salam Tokyo.",
+  "ar": "سافر إلى اليابان براحة بال مع دليل سلام توكيو الخاص بنا."
+ }
+}

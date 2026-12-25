@@ -18,8 +18,8 @@
    "accroche": "JAPANESE CRACKERS ALERT / MIRIN IS EVERYWHERE / SAVE THIS FOR TOKYO",
    "pourquoi": "L'aspect visuel appétissant du senbei glacé opposé à la présence d'alcool invisible génère de la frustration positive et des clics.",
    "remake": false,
-   "statut": "idee",
-   "erreur": "script : aucun LLM disponible : HTTP Error 503: Service Unavailable"
+   "statut": "script",
+   "essais": 1
   },
   {
    "id": "m2612243",
@@ -29,8 +29,8 @@
    "accroche": "HUNGRY IN SHIBUYA? / DON'T GRAB THAT ONIGIRI / CHECK THE FILLING FIRST",
    "pourquoi": "L'onigiri est l'en-cas numéro 1 au Japon, savoir lesquels éviter est une information cruciale qui booste les enregistrements.",
    "remake": false,
-   "statut": "idee",
-   "erreur": "script : aucun LLM disponible : The read operation timed out"
+   "statut": "script",
+   "essais": 1
   },
   {
    "id": "m2612244",
@@ -70,8 +70,8 @@
    "accroche": "BEST STREET FOOD EVER? / WAIT UNTIL YOU SEE INSIDE / HIDDEN INGREDIENTS ALERT",
    "pourquoi": "Montrer l'outil (la carte) en action prouve son utilité immédiate et pousse à commenter le mot-clé.",
    "remake": false,
-   "statut": "idee",
-   "erreur": "script : aucun LLM disponible : HTTP Error 503: Service Unavailable"
+   "statut": "script",
+   "essais": 1
   }
  ],
  "maj": "2026-12-24T21:50:47Z"

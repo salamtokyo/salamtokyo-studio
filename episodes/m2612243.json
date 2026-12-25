@@ -1,0 +1,79 @@
+{
+ "id": "m2612243",
+ "day": 13,
+ "food": "onigiri",
+ "vendor": "vendor",
+ "vendor_label": "ONIGIRI MASTER",
+ "card": "halal",
+ "card_jp": [
+  "豚肉やアルコールは",
+  "入っていますか？"
+ ],
+ "card_jp2": [
+  "ムスリムなので、",
+  "食べられないんです。"
+ ],
+ "card_en": "Does this contain pork or alcohol?",
+ "card_en2": "As a Muslim, I cannot eat them.",
+ "cover": [
+  "Day 13 in Tokyo...",
+  "TRICKY ONIGIRI",
+  "Check the filling",
+  "Shotengai"
+ ],
+ "y1": {
+  "dir": "excited, looking at the busy stall",
+  "en": "Day 13. Everyone is eating these! I’m starving, that miso onigiri looks like the best snack ever!",
+  "fr": "Jour 13. Tout le monde en mange ! Je suis affamé, cet onigiri au miso a l'air d'être le meilleur snack !",
+  "ar": "اليوم 13. الجميع يأكل هذا! أنا جائع جداً، أونيغيري الميسو يبدو كأفضل وجبة خفيفة!"
+ },
+ "a1": {
+  "dir": "stopping him, pointing at the sign",
+  "en": "Careful! Miso fillings often have pork or mirin. You can't just pick any of them blindly.",
+  "fr": "Attention ! Les garnitures au miso contiennent souvent du porc ou du mirin. On ne peut pas choisir au hasard.",
+  "ar": "حذار! حشوات الميسو غالباً ما تحتوي على لحم الخنزير أو الميرين. لا يمكنك الاختيار عشوائياً."
+ },
+ "y2": {
+  "dir": "puzzled",
+  "en": "In rice? No way, it looks so simple.",
+  "fr": "Dans du riz ? Pas possible, ça a l'air si simple.",
+  "ar": "في الأرز؟ مستحيل، يبدو بسيطاً جداً."
+ },
+ "v1": {
+  "ja": "あ、その味噌は豚肉入り（肉味噌）なんです。こちらの鮭や塩なら、お肉は入っていませんよ。",
+  "en": "Ah, that miso has pork in it. The salmon and salt ones don't have any meat!",
+  "fr": "Ah, ce miso contient du porc. Ceux au saumon et au sel ne contiennent pas de viande !",
+  "ar": "آه، ذلك الميسو يحتوي على لحم الخنزير. أونيغيري السلمون والملح لا يحتويان على لحم!"
+ },
+ "y3": {
+  "dir": "impressed",
+  "en": "Wow, she really knows!",
+  "fr": "Wow, elle s'y connaît vraiment !",
+  "ar": "واو، إنها تعرف حقاً!"
+ },
+ "y4": {
+  "dir": "happy, in clear Japanese",
+  "ja": "じゃあ、鮭を二つください！",
+  "en": "Then, two salmon please!",
+  "fr": "Alors, deux au saumon s'il vous plaît !",
+  "ar": "إذاً، اثنان بالسلمون من فضلك!"
+ },
+ "v2": {
+  "ja": "はい、どうぞ。お待たせいたしました！",
+  "en": "Yes, here you go. Thanks for waiting!",
+  "fr": "Oui, voici. Merci d'avoir attendu !",
+  "ar": "حاضر، تفضل. شكراً لانتظارك!"
+ },
+ "y5": {
+  "dir": "taking a big bite",
+  "en": "Bismillah... The grilled salmon is so smoky!",
+  "fr": "Bismillah... Le saumon grillé est tellement fumé !",
+  "ar": "بسم الله... السلمون المشوي طعمه مدخن ورائع!"
+ },
+ "a2": {
+  "dir": "smiling at the camera",
+  "en": "Find the safe spots with the Salam Tokyo guide.",
+  "fr": "Trouvez les options sûres avec le guide Salam Tokyo.",
+  "ar": "اعثر على الأماكن الآمنة مع دليل سلام توكيو."
+ }
+}

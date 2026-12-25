@@ -1,0 +1,80 @@
+{
+ "id": "m2612247",
+ "day": 17,
+ "food": "taiyaki",
+ "vendor": "obaachan",
+ "vendor_label": "TAIYAKI OBAACHAN",
+ "card": "phrase",
+ "card_jp": [
+  "アルコールや",
+  "ラードは",
+  "入っていますか？"
+ ],
+ "card_jp2": [
+  "ムスリムなので",
+  "これらは食べられません。"
+ ],
+ "card_en": "Does this contain alcohol or lard?",
+ "card_en2": "I am Muslim and cannot eat them.",
+ "cover": [
+  "Day 17 in Tokyo…",
+  "TAIYAKI RISK?",
+  "Check the batter",
+  "Shotengai"
+ ],
+ "y1": {
+  "dir": "excited, looking at locals eating",
+  "en": "Day 17. Look at everyone eating these fish-shaped cakes! I need one right now, they smell amazing.",
+  "fr": "Jour 17. Regarde tout le monde manger ces gâteaux en forme de poisson ! Il m'en faut un tout de suite, ça sent trop bon.",
+  "ar": "اليوم 17. انظر للجميع يأكلون كعك السمك هذا! أحتاج واحداً الآن، رائحته مذهلة."
+ },
+ "a1": {
+  "dir": "calm, stopping him",
+  "en": "Wait, Yusuf! Some taiyaki batter contains mirin or animal fat. We have to be sure first.",
+  "fr": "Attends, Yusuf ! Certaines pâtes à taiyaki contiennent du mirin ou de la graisse animale. On doit vérifier d'abord.",
+  "ar": "انتظر يا يوسف! بعض عجينة التاياكي تحتوي على الميرين أو الدهون الحيوانية. يجب أن نتأكد أولاً."
+ },
+ "y2": {
+  "dir": "skeptical, tilting head",
+  "en": "Mirin in a pancake? Are you sure?",
+  "fr": "Du mirin dans une pâte à gâteau ? Tu es sûre ?",
+  "ar": "ميرين في بانكيك؟ هل أنتِ متأكدة؟"
+ },
+ "v1": {
+  "ja": "うちは大丈夫ですよ。お酒もラードも使わず、植物油で焼いています。",
+  "en": "Ours are fine. We don't use alcohol or lard; we bake them with vegetable oil.",
+  "fr": "Les nôtres ne posent pas de problème. Nous n'utilisons ni alcool ni saindoux, seulement de l'huile végétale.",
+  "ar": "الخاص بنا جيد. نحن لا نستخدم الكحول أو الشحم؛ نحن نخبزها بالزيت النباتي."
+ },
+ "y3": {
+  "dir": "relieved and impressed",
+  "en": "She said it's safe! Perfect.",
+  "fr": "Elle a dit que c'est bon ! Parfait.",
+  "ar": "قالت إنه آمن! ممتاز."
+ },
+ "y4": {
+  "dir": "happy, in clear Japanese",
+  "ja": "つぶあんを2つください！",
+  "en": "Two red bean ones, please!",
+  "fr": "Deux à la pâte de haricots rouges, s'il vous plaît !",
+  "ar": "اثنان من فاصوليا الحمراء، من فضلك!"
+ },
+ "v2": {
+  "ja": "はい、どうぞ。焼きたてで熱いから気をつけてね！",
+  "en": "Here you go. They're freshly baked and hot, so be careful!",
+  "fr": "Et voilà. C'est tout chaud, ils viennent de sortir du moule, alors fais attention !",
+  "ar": "تفضل. إنها مخبوزة للتو وساخنة، لذا كن حذراً!"
+ },
+ "y5": {
+  "dir": "taking a big bite",
+  "en": "Bismillah... Wow, so crispy and sweet!",
+  "fr": "Bismillah... Wow, si croustillant et sucré !",
+  "ar": "بسم الله... واو، مقرمش وحلو جداً!"
+ },
+ "a2": {
+  "dir": "smiling at camera",
+  "en": "Eat with peace of mind using our Salam Tokyo guide.",
+  "fr": "Mangez l'esprit tranquille avec notre guide Salam Tokyo.",
+  "ar": "كل براحة بال مع دليل سلام توكيو الخاص بنا."
+ }
+}
