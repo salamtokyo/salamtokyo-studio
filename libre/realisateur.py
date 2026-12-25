@@ -6,7 +6,7 @@ S = lambda d='': dict(type='string', **({'description': d} if d else {})); L = l
 def O(**k): return dict(type='object', properties=k, required=list(k), additionalProperties=False)
 PERSO = O(id=S(), nom=S(), modele=S(), change=dict(type='boolean'), voix=S(), taille=N, peau=S(), cheveux=S(), coupe=S(), hijab=S(), barbe=S(), couvre=S(), couvre_couleur=S(), lunettes=dict(type='boolean'), haut=S(), interieur=S(), bas=S(), robe=dict(type='boolean'), tablier=S(), cravate=S(), sac=S())
 PLAN = O(qui=S(), texte=S(), langue=S(), trad=L(O(langue=S(), texte=S())), jeu=S(), geste=S(), objet=S(), vers=S(), autres=S(), cadrage=S(), effet=S(), son=S(), ecran=S(), duree=N, pause=N, prise=dict(type='integer'))
-FILM = O(titre=S(), accroche=S(), style=S(), format=S(), style_texte=S(), sous_titres=L(S()), original=dict(type='boolean'), couleur_fond=S(), voix_narration=S(), personnages=L(PERSO), scenes=L(O(lieu=S(), moment=S(), particules=S(), ambiance=S(), acteurs=L(O(id=S(), place=S(), jeu=S(), assis=dict(type='boolean'))), plans=L(PLAN))), carte=O(type=S(), jp=L(S()), jp2=L(S()), en=S(), en2=S()), fin=S(), legende=S(), hashtags=L(S()))
+FILM = O(titre=S(), accroche=S(), style=S(), intro=S(), camera=S(), format=S(), style_texte=S(), sous_titres=L(S()), original=dict(type='boolean'), couleur_fond=S(), voix_narration=S(), personnages=L(PERSO), scenes=L(O(lieu=S(), moment=S(), particules=S(), ambiance=S(), acteurs=L(O(id=S(), place=S(), jeu=S(), assis=dict(type='boolean'))), plans=L(PLAN))), carte=O(type=S(), jp=L(S()), jp2=L(S()), en=S(), en2=S()), fin=S(), legende=S(), hashtags=L(S()))
 SORTIE = O(reponse=S('Réponse courte en français à Abdelmadjid : ce que tu as fait, ce que tu as interprété'), a_construire=L(O(type=S('decor, personnage ou effet'), id=S(), description=S())), film=FILM)
 def guide(i, f=None):
     D = M.decors(i); b = lambda d: '\n'.join(f'- {k} : {v}' for k, v in d.items())
@@ -50,6 +50,8 @@ Pour tout autre lieu : identifiant court en minuscules, et une entrée "decor" d
 
 # Réglages du film
 - style : {'; '.join(f'{k} ({v})' for k, v in M.STYLES.items())}.
+- intro (la première seconde, varie-la d'une vidéo à l'autre) : {'; '.join(f'{k} ({v[2]})' for k, v in M.intros.INTROS.items())}. Il faut une accroche pour qu'elle s'affiche.
+- camera (rythme des cadrages) : {'; '.join(f'{k} ({v[2]})' for k, v in M.intros.CAMERAS.items())}. Laisse cadrage vide pour suivre ce rythme.
 - format : vertical (9:16), portrait (4:5), carre, horizontal (16:9).
 - style_texte : boite (sous-titres de la série), mots (gros mots qui s'allument), aucun. sous_titres : uniquement les langues qu'il demande ; sans précision, l'anglais si on ne parle pas anglais, sinon français. 3 au maximum, la première en grand. original : true pour afficher aussi le texte japonais en petit sous la traduction ; false s'il veut une seule langue (« en anglais seulement »).
 - accroche : « TITRE|sous-titre » affiché au début, ou vide. fin : "halal" (carton « Comment HALAL » de la série), un court texte à afficher, ou vide. Par défaut vide, sauf s'il parle de la série ou du guide.
@@ -78,6 +80,8 @@ def appelle(sys_, msgs, i, impose):
 def impose(r):
     k = {}
     if r.get('style') in M.STYLES: k['style'] = r['style']
+    if r.get('intro') in M.intros.INTROS: k['intro'] = r['intro']
+    if r.get('camera') in M.intros.CAMERAS: k['camera'] = r['camera']
     if r.get('format') in M.FORMATS: k['format'] = r['format']
     if r.get('texte') in ('boite', 'mots', 'aucun'): k['style_texte'] = r['texte']
     if isinstance(r.get('sous_titres'), list): k['sous_titres'] = r['sous_titres']
@@ -102,8 +106,14 @@ def main(etape, i):
         if m: sys.exit('::error::' + ' ; '.join(m))
         sauve(f); return
     if etape == 'ecrire':
-        lg = r.get('langue'); plus = [f"Langue parlée : {LANGUES[lg]}." if lg in LANGUES else '', f"Durée voulue : environ {k['_duree']} secondes." if '_duree' in k else 'Durée libre.', f"Lieu voulu : {r['lieu']}." if r.get('lieu') in M.decors() else '', f"Numéro du jour de la série : {r['jour']}." if r.get('jour') else ''] + [f'{n} imposé : {k[c]}.' for n, c in (('Style', 'style'), ('Format', 'format')) if c in k]
-        m, s, f = appelle(guide(i), [dict(role='user', content=f'Sa demande :\n"""\n{msg[:12000]}\n"""\n' + ' '.join(x for x in plus if x))], i, k); f['prompt'] = msg; f['jour'] = r.get('jour') if isinstance(r.get('jour'), int) else None; D = [dict(de='toi', texte=msg, t=t)]
+        libre = not re.fullmatch(r'[a-z]\d{7}', i)            # demande écrite à la main : l'IA suit ce qu'il décrit. Vidéo de la machine : intro et caméra imposées, toutes différentes
+        for c in ('intro', 'camera'):
+            if c not in k and (not libre or r.get(c) == 'auto'): k[c] = M.intros.auto(i, c)
+        evite = '' if 'intro' in k else 'Intros déjà vues dans les dernières vidéos, à éviter : ' + ', '.join(dict.fromkeys(M.intros.recents(i, 'intro'))) + '.'
+        lg = r.get('langue'); plus = [f"Langue parlée : {LANGUES[lg]}." if lg in LANGUES else '', f"Durée voulue : environ {k['_duree']} secondes." if '_duree' in k else 'Durée libre.', f"Lieu voulu : {r['lieu']}." if r.get('lieu') in M.decors() else '', f"Numéro du jour de la série : {r['jour']}." if r.get('jour') else ''] + [f'{n} imposé : {k[c]}.' for n, c in (('Style', 'style'), ('Intro', 'intro'), ('Caméra', 'camera'), ('Format', 'format')) if c in k]
+        m, s, f = appelle(guide(i), [dict(role='user', content=f'Sa demande :\n"""\n{msg[:12000]}\n"""\n' + ' '.join(x for x in plus + [evite] if x))], i, k); f['prompt'] = msg
+        if f.get('intro') == 'titre' and r.get('intro') != 'titre' and f.get('accroche'): f['intro'] = M.intros.auto(i, 'intro')
+        f['jour'] = r.get('jour') if isinstance(r.get('jour'), int) else None; D = [dict(de='toi', texte=msg, t=t)]
     else:
         a = charge(i); D = a.get('discussion') or ([dict(de='toi', texte=a.get('prompt', ''), t=t)] if a.get('prompt') else []); nu = {x: a.get(x) for x in FILM['properties'] if a.get(x) not in (None, '', [], {})}
         hist = '\n'.join(('Lui : ' if d['de'] == 'toi' else 'Toi : ') + d['texte'] for d in D[-12:])

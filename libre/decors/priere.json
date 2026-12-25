@@ -51,5 +51,8 @@
   ]
  ],
  "mur": 1.8,
- "emoji": "🕌"
+ "emoji": "🕌",
+ "stand": false,
+ "idees": "trouver une salle de prière, ablutions, qibla",
+ "nom_en": "Prayer Room"
 }

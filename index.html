@@ -3,7 +3,7 @@
 <title>Salam Studio</title><meta name="robots" content="noindex"><meta name="theme-color" content="#FBF6EE"><meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Salam Studio"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="appli/icone.png"><link rel="icon" href="appli/icone.png"><link rel="stylesheet" href="appli/style.css?v=ee7a60b2"></head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="appli/icone.png"><link rel="icon" href="appli/icone.png"><link rel="stylesheet" href="appli/style.css?v=21626c5f"></head>
 <body>
 <header><svg id="tete" viewBox="28 18 262 190" role="img" aria-label="Amira et Yusuf"></svg><p id="bulle" aria-live="polite">On va où aujourd'hui ?</p></header>
 <nav role="tablist"><button role="tab" id="t-creer" aria-controls="creer" aria-selected="true">Créer</button><button role="tab" id="t-videos" aria-controls="videos" aria-selected="false">Mes vidéos <span id="nb"></span></button></nav>
@@ -16,10 +16,13 @@
   <textarea id="demande" rows="9" maxlength="12000" placeholder="Écris comme tu me parles. Le sujet, comment ça commence, qui parle, dans quelle langue, l'ambiance, la fin… Tu peux aussi donner les répliques exactes."></textarea>
   <p class="aide">Aucun sujet imposé. Ce que tu ne précises pas, le studio le choisit.</p>
   <fieldset data-l="style"><legend>Style</legend><div class="choix styles"></div></fieldset>
+  <fieldset data-l="lieu"><legend>Décor</legend><div class="choix defile vign" id="lieux"></div></fieldset>
+  <fieldset data-l="intro"><legend>Première seconde</legend><div class="choix defile" id="intros"></div></fieldset>
   <fieldset data-l="format"><legend>Format</legend><div class="choix"><button type="button" data-v="vertical">Vertical</button><button type="button" data-v="portrait">Portrait 4:5</button><button type="button" data-v="carre">Carré</button><button type="button" data-v="horizontal">Horizontal</button></div></fieldset>
   <fieldset data-l="duree"><legend>Durée</legend><div class="choix"><button type="button" data-v="">Sans limite</button><button type="button" data-v="30">30 s</button><button type="button" data-v="60">1 min</button><button type="button" data-v="120">2 min</button><button type="button" data-v="180">3 min</button></div></fieldset>
   <fieldset data-l="langue"><legend>Langue parlée</legend><div class="choix defile" id="langues"></div></fieldset>
   <details><summary>Plus de réglages</summary>
+   <fieldset data-l="camera"><legend>Caméra</legend><div class="choix defile" id="cameras"></div></fieldset>
    <fieldset data-l="sous"><legend>Sous-titres</legend><div class="choix defile" id="sous"></div></fieldset>
    <fieldset data-l="texte"><legend>Texte à l'image</legend><div class="choix"><button type="button" data-v="">Au choix</button><button type="button" data-v="boite">Encadré</button><button type="button" data-v="mots">Gros mots animés</button><button type="button" data-v="aucun">Aucun</button></div></fieldset>
    <fieldset data-l="fin"><legend>Fin</legend><div class="choix"><button type="button" data-v="auto">Au choix</button><button type="button" data-v="halal">« Comment HALAL »</button><button type="button" data-v="">Rien</button></div></fieldset>
@@ -50,4 +53,4 @@
  <ol><li><a id="creecle" target="_blank" rel="noopener">Ouvre GitHub</a>. Le nom et l'autorisation sont déjà remplis.</li><li>Dans <b>Repository access</b>, choisis <b>Only select repositories</b>, puis <b>salamtokyo-studio</b>.</li><li>Vérifie que <b>Actions</b> est sur <b>Read and write</b>, puis appuie sur <b>Generate token</b>.</li><li>Copie la clé et colle-la ici.</li></ol>
  <label for="jeton">Clé GitHub</label><input id="jeton" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"><p class="erreur" id="errcle" role="alert"></p><button id="garder">Relier l'appli</button><button id="oublier" class="lien" hidden>Retirer la clé de ce téléphone</button></dialog>
 <div id="toast" role="status"></div>
-<script src="appli/humeurs.js?v=ee7a60b2"></script><script src="appli/appli.js?v=ee7a60b2"></script></body></html>
+<script src="appli/humeurs.js?v=21626c5f"></script><script src="appli/appli.js?v=21626c5f"></script></body></html>

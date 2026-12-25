@@ -77,5 +77,8 @@
    -1.0
   ]
  ],
- "emoji": "🚉"
+ "emoji": "🚉",
+ "stand": true,
+ "idees": "dernier train, kiosque, onigiri",
+ "nom_en": "Station Platform"
 }

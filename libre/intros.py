@@ -102,3 +102,25 @@ CAMERAS = {
  'intime': ('gros', ['gros', 'tres_gros', 'moyen', 'gros'], 'Près des visages, plutôt calme'),
  'cinema': ('tour', ['moyen', 'gros', 'zoom', 'plongee', 'gros', 'large'], 'Mouvements lents et variés, comme un film'),
  'observateur': ('plongee', ['moyen', 'gros', 'large', 'gros'], "Vue d'en haut au départ, puis à deux")}
+
+# ------------------------------------------------ choix automatique : jamais deux fois pareil de suite
+def recents(i, champ, n=5):
+    """Valeurs utilisées par les dernières vidéos fabriquées (out/) ou préparées (projets/)."""
+    import glob, json, os, subprocess
+    R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); L = []
+    try: dates = {v['id']: v.get('date') or 0 for v in json.load(open(R + '/out/index.json'))['videos']}
+    except Exception: dates = {}
+    for f in glob.glob(R + '/projets/*/film.json'):
+        k = os.path.basename(os.path.dirname(f))
+        try: v = json.load(open(f)).get(champ)
+        except Exception: continue
+        if k != i and v and v != 'titre': L.append((dates.get(k, 0), v))
+    return [v for _, v in sorted(L)][-n:]
+def auto(i, champ):
+    """Intro ou caméra d'une vidéo. Les vidéos de la machine (w + date + numéro) sont fabriquées en parallèle : le numéro garantit 7 intros différentes dans la semaine."""
+    import re, random, datetime
+    L = [x for x in INTROS if x != 'titre'] if champ == 'intro' else list(CAMERAS); m = re.fullmatch(r'[a-z](\d\d)(\d\d)(\d\d)(\d)', i)
+    if m:
+        try: s = datetime.date(2000 + int(m[1]), int(m[2]), int(m[3])).isocalendar()[1]; return L[(int(m[4]) * (5 if champ == 'intro' else 2) + s * 3) % len(L)]
+        except ValueError: pass
+    d = recents(i, champ, min(5, len(L) - 1)); return random.Random('salam' + champ + i).choice([x for x in L if x not in d] or L)

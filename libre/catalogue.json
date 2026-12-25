@@ -1,0 +1,301 @@
+{
+ "commande": "bash libre/machine.sh <id>",
+ "decors": {
+  "aeroport": {
+   "nom": "Aéroport",
+   "nom_en": "Airport",
+   "description": "Hall d'arrivée d'aéroport japonais en journée : panneaux jaunes Arrivals, tableau des vols, tapis à bagages qui tourne, avions derrière la baie vitrée, comptoir d'information, valises des héros, voyageurs qui passent.",
+   "idees": "arrivée, premier choc, valise, premier achat au kiosque",
+   "stand": true,
+   "interieur": true,
+   "sans_chaussures": false,
+   "image": "libre/apercus/aeroport.jpg"
+  },
+  "bureau": {
+   "nom": "Bureau (salle de pause)",
+   "nom_en": "Office",
+   "description": "Salle de pause d'un bureau de Tokyo : baie vitrée sur les immeubles, table, machine à café, distributeur, poubelles de tri, calendrier.",
+   "idees": "collègues japonais, questions, pause déjeuner",
+   "stand": false,
+   "interieur": true,
+   "sans_chaussures": false,
+   "image": "libre/apercus/bureau.jpg"
+  },
+  "hotel": {
+   "nom": "Chambre d'hôtel",
+   "nom_en": "Hotel Room",
+   "description": "Petite chambre d'hôtel de Tokyo la nuit : grande fenêtre sur la ville illuminée et sa tour orange, lit blanc, yukata plié, valise ouverte, bureau avec télé et bouilloire, lampes chaudes. On est sans chaussures.",
+   "idees": "bilan du soir, étiquettes lues au lit, horaires de prière, qibla",
+   "stand": false,
+   "interieur": true,
+   "sans_chaussures": true,
+   "image": "libre/apercus/hotel.jpg"
+  },
+  "konbini": {
+   "nom": "Konbini",
+   "nom_en": "Konbini",
+   "description": "Supérette japonaise ouverte la nuit : rayons colorés, frigos à boissons, étagère d'onigiri, caisse avec un employé, rue sombre derrière la vitre.",
+   "idees": "étiquettes, onigiri, snacks",
+   "stand": true,
+   "interieur": true,
+   "sans_chaussures": false,
+   "image": "libre/apercus/konbini.jpg"
+  },
+  "mosquee": {
+   "nom": "Salle de prière",
+   "nom_en": "Mosque",
+   "description": "Salle de prière lumineuse : tapis à rangées, mihrab, arches, lampes suspendues, étagère de livres. Lieu respecté, jamais moqué.",
+   "idees": "visite de mosquée, horaires, étiquette",
+   "stand": false,
+   "interieur": true,
+   "sans_chaussures": true,
+   "image": "libre/apercus/mosquee.jpg"
+  },
+  "parc": {
+   "nom": "Parc aux cerisiers",
+   "nom_en": "Cherry Park",
+   "description": "Parc japonais au printemps : cerisiers en fleurs, allée, pont rouge, étang, banc, ciel bleu, pétales.",
+   "idees": "cerisiers, pique-nique, snacks de stand",
+   "stand": true,
+   "interieur": false,
+   "sans_chaussures": false,
+   "image": "libre/apercus/parc.jpg"
+  },
+  "priere": {
+   "nom": "Salle de prière",
+   "nom_en": "Prayer Room",
+   "description": "Salle de prière calme d'une gare ou d'un centre commercial de Tokyo : moquette verte à places marquées, claustras en bois, direction de la qibla, tapis roulés et foulards à disposition, meuble à chaussures. On est sans chaussures. Ton respectueux, jamais de moquerie ici.",
+   "idees": "trouver une salle de prière, ablutions, qibla",
+   "stand": false,
+   "interieur": true,
+   "sans_chaussures": true,
+   "image": "libre/apercus/priere.jpg"
+  },
+  "quai": {
+   "nom": "Quai de gare",
+   "nom_en": "Station Platform",
+   "description": "Quai de gare de Tokyo la nuit : bords jaunes à relief, panneau « dernier train dans quatre minutes », horloge, distributeur, banc, kiosque éclairé à onigiri, voies et train qui passe sous la verrière, ville illuminée au loin.",
+   "idees": "dernier train, kiosque, onigiri",
+   "stand": true,
+   "interieur": false,
+   "sans_chaussures": false,
+   "image": "libre/apercus/quai.jpg"
+  },
+  "ramen": {
+   "nom": "Ramen-ya",
+   "nom_en": "Ramen Shop",
+   "description": "Petite échoppe de ramen le soir : comptoir en bois, lanternes rouges, marmites fumantes, menus en bois au mur, chef derrière le comptoir.",
+   "idees": "bouillon, porc, mirin, alternatives",
+   "stand": true,
+   "interieur": true,
+   "sans_chaussures": false,
+   "image": "libre/apercus/ramen.jpg"
+  },
+  "ruelle": {
+   "nom": "Ruelle sous la pluie",
+   "nom_en": "Rainy Alley",
+   "description": "Vieille ruelle étroite de Tokyo sous la pluie au crépuscule : lanternes rouges et blanches, façades en bois éclairées, noren, pavés mouillés qui reflètent la lumière, vapeur, passants à parapluie.",
+   "idees": "petits restaurants, lanternes, pluie, demander avec la carte",
+   "stand": true,
+   "interieur": false,
+   "sans_chaussures": false,
+   "image": "libre/apercus/ruelle.jpg"
+  },
+  "ruenuit": {
+   "nom": "Rue la nuit",
+   "nom_en": "Night Street",
+   "description": "Rue de Tokyo la nuit : néons, enseignes verticales, passage piéton, distributeurs, immeubles éclairés, sol mouillé qui brille.",
+   "idees": "rue de nuit, distributeurs",
+   "stand": true,
+   "interieur": false,
+   "sans_chaussures": false,
+   "image": "libre/apercus/ruenuit.jpg"
+  },
+  "salon": {
+   "nom": "Appartement",
+   "nom_en": "Living Room",
+   "description": "Petit appartement japonais : tatami, table basse, fenêtre sur la ville, étagère, plantes, lampe, climatiseur, futon plié.",
+   "idees": "maison, appel vidéo, famille",
+   "stand": false,
+   "interieur": true,
+   "sans_chaussures": true,
+   "image": "libre/apercus/salon.jpg"
+  },
+  "sharehouse": {
+   "nom": "Share house",
+   "nom_en": "Share House",
+   "description": "Cuisine-salon d'une colocation de Tokyo en journée : cuisine en bois, étagère avec les boîtes des colocataires, frigo couvert de petits mots, grande table, canapé, meuble à chaussures, guirlande de tasses. On est sans chaussures.",
+   "idees": "cuisine partagée, colocataires, étagère halal, courses",
+   "stand": false,
+   "interieur": true,
+   "sans_chaussures": true,
+   "image": "libre/apercus/sharehouse.jpg"
+  },
+  "shibuya": {
+   "nom": "Shibuya la nuit",
+   "nom_en": "Shibuya Night",
+   "description": "Grand carrefour de Shibuya la nuit : passages piétons dans tous les sens, foule qui traverse, écrans géants animés aux publicités inventées, enseignes, feux qui changent, taxis.",
+   "idees": "nuit, foule, où manger, se perdre",
+   "stand": true,
+   "interieur": false,
+   "sans_chaussures": false,
+   "image": "libre/apercus/shibuya.jpg"
+  },
+  "shinkansen": {
+   "nom": "Shinkansen",
+   "nom_en": "Shinkansen",
+   "description": "Intérieur d'un train à grande vitesse japonais : sièges bleus en rangées, paysage qui défile, écran « Next: Hiroshima ».",
+   "idees": "long trajet, repas acheté avant de monter, vue",
+   "stand": false,
+   "interieur": true,
+   "sans_chaussures": false,
+   "image": "libre/apercus/shinkansen.jpg"
+  },
+  "shotengai": {
+   "nom": "Shotengai",
+   "nom_en": "Shotengai",
+   "description": "Rue commerçante couverte de Tokyo, en plein jour, avec un stand de nourriture (le marchand est derrière son comptoir) et des passants. C'est le décor habituel de la série.",
+   "idees": "stands de rue (déjà très utilisé)",
+   "stand": true,
+   "interieur": false,
+   "sans_chaussures": false,
+   "image": "libre/apercus/shotengai.jpg"
+  },
+  "studio": {
+   "nom": "Fond uni",
+   "nom_en": "Studio",
+   "description": "Studio vide à fond coloré avec cyclo arrondi et quelques formes : pour les listes, les explications, les blagues face caméra.",
+   "idees": "explication face caméra, astuce, liste",
+   "stand": false,
+   "interieur": true,
+   "sans_chaussures": false,
+   "image": "libre/apercus/studio.jpg"
+  },
+  "temple": {
+   "nom": "Temple",
+   "nom_en": "Temple",
+   "description": "Allée d'un temple de Tokyo en automne : grande porte rouge avec lanterne géante, pagode, érables orange, lanternes de pierre, feuilles qui tombent. Lieu que l'on visite, sans s'y recueillir.",
+   "idees": "visite, stands autour du temple, photos, respect des lieux",
+   "stand": true,
+   "interieur": false,
+   "sans_chaussures": false,
+   "image": "libre/apercus/temple.jpg"
+  },
+  "toit": {
+   "nom": "Toit avec vue",
+   "nom_en": "Rooftop",
+   "description": "Terrasse sur un toit de Tokyo au coucher du soleil : plancher en bois, guirlandes d'ampoules, bancs, plantes, ville à perte de vue avec une tour orange, fenêtres qui s'allument, oiseaux.",
+   "idees": "bilan, confidence, vue, fin de journée",
+   "stand": false,
+   "interieur": false,
+   "sans_chaussures": false,
+   "image": "libre/apercus/toit.jpg"
+  },
+  "train": {
+   "nom": "Train de Tokyo",
+   "nom_en": "Tokyo Train",
+   "description": "Intérieur d'un train de banlieue de Tokyo en journée : banquettes vertes, poignées qui se balancent, ville qui défile aux fenêtres, affiches suspendues, écran « Next: Shibuya », voyageurs assis.",
+   "idees": "règles de silence, manger ou pas dans le train, trajet",
+   "stand": false,
+   "interieur": true,
+   "sans_chaussures": false,
+   "image": "libre/apercus/train.jpg"
+  }
+ },
+ "designs": {
+  "semi3d": "Semi 3D : personnages dessinés dans un décor 3D (le style de la série)",
+  "3d": "3D : personnages et décor en volume",
+  "anime": "Animé : 3D dessinée, contours et grands yeux",
+  "argile": "Pâte à modeler image par image",
+  "manga": "Manga noir et blanc",
+  "pixel": "Pixel art",
+  "papier": "Papier découpé",
+  "aquarelle": "Aquarelle",
+  "magazine": "Magazine : page de revue, personnages découpés, grand titre"
+ },
+ "intros": {
+  "titre": {
+   "duree": 1.8,
+   "description": "Titre dans une boîte, l'intro d'origine"
+  },
+  "zoom_eclair": {
+   "duree": 1.5,
+   "description": "Départ collé au visage, la caméra recule d'un coup et le titre claque en bas"
+  },
+  "geant": {
+   "duree": 1.6,
+   "description": "Mots géants plein écran, un par un, puis la couleur se déchire sur la scène"
+  },
+  "tampon": {
+   "duree": 1.7,
+   "description": "Page de passeport, un tampon encreur s'écrase avec le titre, la page s'envole"
+  },
+  "notification": {
+   "duree": 1.9,
+   "description": "Écran de téléphone verrouillé : le titre arrive comme un message"
+  },
+  "carte_postale": {
+   "duree": 1.7,
+   "description": "La scène est une carte postale posée sur une table, puis on plonge dedans"
+  },
+  "polaroid": {
+   "duree": 1.7,
+   "description": "Photo instantanée qui se développe, puis qui remplit l'écran"
+  },
+  "rideau": {
+   "duree": 1.6,
+   "description": "Rideau noren japonais qui s'ouvre au milieu, titre écrit dessus"
+  },
+  "plongeon": {
+   "duree": 1.6,
+   "description": "La caméra tombe du ciel jusqu'aux personnages"
+  },
+  "travelling": {
+   "duree": 1.5,
+   "description": "Glissade latérale rapide, le titre file dans l'autre sens"
+  },
+  "compte": {
+   "duree": 1.6,
+   "description": "Compte à rebours 3, 2, 1 façon vieux film, titre dessous"
+  },
+  "objet": {
+   "duree": 1.6,
+   "description": "L'objet ou le plat de la vidéo, énorme, sur des rayons colorés"
+  },
+  "tableau": {
+   "duree": 1.9,
+   "description": "Tableau de gare à lettres qui tournent et affichent le titre"
+  }
+ },
+ "cameras": {
+  "classique": "Plan large puis visages, le rythme d'origine",
+  "dynamique": "Ça change tout le temps, angles marqués",
+  "intime": "Près des visages, plutôt calme",
+  "cinema": "Mouvements lents et variés, comme un film",
+  "observateur": "Vue d'en haut au départ, puis à deux"
+ },
+ "moments": [
+  "jour",
+  "matin",
+  "soir",
+  "nuit",
+  "gris"
+ ],
+ "formats": [
+  "vertical",
+  "portrait",
+  "carre",
+  "horizontal"
+ ],
+ "plats": [
+  "taiyaki",
+  "senbei",
+  "dango",
+  "onigiri",
+  "menchi",
+  "yakitori",
+  "ramen",
+  "purin",
+  "melonpan"
+ ]
+}

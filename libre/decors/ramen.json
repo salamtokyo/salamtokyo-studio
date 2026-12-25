@@ -78,5 +78,8 @@
   ]
  ],
  "interieur": true,
- "emoji": "🍜"
+ "emoji": "🍜",
+ "stand": true,
+ "idees": "bouillon, porc, mirin, alternatives",
+ "nom_en": "Ramen Shop"
 }

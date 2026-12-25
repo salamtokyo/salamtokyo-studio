@@ -79,5 +79,8 @@
   ]
  ],
  "interieur": true,
- "emoji": "🍙"
+ "emoji": "🍙",
+ "stand": true,
+ "idees": "étiquettes, onigiri, snacks",
+ "nom_en": "Konbini"
 }

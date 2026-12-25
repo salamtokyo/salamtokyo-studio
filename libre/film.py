@@ -103,7 +103,9 @@ class Film:
             ouv, cyc, _ = intros.CAMERAS.get(s.f.get('camera') or 'classique', intros.CAMERAS['classique'])
             c = ouv if rang == 0 else 'large' if not p['texte'] or not p['qui'] or p['geste'] in ('entre', 'sort', 'danse', 'saute', 'court', 'marche') else cyc[(rang - 1) % len(cyc)] if ouv != 'large' else ('gros' if (rang % 3) else 'moyen')
         if not q: return [lerp(x, y, u) for x, y in zip(a, b)]
-        x, y, z = s.pos(i, q); h = s.persos[q]['taille'] * .84; bas = 0 if s.large else .1; o = [n for n in A if s.pos(i, n)[2] > z - .8]; H1 = max(s.persos[n]['taille'] for n in o); petit = H1 < 1.15; e1 = max(.5, min(1, s.persos[q]['taille'] / 1.5))
+        x, y, z = s.pos(i, q)
+        if z < -1 and c in ('moyen', 'zoom', 'plongee', 'contre_plongee', 'tour') and any(s.pos(i, n)[2] > -1 for n in A): c = 'gros'      # celui qui parle est derrière : on va à lui, sans les autres dans le champ
+        h = s.persos[q]['taille'] * .84; bas = 0 if s.large else .1; o = [n for n in A if s.pos(i, n)[2] > z - .8]; H1 = max(s.persos[n]['taille'] for n in o); petit = H1 < 1.15; e1 = max(.5, min(1, s.persos[q]['taille'] / 1.5))
         if petit:                                    # animaux, objets, enfants : la caméra descend et s'approche
             X1 = [s.pos(i, n)[0] for n in o]; mx = sum(X1) / len(X1); bas *= e1; d1 = max((3.7 if not s.large else 3.1) * max(.42, H1 / 1.6), min(3.7, (max(X1) - min(X1) + .75) / (2 * math.tan(math.radians(20)) * s.W / s.H))); y1 = H1 * .84 + (.05 if not s.large else -.3 * d1 / 3.1) * 1.
             if c in ('moyen', 'large'): d1 *= 1 if c == 'moyen' else 1.35 - .1 * u; return [lerp(mx, a[0], .2) + .06 * u, y1 + .22, z + d1, mx, y1, z]
@@ -244,10 +246,10 @@ class Film:
     def manchette(s, t, k):
         """Design magazine : grand titre de revue, placé derrière les personnages."""
         W, H = s.W / 2, s.H / 2; e = html.escape; ouv = k == 0 or t < 2.2; D = s.D[s.scene(s.P[k]['scene'])['lieu']]; g = (s.f.get('accroche') or '').split('|')
-        if s.large: b = f'<div style="position:absolute;left:34px;right:34px;top:20px;display:flex;font:900 34px Playfair;color:#fff;text-shadow:0 2px 10px #0007">Salam Tokyo<span style="margin-left:auto;font:800 15px/40px Nunito;letter-spacing:.14em">{e(D["nom"]).upper()}</span></div>'
+        if s.large: b = f'<div style="position:absolute;left:34px;right:34px;top:20px;display:flex;font:900 34px Playfair;color:#fff;text-shadow:0 2px 10px #0007">Salam Tokyo<span style="margin-left:auto;font:800 15px/40px Nunito;letter-spacing:.14em">{e(D.get("nom_en") or D["nom"]).upper()}</span></div>'
         else:
             b = f'<div style="position:absolute;left:0;right:0;top:{H*.045:.0f}px;text-align:center;font:900 {W*.262:.0f}px/.86 Playfair;letter-spacing:-.045em;color:#fff;text-shadow:0 3px 18px #0006">SALAM<br/><span style="letter-spacing:-.03em">TOKYO</span></div>'
-            b += f'<div style="position:absolute;left:30px;right:30px;top:{H*.318:.0f}px;display:flex;border-top:2px solid #fff;padding-top:6px;font:800 14px Nunito;letter-spacing:.13em;color:#fff;text-shadow:0 1px 5px #0008"><span>{("DAY " + str(s.f["jour"])) if s.f.get("jour") else "TOKYO GUIDE"}</span><span style="margin-left:auto">{e(D["nom"]).upper()}</span></div>'
+            b += f'<div style="position:absolute;left:30px;right:30px;top:{H*.318:.0f}px;display:flex;border-top:2px solid #fff;padding-top:6px;font:800 14px Nunito;letter-spacing:.13em;color:#fff;text-shadow:0 1px 5px #0008"><span>{("DAY " + str(s.f["jour"])) if s.f.get("jour") else "TOKYO GUIDE"}</span><span style="margin-left:auto">{e(D.get("nom_en") or D["nom"]).upper()}</span></div>'
         return f'<foreignObject x="0" y="0" width="{W}" height="{H}" transform="scale(2)"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:{W}px;height:{H}px">{b}</div></foreignObject>'
     def pied(s, t, k):
         """Design magazine : cadre de page, et titres de couverture au début."""

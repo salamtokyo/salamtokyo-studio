@@ -66,5 +66,8 @@
  ],
  "plats": [],
  "mur": 1.0,
- "emoji": "🚄"
+ "emoji": "🚄",
+ "stand": false,
+ "idees": "long trajet, repas acheté avant de monter, vue",
+ "nom_en": "Shinkansen"
 }

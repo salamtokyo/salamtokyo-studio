@@ -51,5 +51,8 @@
   ]
  ],
  "mur": 1.5,
- "emoji": "🛏️"
+ "emoji": "🛏️",
+ "stand": false,
+ "idees": "bilan du soir, étiquettes lues au lit, horaires de prière, qibla",
+ "nom_en": "Hotel Room"
 }

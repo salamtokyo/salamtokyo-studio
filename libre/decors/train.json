@@ -50,5 +50,8 @@
   ]
  ],
  "mur": 1.0,
- "emoji": "🚃"
+ "emoji": "🚃",
+ "stand": false,
+ "idees": "règles de silence, manger ou pas dans le train, trajet",
+ "nom_en": "Tokyo Train"
 }
