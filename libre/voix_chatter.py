@@ -17,7 +17,7 @@ def modele():
         if _M is None: raise RuntimeError('modèle Chatterbox indisponible')
     return _M
 _VOIX = None
-REGLAGES = {True: [(.5, .75), (.5, .6), (.35, .8)], False: [(.3, .75), (0., .7), (.5, .6), (0., .85), (.2, .55)]}   # (guidage, température) essayés tour à tour : langue de la voix de référence, ou autre langue (guidage faible = moins d'accent)
+REGLAGES = {True: [(.5, .75), (.5, .6), (.35, .8)], False: [(.2, .55), (.5, .6), (0., .7), (.3, .75), (0., .85)]}   # (guidage, température) essayés tour à tour : langue de la voix de référence, ou autre langue (guidage faible = moins d'accent)
 def dire(texte, langue, ref, jeu='neutral', essai=0, reglage=None):
     """Renvoie le son (24 kHz)."""
     global _VOIX
