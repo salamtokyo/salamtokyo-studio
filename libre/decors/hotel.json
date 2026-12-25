@@ -1,3 +1,55 @@
-{"nom":"Chambre d'hôtel","description":"Petite chambre d'hôtel de Tokyo la nuit : grande fenêtre sur la ville illuminée et sa tour orange, lit blanc, yukata plié, valise ouverte, bureau avec télé et bouilloire, lampes chaudes. On est sans chaussures.","plats":[],"ambiance":"konbini","interieur":true,"sans_chaussures":true,
-"places":{"yusuf":[-0.44,0,0.0],"amira":[0.3,0,-0.12],"marchand":[-0.35,0,-2.3],"client1":[-1.1,0,-2.2],"client2":[0.45,0,-2.9]},
-"large":[[-0.15,1.55,4.9,0.0,1.4,-1.0],[0.12,1.5,4.5,0.0,1.4,-1.0]]}
+{
+ "nom": "Chambre d'hôtel",
+ "description": "Petite chambre d'hôtel de Tokyo la nuit : grande fenêtre sur la ville illuminée et sa tour orange, lit blanc, yukata plié, valise ouverte, bureau avec télé et bouilloire, lampes chaudes. On est sans chaussures.",
+ "plats": [],
+ "ambiance": "konbini",
+ "interieur": true,
+ "sans_chaussures": true,
+ "places": {
+  "yusuf": [
+   -0.44,
+   0,
+   0.0
+  ],
+  "amira": [
+   0.3,
+   0,
+   -0.12
+  ],
+  "marchand": [
+   -0.35,
+   0,
+   -2.3
+  ],
+  "client1": [
+   -1.1,
+   0,
+   -2.2
+  ],
+  "client2": [
+   0.45,
+   0,
+   -2.9
+  ]
+ },
+ "large": [
+  [
+   -0.15,
+   1.55,
+   4.9,
+   0.0,
+   1.4,
+   -1.0
+  ],
+  [
+   0.12,
+   1.5,
+   4.5,
+   0.0,
+   1.4,
+   -1.0
+  ]
+ ],
+ "mur": 1.5,
+ "emoji": "🛏️"
+}

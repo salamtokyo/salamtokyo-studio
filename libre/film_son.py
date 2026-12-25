@@ -35,6 +35,9 @@ def main(f, d):
         if l.get('son') in B: pose(B[l['son']](), l['pre'], fx)
         elif l['objet'] == 'carte' or l['geste'] == 'donne': pose(souffle(), l['pre'], fx)
         if l['geste'] == 'mange' and l.get('son') != 'croc': pose(croc(), l['pre'] + .4, fx)
+    import intros; b = intros.INTROS.get(f.get('intro') or '', ('', '', ''))[1]
+    if b and f.get('accroche'):
+        for a in {'compte': (0, .38, .76), 'tableau': (.1, .3, .5), 'zoom_eclair': (.45,), 'tampon': (.12,), 'geant': (0, .32, .64)}.get(f['intro'], (0,)): pose(B[b](), a, fx, .55)
     if fi: pose(souffle(), carte - .2, fx); fond[int(carte * SR):] *= .5
     e = np.convolve(np.abs(vx), np.ones(2400) / 2400, 'same'); duck = 1 - .5 * np.clip(e / .04, 0, 1); o = (vx + fx * duck + fond * duck * 1.4)[:int(duree * SR)]; o[-2400:] *= np.linspace(1, 0, 2400); o = np.tanh(o * 1.5); sf.write(d + '/son.wav', o * .92 / max(1e-6, np.abs(o).max()), SR)
     N = int(duree * FPS) + 2; tl = dict(duree=round(duree, 3), carte=round(carte, 3), plans=L, bouches={q: bouche(z, N) for q, z in Q.items()}, outro=bouche(fv, N)[:int((len(out) / SR + .3) * FPS)]); json.dump(tl, open(d + '/chrono.json', 'w'), ensure_ascii=False); print(f'durée {duree:.1f} s'); return tl

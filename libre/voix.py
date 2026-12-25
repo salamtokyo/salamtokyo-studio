@@ -92,6 +92,7 @@ def telecharge(nom='Qwen/Qwen3-TTS-12Hz-1.7B-Base'):
         except Exception as e: print('modèle de voix : nouvel essai', type(e).__name__, flush=True); time.sleep(45 * k)
     raise SystemExit('Impossible de télécharger les voix de secours.')
 def secours(ep, d):
+    if os.environ.get('MOTEUR_VOIX') == 'chatterbox': import voix_chatter; return voix_chatter.secours(ep, d)
     import torch; from qwen_tts import Qwen3TTSModel
     torch.set_num_threads(os.cpu_count()); refs = json.load(open(ICI + '/voix_ref/textes.json')); bf = any(x in open('/proc/cpuinfo').read() for x in ('amx_bf16', 'avx512_bf16'))
     m = Qwen3TTSModel.from_pretrained(telecharge(), device_map='cpu', dtype=torch.bfloat16 if bf else torch.float32); P = {}

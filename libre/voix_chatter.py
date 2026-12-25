@@ -17,24 +17,33 @@ def modele():
         if _M is None: raise RuntimeError('modèle Chatterbox indisponible')
     return _M
 _VOIX = None
-def dire(texte, langue, ref, jeu='neutral', graine=11):
+REGLAGES = {True: [(.5, .75), (.5, .6), (.35, .8)], False: [(.3, .75), (0., .7), (.5, .6), (0., .85), (.2, .55)]}   # (guidage, température) essayés tour à tour : langue de la voix de référence, ou autre langue (guidage faible = moins d'accent)
+def dire(texte, langue, ref, jeu='neutral', essai=0, reglage=None):
     """Renvoie le son (24 kHz)."""
     global _VOIX
-    import torch; m = modele(); f = f'{ICI}/voix_ref/{ref}.wav'; x = EXPR.get(jeu, .5)
+    import torch; m = modele(); f = f'{ICI}/voix_ref/{ref}.wav'; meme = langue == {'yusuf': 'en', 'amira': 'en'}.get(ref, 'ja'); x = min(EXPR.get(jeu, .5), .8 if meme else .5)
     if _VOIX != ref: m.prepare_conditionals(f, exaggeration=x); _VOIX = ref
-    meme = langue == {'yusuf': 'en', 'amira': 'en'}.get(ref, 'ja')
-    torch.manual_seed(graine); w = m.generate(texte, language_id=langue, exaggeration=x, cfg_weight=.5 if meme else .3, temperature=.75)   # guidage plus faible dans une autre langue : moins d'accent
+    R = REGLAGES[meme]; g, t = reglage or R[essai % len(R)]
+    torch.manual_seed(11 + essai); w = m.generate(texte, language_id=langue, exaggeration=x, cfg_weight=g, temperature=t)
     return np.asarray(w[0], float)
-if __name__ == '__main__':                            # essai : python voix_chatter.py <dossier>
+def secours(ep, d):
+    """Même rôle que voix.secours : écrit <d>/voix/<n>.wav pour chaque réplique."""
     import soundfile as sf, voix
-    d = sys.argv[1]; os.makedirs(d, exist_ok=True); R = []
-    T = {'en': "Wait, Yusuf! Some of these cakes can contain alcohol, so let's ask the lady first.", 'fr': "Attends Yusuf ! Certains gâteaux peuvent contenir de l'alcool, on demande d'abord à la dame.",
-         'ar': 'انتظر يا يوسف! بعض هذه الحلويات قد تحتوي على الكحول، لنسأل السيدة أولاً.', 'ja': 'すみません、これにはお酒や豚肉が入っていますか？'}
-    t0 = time.time(); modele(); print(f'modèle prêt en {time.time()-t0:.0f} s', flush=True)
-    for ref in ('amira', 'yusuf', 'obaachan', 'homme'):
-        for l, t in T.items():
-            if ref in ('obaachan', 'homme') and l != 'ja': continue
-            for g in (11, 12):
-                a = time.time(); y = dire(t, l, ref, 'happy', g); u = time.time() - a; c = voix.bonne(y, dict(texte=t, langue=l)); entendu = ' '.join(s.text for s in voix._W.transcribe(__import__('scipy.signal', fromlist=['x']).resample_poly(y, 2, 3).astype('float32'), language=l)[0])
-                sf.write(f'{d}/{ref}_{l}_{g}.wav', y, 24000); R.append(dict(voix=ref, langue=l, graine=g, note=round(c, 2), duree=round(len(y) / 24000, 1), calcul=round(u), entendu=entendu)); print(R[-1], flush=True)
+    refs = json.load(open(ICI + '/voix_ref/textes.json'))
+    for i, r in sorted(enumerate(ep['repliques']), key=lambda k: k[1]['qui']):
+        q = r['qui']; a = voix.REF.get(q, q); a = a if a in refs else 'vendeur'; l = r['langue'] if r['langue'] in LANGUES else 'en'; best = None; seuil = voix.SEUIL.get(l, .82)
+        for k in range(5):
+            y = dire(r['texte'], l, a, r.get('jeu'), k); c = voix.bonne(y, dict(r, langue=l))
+            if best is None or c > best[0]: best = (c, y)
+            if c >= seuil: break
+        if best[0] < min(.5, seuil): raise RuntimeError(f'phrase impossible à dire : {r["texte"]}')
+        sf.write(f'{d}/voix/{i}.wav', voix.finit(best[1], q), 24000); print(f'chatterbox {q:9}{best[0]:.2f}  {r["texte"]}', flush=True)
+if __name__ == '__main__':                            # essai des réglages d'accent : python voix_chatter.py <dossier>
+    import soundfile as sf, voix
+    d = sys.argv[1]; os.makedirs(d, exist_ok=True); R = []; t0 = time.time(); modele(); print(f'modèle prêt en {time.time()-t0:.0f} s', flush=True)
+    T = [('yusuf', 'fr', "Attends Amira ! Ça sent tellement bon, j'en prends deux tout de suite."), ('yusuf', 'fr', "Tu es sûre ? Il y a de l'alcool dans un gâteau ?"), ('yusuf', 'ar', 'هل أنتِ متأكدة؟ هل يوجد كحول في هذه الكعكة؟'), ('yusuf', 'en', "Day eleven. Look at these golden fish! Everyone is eating them, I need one right now.")]
+    for v, l, t in T:
+        for g, h in (REGLAGES[False] if l != 'en' else REGLAGES[True][:1]):
+            a = time.time(); y = dire(t, l, v, 'surprised', 0, (g, h)); u = time.time() - a; c = voix.bonne(y, dict(texte=t, langue=l))
+            sf.write(f'{d}/{v}_{l}_{len(R)}.wav', y, 24000); R.append(dict(voix=v, langue=l, guidage=g, temperature=h, note=round(c, 2), brut=round(voix.compris(y, t, l), 2), duree=round(len(y) / 24000, 1), calcul=round(u))); print(R[-1], flush=True)
     json.dump(R, open(d + '/resultats.json', 'w'), ensure_ascii=False, indent=1)

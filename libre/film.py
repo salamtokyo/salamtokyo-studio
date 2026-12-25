@@ -5,9 +5,10 @@ ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI);
 import numpy as np
 from persos import PERSOS; from rigx import generic, amira as rig_amira, pose, ex, mix, lerp, ik, place, EX, CARD
 from rig import amira_rig; from plats import PLATS, defs; from senbei import PCARD
+import intros
 FPS = 30
 FORMATS = {'vertical': (1080, 1920), 'portrait': (1080, 1350), 'carre': (1080, 1080), 'horizontal': (1920, 1080)}
-STYLES = {'semi3d': 'Semi 3D : personnages dessinés dans un décor 3D (le style de la série)', '3d': '3D : personnages et décor en volume', 'anime': 'Animé : 3D dessinée, contours et grands yeux', 'argile': 'Pâte à modeler image par image', 'manga': 'Manga noir et blanc', 'pixel': 'Pixel art', 'papier': 'Papier découpé', 'aquarelle': 'Aquarelle'}
+STYLES = {'semi3d': 'Semi 3D : personnages dessinés dans un décor 3D (le style de la série)', '3d': '3D : personnages et décor en volume', 'anime': 'Animé : 3D dessinée, contours et grands yeux', 'argile': 'Pâte à modeler image par image', 'manga': 'Manga noir et blanc', 'pixel': 'Pixel art', 'papier': 'Papier découpé', 'aquarelle': 'Aquarelle', 'magazine': 'Magazine : page de revue, personnages découpés, grand titre'}
 EN3D = ('3d', 'anime', 'argile', 'aquarelle', 'pixel')
 GESTES = ['', 'parle', 'salue', 'pointe', 'montre', 'donne', 'tient', 'mange', 'boit', 'telephone', 'photo', 'pense', 'priere', 'bras_croises', 'victoire', 'facepalm', 'danse', 'saute', 'court', 'marche', 'entre', 'sort', 'pleure', 'rit', 'effraye', 'hausse', 'refuse', 'applaudit', 'salue_bas']
 CADRAGES = ['', 'large', 'moyen', 'gros', 'tres_gros', 'plongee', 'contre_plongee', 'tour', 'zoom']
@@ -67,7 +68,7 @@ def bras2d(g, t):
 class Film:
     def __init__(s, film, tl):
         s.f, s.tl, s.P = film, tl, tl['plans']; s.id = film['id']; s.style = film.get('style') or 'semi3d'; s.W, s.H = FORMATS[film.get('format') or 'vertical']; s.D = decors(s.id)
-        s.persos = {p['id']: fiche(p, s.style, s.id) for p in film['personnages']}; s.nom = {p['id']: p.get('nom') or p['id'] for p in film['personnages']}; s.large = s.W > s.H
+        s.persos = {p['id']: fiche(p, s.style, s.id) for p in film['personnages']}; s.nom = {p['id']: p.get('nom') or p['id'] for p in film['personnages']}; s.large = s.W > s.H; s.intro = film.get('intro') or 'titre'; s.intro_d = intros.duree(film); s.mag = s.style == 'magazine'
         s.en3d = {k for k, f in s.persos.items() if s.style in EN3D or f.get('module') or f['modele'] in ('chat', 'renard', 'robot')}
         s.dess = {k: svg2d(f, f'p{n}z') for n, (k, f) in enumerate(s.persos.items()) if k not in s.en3d}
         s.fen = {}                                   # présence : entrées et sorties
@@ -88,9 +89,19 @@ class Film:
         return x, y, z
     def plan(s, t): return max((k for k, p in enumerate(s.P) if t >= p['pre'] - 1e-6), default=0)
     def cam(s, t, k):
+        c = s.cam0(t, k); i = s.P[k]['scene']; m = s.D[s.scene(i)['lieu']].get('mur')
+        if t < s.intro_d and not k: c = intros.camera(s.intro, t, c, s, i)
+        if m: c[0] = max(-m, min(m, c[0]))             # décor étroit : la caméra reste entre les murs
+        return c
+    def gros_objet(s):
+        o = next((p['objet'] for p in s.P if p['objet'] and p['objet'] != 'carte'), '') or s.D[s.scene(0)['lieu']].get('emoji', '🗼')
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 120 120" width="100%" height="100%"><defs>{defs()}</defs>{PLATS[o][1](False)}</svg>' if o in PLATS else f'<div style="font:250px/340px Noto Color Emoji;text-align:center">{html.escape(o)}</div>'
+    def cam0(s, t, k):
         p = s.P[k]; i = p['scene']; D = s.D[s.scene(i)['lieu']]; a, b = D['large']; u = min(1.2, (t - p['pre']) / max(.5, p['fin'] - p['pre'])); A = s.acteurs(i); q = p['qui'] if p['qui'] in A else next(iter(A), None); c = p['cadrage']
         rang = k - next(n for n, x in enumerate(s.P) if x['scene'] == i)
-        if not c: c = 'large' if rang == 0 or not p['texte'] or not p['qui'] or p['geste'] in ('entre', 'sort', 'danse', 'saute', 'court', 'marche') else ('gros' if (rang % 3) else 'moyen')
+        if not c:
+            ouv, cyc, _ = intros.CAMERAS.get(s.f.get('camera') or 'classique', intros.CAMERAS['classique'])
+            c = ouv if rang == 0 else 'large' if not p['texte'] or not p['qui'] or p['geste'] in ('entre', 'sort', 'danse', 'saute', 'court', 'marche') else cyc[(rang - 1) % len(cyc)] if ouv != 'large' else ('gros' if (rang % 3) else 'moyen')
         if not q: return [lerp(x, y, u) for x, y in zip(a, b)]
         x, y, z = s.pos(i, q); h = s.persos[q]['taille'] * .84; bas = 0 if s.large else .1; o = [n for n in A if s.pos(i, n)[2] > z - .8]; H1 = max(s.persos[n]['taille'] for n in o); petit = H1 < 1.15; e1 = max(.5, min(1, s.persos[q]['taille'] / 1.5))
         if petit:                                    # animaux, objets, enfants : la caméra descend et s'approche
@@ -158,7 +169,7 @@ class Film:
         pid = f'p{list(s.persos).index(q)}z'
         o = pose(fn(**kw), pid, kind, e, armR=aR, armL=aL, holdR=tn, browc=bc, armR_front=devant, armL_front=gd, head=2 * nz(t, ph) + 3 * m * math.sin(t * 8) + (14 * math.sin(t * 9) * v if g == 'refuse' else 0), up=1.2 * nz(t, ph, .6) + pen, turn=tour)
         if D.get('sans_chaussures'): o = re.sub(r'<rect x="(58|98|59|97|60|96)" y="36\d" width="4\d"([^>]*?)fill="#[0-9A-Fa-f]{6}"', lambda m: f'<rect x="{67 if int(m[1]) < 80 else 101}" y="362" width="32"{m[2]}fill="#DDD6C8"', o)
-        o = place(o, X, Y - saut * S - 3 * abs(math.sin(t * 7)) * m * S, S, turn=tour); return dict(svg=f'<g filter="url(#colle)">{o}</g>' if s.style == 'papier' else o)
+        o = place(o, X, Y - saut * S - 3 * abs(math.sin(t * 7)) * m * S, S, turn=tour); return dict(svg=f'<g filter="url(#colle)">{o}</g>' if s.style in ('papier', 'magazine') else o)
     def tenu2d(s, obj, tot, mn):
         o = s.carte if obj == 'carte' else f'<g transform="translate(0 -6) scale(.72)">{PLATS[obj][1](False)}</g>' if obj in PLATS else f'<text text-anchor="middle" y="4" font-size="52" font-family="Noto Color Emoji">{html.escape(obj)}</text>'
         return f'<g transform="translate({mn[0]} {mn[1]}) rotate({-tot:.1f})">{o}</g>'
@@ -168,6 +179,7 @@ class Film:
         return f'<foreignObject x="0" y="0" width="{w}" height="{h}" transform="scale(2)" opacity="{o:.2f}"><div xmlns="http://www.w3.org/1999/xhtml" style="position:absolute;left:{(w-(mx if not s.large else 700))/2}px;width:{mx if not s.large else 700}px;{pos};padding:0 24px;box-sizing:border-box;text-align:center">{b}</div></foreignObject>'
     def sous_titres(s, t):
         m = s.f.get('style_texte') or 'boite'; L = s.f.get('sous_titres')
+        if s.intro_d and t < s.intro_d - .3 and s.intro not in ('titre', 'zoom_eclair', 'plongeon', 'travelling'): return ''      # l'intro occupe tout l'écran
         if m == 'aucun' or not L: return ''
         T = [p for p in s.P if p['texte']]
         for n, p in enumerate(T):
@@ -186,6 +198,10 @@ class Film:
                         if len(l) > 1: b += ''.join(f'<div{sens(k)} style="font:800 17px/1.3 {police(k)};color:#fff;text-shadow:0 0 5px #000,0 0 5px #000;margin-top:8px">{e(tr[k])}</div>' for k in l[1:])
                         return s.boite(b, 0, o, bas=(s.H / 2) * (.07 if s.large else .2))
                     c += n_
+            if s.mag:
+                n0 = len(tr[pr]); f1 = 25 if n0 < 80 else 21 if n0 < 130 else 18
+                b = f'<div style="background:#FBF7EE;border-left:9px solid {s.accent};padding:12px 16px 13px;text-align:left;box-shadow:0 6px 18px #0005">' + (f'<div style="font:900 12px Nunito;letter-spacing:.2em;color:{s.accent}">{nom}</div>' if nom else '') + ''.join(f'<div{sens(k)} style="font:{900 if k == pr and k not in ("ja", "ar") else 700} {f1 if k == pr else 15}px/1.22 {"Playfair" if k == pr and k not in ("ja", "ar", "zh", "ko") else police(k)};color:{"#17181A" if k == pr else "#55585E"};margin-top:4px">{e(tr[k])}</div>' for k in l) + (f'<div style="font:700 17px/1.3 {police("ja")};color:#55585E;margin-top:5px">{e(p["texte"])}</div>' if p['langue'] == 'ja' and 'ja' not in l and s.f.get('original') is not False else '') + '</div>'
+                return s.boite(b, 0, o, bas=s.H / 2 * (.075 if not s.large else .05))
             clair = p['langue'] in ('ja',) and pr != 'ja'; t0 = len(tr[pr]); f0 = 27 if t0 < 80 else 23 if t0 < 130 else 19; z2 = 15
             if s.large: f0, z2 = (19 if t0 < 90 else 17), 12
             if clair: b = f'<div style="background:#fff;border:3px solid #9A3D5A;border-radius:20px;padding:10px 14px 12px">' + (f'<div style="font:900 11px Nunito;letter-spacing:.14em;color:#9A3D5A">{nom}</div>' if nom else '') + ''.join(f'<div{sens(k)} style="font:800 {f0-2 if k==pr else z2}px/1.25 {police(k)};color:{"#1F2A24" if k==pr else "#4E5A53"};margin-top:3px">{e(tr[k])}</div>' for k in l) + (f'<div style="font:700 {17 if not s.large else 13}px/1.3 {police("ja")};color:#4E5A53;margin-top:4px">{e(p["texte"])}</div>' if 'ja' not in l and s.f.get('original') is not False else '') + '</div>'
@@ -194,7 +210,7 @@ class Film:
         return ''
     def titres(s, t, k):
         o = ''; g = (s.f.get('accroche') or '').split('|'); a = 1 - seg(t, 1.5, 1.8); e = html.escape
-        if g[0] and a > 0:
+        if g[0] and a > 0 and s.intro == 'titre' and not s.mag:
             n = min(60, int(620 / max(1, len(g[0])) * 1.35)); j = f'<div style="font:800 22px Nunito;color:#fff">Day {s.f["jour"]} in Tokyo…</div>' if s.f.get('jour') else ''
             o += s.boite(f'<div style="display:inline-block;background:rgba(20,28,24,.72);border-radius:26px;padding:16px 28px 20px;max-width:500px">{j}<div style="font:700 {n}px/1.04 Fredoka;color:#F2C94C;margin:4px 0">{e(g[0])}</div>' + (f'<div style="font:800 23px Nunito;color:#fff">{e(g[1])}</div>' if len(g) > 1 and g[1] else '') + '</div>', s.H / 2 * .645 if not s.large else 24, a)
         p = s.P[k]
@@ -209,6 +225,8 @@ class Film:
         q = dict(lieu=sc['lieu'], cam=c, svg0=s.svg0, scene=i, plan=k, u=t - p['pre'], moment=sc.get('moment'), interieur=bool(D.get('interieur')), particules=[sc['particules']] if sc.get('particules') else [])
         q['derriere'] = [a for n in A if s.pos(i, n)[2] < zc and (a := s.acteur(n, t, k, c))]; q['devant'] = [a for n in A if s.pos(i, n)[2] >= zc and (a := s.acteur(n, t, k, c))]
         q['poly'] = [s.proj(c, v)[:2] for v in co] if co and all(s.proj(c, v)[2] > .2 for v in co) else None
+        if s.mag: q['entre'] = s.svg0 + s.manchette(t, k) + '</svg>'; q['accent'] = s.accent
+        if s.intro_d and t < s.intro_d and (z := intros.cadre(s.intro, t, s)): q['cadre'] = z
         ef = p.get('effet'); u = t - p['pre']
         if ef == 'secousse': q['secousse'] = 26 * max(0, 1 - u / .7)
         if ef == 'flash': q['flash'] = max(0, 1 - u / .35)
@@ -219,8 +237,23 @@ class Film:
         if p['objet'] == 'carte' and p['geste'] in ('montre', 'donne'):
             z = min(seg(t, p['fin'] + .1, p['fin'] + .35), 1 - seg(t, p['fin'] + 1.75, p['fin'] + 2)); hc = s.H * .5; wc = hc * .5625
             if z > .01: o += f'<rect width="{s.W}" height="{s.H}" opacity="{.35*z:.2f}"/><image href="@CARTE@" x="{(s.W-wc*(.8+.2*z))/2:.0f}" y="{s.H*.31+60*(1-z):.0f}" width="{wc*(.8+.2*z):.0f}" height="{hc*(.8+.2*z):.0f}" opacity="{z:.2f}"/>'
-        if s.f.get('signature', True): o += f'<text x="{s.W-40}" y="{s.H-(80 if not s.large else 28)}" text-anchor="end" font-family="Fredoka" font-weight="700" font-size="34" fill="#fff" stroke="#1F2A24" stroke-width="5" paint-order="stroke" opacity=".9">Salam Tokyo</text>'
-        q['dessus'] = s.svg0 + o + s.sous_titres(t) + s.titres(t, k) + '</svg>'; return q
+        if s.f.get('signature', True) and not s.mag: o += f'<text x="{s.W-40}" y="{s.H-(80 if not s.large else 28)}" text-anchor="end" font-family="Fredoka" font-weight="700" font-size="34" fill="#fff" stroke="#1F2A24" stroke-width="5" paint-order="stroke" opacity=".9">Salam Tokyo</text>'
+        q['dessus'] = s.svg0 + o + (s.pied(t, k) if s.mag else '') + s.sous_titres(t) + s.titres(t, k) + (intros.calque(s.intro, t, s) if s.intro_d and t < s.intro_d else '') + '</svg>'; return q
+    @property
+    def accent(s): return s.D[s.scene(0)['lieu']].get('accent') or ['#D8402F', '#1F6F5C', '#2B4C9B', '#B4552D', '#8C2F5B'][sum(map(ord, s.scene(0)['lieu'])) % 5]
+    def manchette(s, t, k):
+        """Design magazine : grand titre de revue, placé derrière les personnages."""
+        W, H = s.W / 2, s.H / 2; e = html.escape; ouv = k == 0 or t < 2.2; D = s.D[s.scene(s.P[k]['scene'])['lieu']]; g = (s.f.get('accroche') or '').split('|')
+        if s.large: b = f'<div style="position:absolute;left:34px;right:34px;top:20px;display:flex;font:900 34px Playfair;color:#fff;text-shadow:0 2px 10px #0007">Salam Tokyo<span style="margin-left:auto;font:800 15px/40px Nunito;letter-spacing:.14em">{e(D["nom"]).upper()}</span></div>'
+        else:
+            b = f'<div style="position:absolute;left:0;right:0;top:{H*.045:.0f}px;text-align:center;font:900 {W*.262:.0f}px/.86 Playfair;letter-spacing:-.045em;color:#fff;text-shadow:0 3px 18px #0006">SALAM<br/><span style="letter-spacing:-.03em">TOKYO</span></div>'
+            b += f'<div style="position:absolute;left:30px;right:30px;top:{H*.318:.0f}px;display:flex;border-top:2px solid #fff;padding-top:6px;font:800 14px Nunito;letter-spacing:.13em;color:#fff;text-shadow:0 1px 5px #0008"><span>{("DAY " + str(s.f["jour"])) if s.f.get("jour") else "TOKYO GUIDE"}</span><span style="margin-left:auto">{e(D["nom"]).upper()}</span></div>'
+        return f'<foreignObject x="0" y="0" width="{W}" height="{H}" transform="scale(2)"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:{W}px;height:{H}px">{b}</div></foreignObject>'
+    def pied(s, t, k):
+        """Design magazine : cadre de page, et titres de couverture au début."""
+        W, H = s.W, s.H; e = html.escape; m = 26; o = f'<path d="M0 0H{W}V{H}H0Z M{m} {m}V{H-m}H{W-m}V{m}Z" fill="#FBF7EE"/>'; g = (s.f.get('accroche') or '').split('|'); a = 1 - seg(t, 2.1, 2.4)
+        if g[0] and a > 0 and s.intro == 'titre' and not s.large: n = intros.mots(g[0], W / 2 - 110); o += s.boite(f'<div style="text-align:left"><div style="display:inline-block;background:{s.accent};color:#fff;font:900 13px Nunito;letter-spacing:.16em;padding:5px 11px">{("DAY " + str(s.f["jour"]) + " IN TOKYO") if s.f.get("jour") else "TOKYO"}</div><div style="font:900 {min(72, n * .95):.0f}px/.98 Playfair,\'Noto Sans CJK JP\';color:#fff;text-shadow:0 3px 16px #000b;margin-top:8px">{e(g[0])}</div>' + (f'<div style="font:800 22px Nunito;color:#fff;text-shadow:0 2px 8px #000b;margin-top:6px">{e(g[1])}</div>' if len(g) > 1 and g[1] else '') + '</div>', H / 2 * .7, a)
+        return o
     def fin(s, t):
         u = t - s.tl['carte']; f = s.f.get('fin')
         if f != 'halal': return dict(fond='#1F2A24', dessus=s.svg0 + s.boite(f'<div style="font:700 44px/1.15 Fredoka,\'Noto Sans CJK JP\',PlexAr;color:#FBF6EE">{html.escape(f or "")}</div>', s.H / 2 * .42, seg(u, 0, .3)) + '</svg>')

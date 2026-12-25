@@ -1,3 +1,55 @@
-{"nom":"Share house","description":"Cuisine-salon d'une colocation de Tokyo en journée : cuisine en bois, étagère avec les boîtes des colocataires, frigo couvert de petits mots, grande table, canapé, meuble à chaussures, guirlande de tasses. On est sans chaussures.","plats":[],"ambiance":"cuisine","interieur":true,"sans_chaussures":true,
-"places":{"yusuf":[-0.44,0,0.0],"amira":[0.3,0,-0.12],"marchand":[0.95,0,-1.35],"client1":[-1.05,0,-2.5],"client2":[1.35,0,-2.9]},
-"large":[[0.35,1.6,5.0,0.05,1.4,-1.0],[0.0,1.5,4.6,0.0,1.4,-1.0]]}
+{
+ "nom": "Share house",
+ "description": "Cuisine-salon d'une colocation de Tokyo en journée : cuisine en bois, étagère avec les boîtes des colocataires, frigo couvert de petits mots, grande table, canapé, meuble à chaussures, guirlande de tasses. On est sans chaussures.",
+ "plats": [],
+ "ambiance": "cuisine",
+ "interieur": true,
+ "sans_chaussures": true,
+ "places": {
+  "yusuf": [
+   -0.44,
+   0,
+   0.0
+  ],
+  "amira": [
+   0.3,
+   0,
+   -0.12
+  ],
+  "marchand": [
+   0.95,
+   0,
+   -1.35
+  ],
+  "client1": [
+   -1.05,
+   0,
+   -2.5
+  ],
+  "client2": [
+   1.35,
+   0,
+   -2.9
+  ]
+ },
+ "large": [
+  [
+   0.35,
+   1.6,
+   5.0,
+   0.05,
+   1.4,
+   -1.0
+  ],
+  [
+   0.0,
+   1.5,
+   4.6,
+   0.0,
+   1.4,
+   -1.0
+  ]
+ ],
+ "mur": 1.7,
+ "emoji": "🍳"
+}

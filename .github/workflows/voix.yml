@@ -31,12 +31,11 @@ jobs:
           [ $R = 3 ] || [ $R = 124 ] && { echo "secours=oui" >> $GITHUB_OUTPUT; echo "Quota Gemini épuisé : voix de secours." >> $GITHUB_STEP_SUMMARY; exit 0; }; exit $R
       - if: steps.g.outputs.secours == 'oui'
         uses: actions/cache@v4
-        with: { path: ~/.cache/huggingface, key: voix-secours-v1 }
+        with: { path: ~/.cache/huggingface, key: voix-chatter-v1 }
       - name: Voix de secours
         if: steps.g.outputs.secours == 'oui'
         run: |
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q qwen-tts==0.1.1 faster-whisper
-          HF_HUB_DISABLE_XET=1 python libre/voix.py secours "episodes/$ID.json" "libre/work/$ID"
+          bash libre/secours.sh episode "episodes/$ID.json" "libre/work/$ID"
       - run: rm -f libre/work/$ID/voix/prise_* libre/work/$ID/voix/seule_*
       - uses: actions/upload-artifact@v4
         with: { name: voix, path: "libre/work/${{ inputs.id }}/voix" }

@@ -36,5 +36,9 @@ def main(mode, i):
     fait = 0
     for k, (n, p, v) in enumerate(R):                  # ce qui a réussi est gardé, le reste ira aux voix de secours
         if os.path.exists(f'{t}/voix/{k}.wav'): shutil.move(f'{t}/voix/{k}.wav', f'{d}/voix/{n}.wav'); open(f'{d}/voix/{n}.wav.ok', 'w').close(); fait += 1
+    if mode == 'gemini' and fait < len(R):             # une seule voix par personnage : si une phrase manque, tout le personnage passe aux voix de secours
+        rate = {v for n, p, v in R if not os.path.exists(f'{d}/voix/{n}.wav.ok')}
+        for n, p, v in R:
+            if v in rate and os.path.exists(f'{d}/voix/{n}.wav.ok'): os.remove(f'{d}/voix/{n}.wav.ok')
     if fait < len(R): sys.exit(3 if mode == 'gemini' else 1)
 if __name__ == '__main__': main(sys.argv[1], sys.argv[2])

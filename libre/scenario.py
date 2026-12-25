@@ -20,7 +20,7 @@ def proche(v, l, d):
 def repare(f):
     """Renvoie (film réparé, ce qui manque vraiment)."""
     f = copy.deepcopy(f); manque = []; f['style'] = proche(f.get('style'), M.STYLES, 'semi3d'); f['format'] = proche(f.get('format'), M.FORMATS, 'vertical'); f['style_texte'] = proche(f.get('style_texte'), ('boite', 'mots', 'aucun'), 'boite')
-    f['id'] = net(f['id']); D = M.decors(f['id']); P = []; vus = {}
+    f['intro'] = proche(f.get('intro'), M.intros.INTROS, 'titre'); f['camera'] = proche(f.get('camera'), M.intros.CAMERAS, 'classique'); f['id'] = net(f['id']); D = M.decors(f['id']); P = []; vus = {}
     for p in f.get('personnages') or []:
         i = net(p.get('id') or p.get('nom') or 'perso'); vus[p.get('id')] = i
         if any(x['id'] == i for x in P): continue

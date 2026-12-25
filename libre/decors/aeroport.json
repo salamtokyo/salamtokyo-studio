@@ -1,4 +1,80 @@
-{"nom":"Aéroport","description":"Hall d'arrivée d'aéroport japonais en journée : panneaux jaunes Arrivals, tableau des vols, tapis à bagages qui tourne, avions derrière la baie vitrée, comptoir d'information, valises des héros, voyageurs qui passent.","plats":[],"ambiance":"konbini","interieur":true,
-"places":{"yusuf":[-0.44,0,0.0],"amira":[0.3,0,-0.12],"marchand":[1.5,0,-2.05],"client1":[-1.25,0,-2.3],"client2":[0.35,0,-2.9]},
-"comptoir":[[0.75,1.03,-1.13],[2.75,1.03,-1.13],[2.75,0,-1.13],[0.75,0,-1.13]],"tenue":{"tablier":"#1f4e79","texte":"案内","bandeau":""},
-"large":[[0.35,1.7,5.4,0.1,1.45,-1.0],[0.05,1.55,4.8,0.1,1.4,-1.0]]}
+{
+ "nom": "Aéroport",
+ "description": "Hall d'arrivée d'aéroport japonais en journée : panneaux jaunes Arrivals, tableau des vols, tapis à bagages qui tourne, avions derrière la baie vitrée, comptoir d'information, valises des héros, voyageurs qui passent.",
+ "plats": [],
+ "ambiance": "konbini",
+ "interieur": true,
+ "places": {
+  "yusuf": [
+   -0.44,
+   0,
+   0.0
+  ],
+  "amira": [
+   0.3,
+   0,
+   -0.12
+  ],
+  "marchand": [
+   1.5,
+   0,
+   -2.05
+  ],
+  "client1": [
+   -1.25,
+   0,
+   -2.3
+  ],
+  "client2": [
+   0.35,
+   0,
+   -2.9
+  ]
+ },
+ "comptoir": [
+  [
+   0.75,
+   1.03,
+   -1.13
+  ],
+  [
+   2.75,
+   1.03,
+   -1.13
+  ],
+  [
+   2.75,
+   0,
+   -1.13
+  ],
+  [
+   0.75,
+   0,
+   -1.13
+  ]
+ ],
+ "tenue": {
+  "tablier": "#1f4e79",
+  "texte": "案内",
+  "bandeau": ""
+ },
+ "large": [
+  [
+   0.35,
+   1.7,
+   5.4,
+   0.1,
+   1.45,
+   -1.0
+  ],
+  [
+   0.05,
+   1.55,
+   4.8,
+   0.1,
+   1.4,
+   -1.0
+  ]
+ ],
+ "emoji": "🧳"
+}

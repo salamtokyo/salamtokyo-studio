@@ -1,3 +1,53 @@
-{"nom":"Temple","description":"Allée d'un temple de Tokyo en automne : grande porte rouge avec lanterne géante, pagode, érables orange, lanternes de pierre, feuilles qui tombent. Lieu que l'on visite, sans s'y recueillir.","plats":[],"ambiance":"rue","interieur":false,
-"places":{"yusuf":[-0.44,0,0.0],"amira":[0.3,0,-0.12],"marchand":[0.95,0,-1.7],"client1":[-1.1,0,-2.4],"client2":[0.35,0,-2.9]},
-"large":[[0.35,1.05,5.3,0.0,1.85,-1.0],[0.0,1.2,4.8,0.0,1.7,-1.0]]}
+{
+ "nom": "Temple",
+ "description": "Allée d'un temple de Tokyo en automne : grande porte rouge avec lanterne géante, pagode, érables orange, lanternes de pierre, feuilles qui tombent. Lieu que l'on visite, sans s'y recueillir.",
+ "plats": [],
+ "ambiance": "rue",
+ "interieur": false,
+ "places": {
+  "yusuf": [
+   -0.44,
+   0,
+   0.0
+  ],
+  "amira": [
+   0.3,
+   0,
+   -0.12
+  ],
+  "marchand": [
+   0.95,
+   0,
+   -1.7
+  ],
+  "client1": [
+   -1.1,
+   0,
+   -2.4
+  ],
+  "client2": [
+   0.35,
+   0,
+   -2.9
+  ]
+ },
+ "large": [
+  [
+   0.35,
+   1.05,
+   5.3,
+   0.0,
+   1.85,
+   -1.0
+  ],
+  [
+   0.0,
+   1.2,
+   4.8,
+   0.0,
+   1.7,
+   -1.0
+  ]
+ ],
+ "emoji": "🍁"
+}
