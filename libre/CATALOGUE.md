@@ -1,23 +1,22 @@
 # Catalogue du studio : décors, designs, intros, caméras
-Fichier écrit par `python libre/catalogue.py`. La même liste est dans `libre/catalogue.json` pour la machine.
+Fichier écrit par `python libre/catalogue.py`. La même liste est dans `libre/catalogue.json`. Tenu par le chat du studio (décors, designs, voix) ; la machine le lit sans le modifier.
 
-## Pour la machine : une commande, des noms
-Dans `episodes/<id>.json`, ajouter les champs voulus. Tous sont facultatifs.
+## Pour la machine
+Tout se choisit par son nom dans `reglages`, envoyé à `atelier.yml` :
 
 ```json
-{"decor": "aeroport", "design": "anime", "intro": "tampon", "camera": "dynamique", "moment": "soir"}
+{"lieu": "aeroport", "style": "magazine", "intro": "tampon", "camera": "dynamique", "format": "vertical", "langue": "en", "duree": 34, "direct": true, "fin": "halal"}
 ```
 
-Puis `bash libre/machine.sh <id>`, à la place de `bash engine/render_tpl.sh <id>`. Résultat : `out/<id>.mp4`, code de sortie 0 si la vidéo est prête.
-
-- Le script garde le format actuel (`y1`, `a1`, `v1`… `cover`, `card`). Il accepte aussi une liste `repliques` (`qui`, `texte`, `fr`, `ar`, `jeu`, `action`, et `decor` pour changer de lieu en cours de route), ou un film complet (`scenes`).
-- `decor` peut être une liste : `["aeroport", "train"]` coupe la vidéo en deux lieux.
-- Champ absent ou `"auto"` : choix automatique, différent des 3 à 6 dernières vidéos (décor, design, intro et caméra).
-- Nom inconnu : jamais bloquant, le plus proche est pris et un avertissement s'affiche.
-- Les répliques doivent aller avec le lieu. Seuls les décors « stand » conviennent aux scripts où l'on achète à manger ; le choix automatique en tient compte.
-- Voix : Gemini, puis Chatterbox (gratuit, sans quota) si le quota est épuisé. Compter environ 30 à 60 s de calcul par phrase.
-- La commande installe elle-même ce qu'il lui faut. Pour aller plus vite, garder en cache `~/outils` (clé `outils-v2-Linux`) et `~/.cache/huggingface` (clé `voix-chatter-v1`).
-- Ces réglages s'écrivent aussi en ligne de commande : `bash libre/machine.sh <id> --decor shibuya --design magazine --intro geant`.
+- `lieu` : un décor de la liste. Tout nouveau décor de `libre/decors/` apparaît aussi dans `machine/variete.py`.
+- `style` : un design de la liste.
+- `intro` : l'habillage visuel de la première seconde. À ne pas confondre avec les intros de scénario de `variete.py` (faux_depart, question_camera…) : les deux se combinent.
+- `camera` : le rythme des cadrages.
+- `intro` et `camera` absents ou `"auto"` : le studio choisit. Pour les identifiants de la machine (`w` + date + numéro), les 7 vidéos d'une même semaine ont 7 intros différentes.
+- L'intro affiche l'accroche `TITRE|sous-titre` dès la première image. Titre court : 2 à 4 mots.
+- Associations conseillées : chiffre_choc et mot_japonais → `geant` ; texte_seul → `tampon` ou `tableau` ; avant_apres → `polaroid` ; silence_reaction → `zoom_eclair` ; fin_dabord → `compte` ; question_camera → `notification` ; faux_depart → `travelling`.
+- Décors « stand » : on peut y acheter à manger. Les autres conviennent mal à une scène de vente.
+- Voix : Gemini, puis Chatterbox (gratuit, sans quota, anglais, français, arabe, japonais) quand le quota est épuisé. Un personnage garde la même voix dans toute la vidéo.
 
 ## Décors
 | Nom | Lieu | Stand | Sert à |
@@ -26,7 +25,7 @@ Puis `bash libre/machine.sh <id>`, à la place de `bash engine/render_tpl.sh <id
 | `bureau` | Bureau (salle de pause) |  | collègues japonais, questions, pause déjeuner |
 | `hotel` | Chambre d'hôtel |  | bilan du soir, étiquettes lues au lit, horaires de prière, qibla |
 | `konbini` | Konbini | oui | étiquettes, onigiri, snacks |
-| `mosquee` | Salle de prière |  | visite de mosquée, horaires, étiquette |
+| `mosquee` | Mosquée |  | visite de mosquée, horaires, étiquette |
 | `parc` | Parc aux cerisiers | oui | cerisiers, pique-nique, snacks de stand |
 | `priere` | Salle de prière |  | trouver une salle de prière, ablutions, qibla |
 | `quai` | Quai de gare | oui | dernier train, kiosque, onigiri |
@@ -54,8 +53,6 @@ Puis `bash libre/machine.sh <id>`, à la place de `bash engine/render_tpl.sh <id
 - `aquarelle` : Aquarelle
 - `magazine` : Magazine : page de revue, personnages découpés, grand titre
 
-Le choix automatique tourne entre semi3d, anime, magazine, 3d.
-
 ## Intros (la première seconde)
 - `titre` : Titre dans une boîte, l'intro d'origine
 - `zoom_eclair` : Départ collé au visage, la caméra recule d'un coup et le titre claque en bas
@@ -81,6 +78,5 @@ Le choix automatique tourne entre semi3d, anime, magazine, 3d.
 ## Autres réglages
 - `moment` : jour, matin, soir, nuit, gris
 - `format` : vertical, portrait, carre, horizontal
-- `food` : taiyaki, senbei, dango, onigiri, menchi, yakitori, ramen, purin, melonpan
 
 Règles : pas de musique, pas de logo, pas de personne réelle. Dans `mosquee` et `priere`, ton respectueux, jamais de moquerie.

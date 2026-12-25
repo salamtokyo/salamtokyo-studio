@@ -1,5 +1,4 @@
 {
- "commande": "bash libre/machine.sh <id>",
  "decors": {
   "aeroport": {
    "nom": "Aéroport",
@@ -42,7 +41,7 @@
    "image": "libre/apercus/konbini.jpg"
   },
   "mosquee": {
-   "nom": "Salle de prière",
+   "nom": "Mosquée",
    "nom_en": "Mosque",
    "description": "Salle de prière lumineuse : tapis à rangées, mihrab, arches, lampes suspendues, étagère de livres. Lieu respecté, jamais moqué.",
    "idees": "visite de mosquée, horaires, étiquette",

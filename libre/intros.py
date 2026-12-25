@@ -121,6 +121,6 @@ def auto(i, champ):
     import re, random, datetime
     L = [x for x in INTROS if x != 'titre'] if champ == 'intro' else list(CAMERAS); m = re.fullmatch(r'[a-z](\d\d)(\d\d)(\d\d)(\d)', i)
     if m:
-        try: s = datetime.date(2000 + int(m[1]), int(m[2]), int(m[3])).isocalendar()[1]; return L[(int(m[4]) * (5 if champ == 'intro' else 2) + s * 3) % len(L)]
+        try: s = datetime.date(2000 + int(m[1]), int(m[2]), int(m[3])).isocalendar()[1]; return L[(int(m[4]) * (5 if champ == 'intro' else 2) + s * 7) % len(L)]
         except ValueError: pass
     d = recents(i, champ, min(5, len(L) - 1)); return random.Random('salam' + champ + i).choice([x for x in L if x not in d] or L)
