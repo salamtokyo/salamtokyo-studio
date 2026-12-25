@@ -12,9 +12,10 @@ async function lancer(id,decision,box){
 }
 (async()=>{
   let sem;try{sem=await lire('semaine.json')}catch{$('#sub').textContent='La machine n\'a pas encore préparé de semaine.';return}
-  const vids=sem.videos.slice(-14).reverse();
+  const vids=sem.videos.slice(-14).sort((a,b)=>a.date.localeCompare(b.date));
   const dec={};await Promise.all(vids.map(async v=>{try{dec[v.id]=await lire('decisions/'+v.id+'.json')}catch{}}));
   const leg={};await Promise.all(vids.filter(v=>v.statut==='a_valider'||v.statut==='a_revoir').map(async v=>{try{leg[v.id]=await lire('legendes/'+v.id+'.json')}catch{}}));
+  const pret=v=>!dec[v.id]&&(v.statut==='a_valider'||v.statut==='a_revoir');vids.sort((a,b)=>pret(b)-pret(a)||a.date.localeCompare(b.date));
   const n=vids.filter(v=>!dec[v.id]&&(v.statut==='a_valider'||v.statut==='a_revoir')).length;
   $('#sub').textContent=n?`${n} vidéo${n>1?'s':''} attend${n>1?'ent':''} ton choix. Oui = programmée à 19 h le jour indiqué.`:'Rien à valider pour l\'instant.';
   const m=$('#m');if(!vids.length)m.append(el('div',{className:'vide',textContent:'Vide.'}));
