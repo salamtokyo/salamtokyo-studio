@@ -1,0 +1,13 @@
+name: "Machine 0 · Vérifier les clés"
+on: { workflow_dispatch: }
+permissions: { contents: read }
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python machine/verifier.py | tee -a $GITHUB_STEP_SUMMARY
