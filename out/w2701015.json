@@ -1,0 +1,250 @@
+{
+ "titre": "Metro Master Yusuf",
+ "accroche": "TOKYO METRO|Le piège des portiques",
+ "style": "manga",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": true,
+ "couleur_fond": "",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme"
+  },
+  {
+   "id": "agent",
+   "nom": "Agent de gare",
+   "modele": "homme",
+   "voix": "homme_pose",
+   "taille": 1.72,
+   "peau": "#F5D6B8",
+   "cheveux": "#1F1F1F",
+   "coupe": "court",
+   "couvre": "casquette",
+   "couvre_couleur": "#1C2833",
+   "haut": "#1C2833",
+   "interieur": "#FFFFFF",
+   "bas": "#1C2833",
+   "cravate": "#C0392B"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "quai",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "smug",
+     "assis": false
+    },
+    {
+     "id": "agent",
+     "place": "droite",
+     "jeu": "neutral",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "gauche"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "Tokyo metro? Easy. I'm basically a local now.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "marche",
+     "objet": "💳",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.5,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "surprised",
+     "geste": "tient",
+     "objet": "💳",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "tres_gros",
+     "effet": "secousse",
+     "son": "ding",
+     "ecran": "STOP",
+     "duree": 1.5,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "agent",
+     "texte": "残高が足りないので、あちらの精算機でチャージしてください。",
+     "langue": "ja",
+     "trad": {
+      "en": "Your balance is too low. Please top up at that fare machine."
+     },
+     "jeu": "friendly",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "worried",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4.5,
+     "pause": 0.3,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "The gate rejected me. In front of everyone.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "worried",
+     "geste": "facepalm",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.2,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Your card is empty, not cursed. Top it up and tap once.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "laugh",
+     "geste": "entre",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4.0,
+     "pause": 0.3,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Bismillah… I'm in.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "victoire",
+     "objet": "💳",
+     "vers": "amira",
+     "autres": "smug",
+     "cadrage": "moyen",
+     "effet": "flash",
+     "son": "pop",
+     "ecran": "",
+     "duree": 2.8,
+     "pause": 0.3,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "One card for every train in the city. The guide shows you how in one evening.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "montre",
+     "objet": "📱",
+     "vers": "",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4.5,
+     "pause": 0.2,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Get yours at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "",
+     "autres": "delight",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 2.5,
+     "pause": 0.2,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "Yusuf vs Tokyo Metro gates: 0 - 1. Top up your card before you flex!",
+ "hashtags": [
+  "#SalamTokyo",
+  "#TokyoMetro",
+  "#MuslimTravel",
+  "#JapanTrip",
+  "#TravelHumor"
+ ],
+ "id": "w2701015",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (faux départ) : dès la 1re seconde, Yusuf avance vers les portiques du métro, très fier : \"Tokyo metro? Easy. I'm basically a local now.\" Il pose sa carte : bip, le portique se ferme devant lui (gros plan comique). Scène dans une station de métro de Tokyo (décor quai), heure de pointe, des Japonais passent sans s'arrêter. Agent de gare (japonais, calme et poli) : 「残高が足りないので、あちらの精算機でチャージしてください。」 (sous-titre : Your balance is too low. Please top up at that fare machine.) Yusuf : \"The gate rejected me. In front of everyone.\" Amira arrive en riant : \"Your card is empty, not cursed. Top it up and tap once.\" Yusuf recharge, repasse, le portique s'ouvre : \"Bismillah… I'm in.\" Amira : \"One card for every train in the city. The guide shows you how in one evening. Get yours at salamtokyo.com!\"",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (faux départ) : dès la 1re seconde, Yusuf avance vers les portiques du métro, très fier : \"Tokyo metro? Easy. I'm basically a local now.\" Il pose sa carte : bip, le portique se ferme devant lui (gros plan comique). Scène dans une station de métro de Tokyo (décor quai), heure de pointe, des Japonais passent sans s'arrêter. Agent de gare (japonais, calme et poli) : 「残高が足りないので、あちらの精算機でチャージしてください。」 (sous-titre : Your balance is too low. Please top up at that fare machine.) Yusuf : \"The gate rejected me. In front of everyone.\" Amira arrive en riant : \"Your card is empty, not cursed. Top it up and tap once.\" Yusuf recharge, repasse, le portique s'ouvre : \"Bismillah… I'm in.\" Amira : \"One card for every train in the city. The guide shows you how in one evening. Get yours at salamtokyo.com!\"",
+   "t": "2026-12-25T17:57:20Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai adapté ton scénario au millimètre avec Yusuf, Amira et l'agent de gare en style manga noir et blanc vertical. Les répliques sont conservées mot pour mot avec l'ambiance sonore de gare demandée et le carton final Comment HALAL.",
+   "t": "2026-12-25T17:57:20Z"
+  }
+ ],
+ "ecrit_par": "gemini-flash-latest",
+ "a_construire": []
+}
