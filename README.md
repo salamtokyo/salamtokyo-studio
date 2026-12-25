@@ -12,7 +12,8 @@ https://salamtokyo.com/salamtokyo-studio/ (deux modes)
   4. « Fabriquer la vidéo », puis « Choisir pour le cockpit ».
 - **Série** : les épisodes Yusuf et Amira comme avant (tes idées, une par ligne, puis relecture du script).
 - La durée vient des dialogues : une réplique n'est jamais coupée. Une prise de voix incomplète est refaite automatiquement.
-- Voix : Gemini, puis Qwen3-TTS en secours quand le quota gratuit est épuisé (pas d'arabe en secours).
+- Voix : Gemini, puis Chatterbox en secours quand le quota gratuit est épuisé (anglais, français, arabe, japonais), puis Qwen3-TTS si Chatterbox échoue.
+- Décors, designs, intros et caméras se choisissent par leur nom : voir `libre/CATALOGUE.md`. Après l'ajout d'un décor : `python libre/faire_catalogue.py`.
 - Les anciens boutons ci-dessous ne changent pas.
 
 Fichiers : `libre/film.html` + `film.py` (images), `realisateur.py` (écriture et corrections), `scenario.py` (contrôles), `voix_film.py` (voix), `construire.sh` (développeur IA), `projets/<id>/` (un dossier par film), `out/` (vidéos), `.github/workflows/atelier.yml`.

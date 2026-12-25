@@ -90,8 +90,8 @@ def calque(nom, t, F):
         for r, l in enumerate(L[:5]):
             R_ += '<div style="display:flex;justify-content:center;margin-bottom:9px">'
             for k, c in enumerate(l.center(n)):
-                fixe = .12 + .045 * k + .1 * r; x = c if t >= fixe or c == ' ' or k < 3 and r == 0 else A[(int(t * 24) * 7 + k * 5 + r * 11) % len(A)]
-                R_ += f'<div style="width:{cw-4:.1f}px;height:{cw*1.45:.1f}px;margin:0 2px;border-radius:5px;background:linear-gradient(#24272c 49%,#0b0c0e 49% 51%,#1b1e22 51%);color:{"#FFD84D" if t >= fixe else "#d8d8d2"};font:800 {cw*1.05:.0f}px/{cw*1.45:.0f}px Nunito,{P};text-align:center">{e(x)}</div>'
+                fixe = .12 + .045 * k + .1 * r; x = c if t >= fixe or t < .08 or c == ' ' or k < 3 and r == 0 else A[(int(t * 24) * 7 + k * 5 + r * 11) % len(A)]
+                R_ += f'<div style="width:{cw-4:.1f}px;height:{cw*1.45:.1f}px;margin:0 2px;border-radius:5px;background:linear-gradient(#24272c 49%,#0b0c0e 49% 51%,#1b1e22 51%);color:{"#FFD84D" if t >= fixe or t < .08 else "#d8d8d2"};font:800 {cw*1.05:.0f}px/{cw*1.45:.0f}px Nunito,{P};text-align:center">{e(x)}</div>'
             R_ += '</div>'
         b = div(f'inset:0;background:#0E1013;transform:translateY({-o*H*1.02:.1f}px)', div(f'left:22px;right:22px;top:{H*.2:.0f}px;display:flex;color:#F2C94C;font:800 21px {P};border-bottom:3px solid #F2C94C;padding-bottom:8px', '<div>発車 Departures</div><div style="margin-left:auto">19:00</div>') + div(f'left:22px;right:22px;top:{H*.28:.0f}px', R_) + div(f'left:22px;right:22px;top:{H*.72:.0f}px;text-align:center;font:800 27px Nunito;color:#fff', e(S or j)))
     return f'<foreignObject x="0" y="0" width="{W}" height="{H}" transform="scale(2)"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:{W}px;height:{H}px;overflow:hidden">{b}</div></foreignObject>'
