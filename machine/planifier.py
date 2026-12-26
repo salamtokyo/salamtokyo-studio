@@ -133,7 +133,7 @@ def main():
     for k, v in enumerate(plan):
         try: r = ecrire(v, lecons)
         except Exception as e: resume.append(f"- {v['date']} : écriture impossible ({e})"); continue
-        v.update(page=r.get('page') if r.get('page') in ('p15', 'p17', 'p22', 'p25', 'p42', 'halalcard') else 'halalcard', id=f"w{stamp}{k + 1}", titre=r.get('titre'), accroche=r.get('accroche'), idee=r.get('idee'), statut='a_fabriquer', cadrage='vertical', moteur='atelier',
+        v.update(page=r.get('page') if r.get('page') in ('p15', 'p17', 'p22', 'p25', 'p42', 'halalcard') else 'halalcard', id=f"w{stamp}{k + 1}", titre=r.get('titre'), accroche=r.get('accroche'), idee=r.get('idee'), statut='propose', cadrage='vertical', moteur='atelier',
                  reglages=dict(style=v['style'], format='vertical', langue='en', duree=34, direct=True, fin='halal', lieu=v['decor'], texte='boite'),
                  message=r.get('message', ''))
         s['videos'].append(v); resume.append(f"- {v['date']} · {v['titre']} · {v['decor']} / {v['intro']} / {v['format']} / {v['style']} / {v['scenario']}")

@@ -7,19 +7,24 @@ sys.path.insert(0, str(ROOT / 'machine'))
 import variete
 SEM = ROOT / 'machine/semaine.json'
 
-def lancer(limite=7):
+def lancer(limite=1):
+    import datetime as dt
+    aujourdhui = dt.date.today().isoformat()
     s = json.loads(SEM.read_text())
     h = [x for x in variete.historique()['videos'] if x.get('publie')]
-    avant = list(h); n = 0
+    avant = list(h); n = sum(1 for x in s['videos'] if x.get('lance_le') == aujourdhui)   # quota gratuit des voix : 1 vidéo par jour
     for v in sorted([x for x in s['videos'] if x.get('statut') not in ('refuse', 'annule')], key=lambda x: x['date']):
         if v.get('statut') == 'a_fabriquer' and n < limite:
             r = variete.refus(v, avant)
             if r:
                 v['statut'] = 'refuse_regle'; v['refus'] = ' ; '.join(r); print('refusé', v['id'], r)
             else:
-                cmd = ['gh', 'workflow', 'run', 'atelier.yml', '-f', f"id={v['id']}", '-f', 'etape=ecrire',
+                etape = 'ecrire'
+                if v.get('refaire_voix'):                      # garder le film, refaire seulement les voix habituelles
+                    subprocess.run(f"git rm -q -r --ignore-unmatch projets/{v['id']}/voix out/{v['id']}.mp4", shell=True); etape = 'fabriquer'; v['refaire_voix'] = False
+                cmd = ['gh', 'workflow', 'run', 'atelier.yml', '-f', f"id={v['id']}", '-f', f'etape={etape}',
                        '-f', f"message={v['message']}", '-f', f"reglages={json.dumps(v['reglages'], ensure_ascii=False)}"]
-                subprocess.run(cmd, check=True); v['statut'] = 'en_fabrication'; n += 1; print('lancé', v['id'])
+                subprocess.run(cmd, check=True); v['statut'] = 'en_fabrication'; v['lance_le'] = aujourdhui; v['incruste'] = False; n += 1; print('lancé', v['id'], etape)
         avant.append(v)
     SEM.write_text(json.dumps(s, ensure_ascii=False, indent=1))
 
