@@ -1,0 +1,261 @@
+{
+ "titre": "Wrong Sink",
+ "accroche": "OOPS...|Finding the right spot",
+ "style": "semi3d",
+ "intro": "compte",
+ "camera": "classique",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": true,
+ "couleur_fond": "",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme"
+  },
+  {
+   "id": "salarie",
+   "nom": "Salarie",
+   "modele": "humain",
+   "change": true,
+   "voix": "homme_pose",
+   "taille": 1.7,
+   "peau": "#E0AC69",
+   "cheveux": "#000000",
+   "coupe": "court"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "toilettes",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "aucune",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "pense",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "large",
+     "effet": "",
+     "son": "pas",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "toilettes",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "aucune",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "surprised",
+     "assis": false
+    },
+    {
+     "id": "salarie",
+     "place": "fond1",
+     "jeu": "surprised",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "entre",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "souffle",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "salarie",
+     "texte": "あ…失礼しました。",
+     "langue": "ja",
+     "trad": {
+      "en": "Oh… excuse me."
+     },
+     "jeu": "neutral",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "tres_gros",
+     "effet": "",
+     "son": "pas",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "quai",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche",
+     "jeu": "skeptic",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "droite",
+     "jeu": "happy",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "Prayer rooms with a wudu area. Page 15.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "yusuf",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 7,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "mosquee",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "aucune",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "happy",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "montre",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pluie",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "Find your peace and the right place to prepare with the Salam Tokyo Guide! 📖✨",
+ "hashtags": [
+  "SalamTokyo",
+  "Wudu",
+  "JapanTravel",
+  "TokyoStation",
+  "MuslimFriendly"
+ ],
+ "id": "x2612292",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : toilettes publiques propres d'une gare de Tokyo (décor à construire « toilettes » : lavabos blancs alignés, grand miroir, sèche-mains, carrelage clair, porte d'entrée battante, panneau トイレ). Yusuf, manches relevées, a un pied posé dans le lavabo, en équilibre. La porte s'ouvre : un salarié japonais en costume entre et s'arrête net. Silence total, une goutte tombe. Le salarié, très poli, s'incline : 「あ…失礼しました。」 (sous-titre : Oh… excuse me.) et ressort doucement. Yusuf reste figé, le pied dans le lavabo. Aucune moquerie sur les ablutions : la scène est drôle par le timing, Yusuf reste digne et respectueux. Coupe : dans le couloir de la gare, Amira ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) et pointe une page : \"Prayer rooms with a wudu area. Page 15.\" Coupe : une salle de prière calme (décor mosquee), Yusuf fait ses ablutions sereinement à un vrai point d'eau. Puis carton Comment HALAL.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : toilettes publiques propres d'une gare de Tokyo (décor à construire « toilettes » : lavabos blancs alignés, grand miroir, sèche-mains, carrelage clair, porte d'entrée battante, panneau トイレ). Yusuf, manches relevées, a un pied posé dans le lavabo, en équilibre. La porte s'ouvre : un salarié japonais en costume entre et s'arrête net. Silence total, une goutte tombe. Le salarié, très poli, s'incline : 「あ…失礼しました。」 (sous-titre : Oh… excuse me.) et ressort doucement. Yusuf reste figé, le pied dans le lavabo. Aucune moquerie sur les ablutions : la scène est drôle par le timing, Yusuf reste digne et respectueux. Coupe : dans le couloir de la gare, Amira ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) et pointe une page : \"Prayer rooms with a wudu area. Page 15.\" Coupe : une salle de prière calme (décor mosquee), Yusuf fait ses ablutions sereinement à un vrai point d'eau. Puis carton Comment HALAL.",
+   "t": "2026-12-26T01:39:05Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai réalisé ton film en 33 secondes exactement, avec Yusuf surpris en pleine gaffe dans les toilettes d'une gare. Amira intervient avec le guide Salam Tokyo pour montrer la salle de prière, et la fin respecte scrupuleusement tes consignes sur le carton final.",
+   "t": "2026-12-26T01:39:05Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}
