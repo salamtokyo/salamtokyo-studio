@@ -1,0 +1,292 @@
+{
+ "titre": "The Chocolate Trap",
+ "accroche": "CHOCOLATE TRAP|The Hidden Ingredient",
+ "style": "semi3d",
+ "intro": "plongeon",
+ "camera": "observateur",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": true,
+ "couleur_fond": "",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme"
+  },
+  {
+   "id": "kenji",
+   "nom": "Kenji",
+   "modele": "humain",
+   "voix": "jeune_homme",
+   "taille": 1.72,
+   "peau": "#E0AC69",
+   "cheveux": "#1A1A1A",
+   "coupe": "court"
+  },
+  {
+   "id": "mere",
+   "nom": "Mere",
+   "modele": "humain",
+   "voix": "femme_vive",
+   "taille": 1.62,
+   "peau": "#D2B48C",
+   "cheveux": "#2B1B17",
+   "coupe": "chignon",
+   "robe": true
+  },
+  {
+   "id": "pere",
+   "nom": "Pere",
+   "modele": "humain",
+   "voix": "homme_pose",
+   "taille": 1.78,
+   "peau": "#D2B48C",
+   "cheveux": "#4A4A4A",
+   "coupe": "court",
+   "barbe": "#4A4A4A",
+   "lunettes": true
+  },
+  {
+   "id": "soeur",
+   "nom": "Soeur",
+   "modele": "humain",
+   "voix": "aigue",
+   "taille": 1.1,
+   "peau": "#D2B48C",
+   "cheveux": "#2B1B17",
+   "coupe": "queue"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "salon",
+   "moment": "jour",
+   "particules": "",
+   "ambiance": "cuisine",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "happy",
+     "assis": true
+    },
+    {
+     "id": "mere",
+     "place": "gauche",
+     "jeu": "happy",
+     "assis": true
+    },
+    {
+     "id": "pere",
+     "place": "fond1",
+     "jeu": "happy",
+     "assis": true
+    },
+    {
+     "id": "soeur",
+     "place": "fond2",
+     "jeu": "happy",
+     "assis": true
+    },
+    {
+     "id": "kenji",
+     "place": "droite",
+     "jeu": "neutral",
+     "assis": true
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "mange",
+     "objet": "🍫",
+     "vers": "",
+     "autres": "happy",
+     "cadrage": "large",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "mere",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "surprised",
+     "geste": "montre",
+     "objet": "🎁",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "tres_gros",
+     "effet": "",
+     "son": "",
+     "ecran": "洋酒",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "skeptic",
+     "geste": "pense",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "kenji",
+     "texte": "「あ、それ…お酒入りです。」",
+     "langue": "ja",
+     "trad": {
+      "en": "Oh, that one… has alcohol in it."
+     },
+     "jeu": "worried",
+     "geste": "pointe",
+     "objet": "🎁",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "I bought ten boxes.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "worried",
+     "geste": "facepalm",
+     "objet": "",
+     "vers": "mere",
+     "autres": "surprised",
+     "cadrage": "gros",
+     "effet": "secousse",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Souvenirs chapter. Check the box for 洋酒 before you buy.",
+     "langue": "ja",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "donne",
+     "objet": "🍵",
+     "vers": "mere",
+     "autres": "delight",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "laugh",
+     "geste": "rit",
+     "objet": "🍵",
+     "vers": "",
+     "autres": "laugh",
+     "cadrage": "large",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "Yusuf learned it the hard way: always check for 洋酒! 🍫🇯🇵",
+ "hashtags": [
+  "SalamTokyo",
+  "JapanTravel",
+  "HalalJapan",
+  "TokyoVibes"
+ ],
+ "id": "x2612314",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : petit appartement (décor salon). Yusuf, sa mère, son père et sa petite sœur mangent joyeusement des chocolats d'une boîte cadeau ouverte (boîte générique, sans marque). La mère retourne la boîte et lit : gros plan sur 洋酒. Tout le monde se fige, un chocolat à mi-chemin de la bouche. Kenji (ami japonais, présent) regarde la boîte, gêné : 「あ、それ…お酒入りです。」 (sous-titre : Oh, that one… has alcohol in it.) Yusuf, livide : \"I bought ten boxes.\" Amira ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) : \"Souvenirs chapter. Check the box for 洋酒 before you buy.\" Elle sort du thé matcha : tout le monde soupire et rit. Puis carton Comment HALAL. Ne parle que d'alcool.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : petit appartement (décor salon). Yusuf, sa mère, son père et sa petite sœur mangent joyeusement des chocolats d'une boîte cadeau ouverte (boîte générique, sans marque). La mère retourne la boîte et lit : gros plan sur 洋酒. Tout le monde se fige, un chocolat à mi-chemin de la bouche. Kenji (ami japonais, présent) regarde la boîte, gêné : 「あ、それ…お酒入りです。」 (sous-titre : Oh, that one… has alcohol in it.) Yusuf, livide : \"I bought ten boxes.\" Amira ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) : \"Souvenirs chapter. Check the box for 洋酒 before you buy.\" Elle sort du thé matcha : tout le monde soupire et rit. Puis carton Comment HALAL. Ne parle que d'alcool.",
+   "t": "2026-12-26T01:38:43Z"
+  },
+  {
+   "de": "studio",
+   "texte": "Voici l'épisode de Salam Tokyo où Yusuf apprend à vérifier les étiquettes de souvenirs. J'ai respecté le décor du salon, l'intro en plongeon et l'intervention d'Amira avec le guide pour résoudre le problème de l'alcool dans les chocolats.",
+   "t": "2026-12-26T01:38:43Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}
