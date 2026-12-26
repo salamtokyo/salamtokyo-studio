@@ -1,0 +1,335 @@
+{
+ "titre": "L'Erreur d'Izakaya",
+ "accroche": "L'ERREUR DE YUSUF|Attention au malentendu",
+ "style": "semi3d",
+ "intro": "polaroid",
+ "camera": "cinema",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": false,
+ "couleur_fond": "",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "change": true,
+   "voix": "jeune_homme",
+   "taille": 1.75,
+   "coupe": "court",
+   "haut": "#228B22"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "change": true,
+   "voix": "jeune_femme",
+   "taille": 1.65,
+   "hijab": "#FFB6C1"
+  },
+  {
+   "id": "serveur",
+   "nom": "Serveur",
+   "modele": "vendeur",
+   "voix": "homme_energique",
+   "taille": 1.7
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "izakaya",
+   "moment": "soir",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "skeptic",
+     "assis": false
+    },
+    {
+     "id": "serveur",
+     "place": "comptoir",
+     "jeu": "happy",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "Tea? No alcohol? Halal?",
+     "langue": "en",
+     "trad": {},
+     "jeu": "talk",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "serveur",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "serveur",
+     "texte": "はい！はい！はい！",
+     "langue": "ja",
+     "trad": {
+      "en": "Yes! Yes! Yes!"
+     },
+     "jeu": "happy",
+     "geste": "parle",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Pork?",
+     "langue": "en",
+     "trad": {},
+     "jeu": "skeptic",
+     "geste": "parle",
+     "objet": "",
+     "vers": "serveur",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "serveur",
+     "texte": "はい！",
+     "langue": "ja",
+     "trad": {
+      "en": "Yes!"
+     },
+     "jeu": "happy",
+     "geste": "parle",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "worried",
+     "geste": "pense",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "tres_gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "serveur",
+     "texte": "梅酒です！",
+     "langue": "ja",
+     "trad": {
+      "en": "Plum wine!"
+     },
+     "jeu": "friendly",
+     "geste": "donne",
+     "objet": "🍹",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pas",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "surprised",
+     "geste": "refuse",
+     "objet": "🍹",
+     "vers": "serveur",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "secousse",
+     "son": "",
+     "ecran": "",
+     "duree": 2,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "izakaya",
+   "moment": "soir",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "worried",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "droite",
+     "jeu": "neutral",
+     "assis": false
+    },
+    {
+     "id": "serveur",
+     "place": "comptoir",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "montre",
+     "objet": "carte",
+     "vers": "serveur",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "serveur",
+     "texte": "あ、これはお酒です！すみません。",
+     "langue": "ja",
+     "trad": {
+      "en": "Oh, this is alcohol! Sorry."
+     },
+     "jeu": "surprised",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "serveur",
+     "texte": "こちらはウーロン茶、お酒なしです。",
+     "langue": "ja",
+     "trad": {
+      "en": "This is oolong tea, no alcohol."
+     },
+     "jeu": "friendly",
+     "geste": "donne",
+     "objet": "🍵",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "boit",
+     "objet": "🍵",
+     "vers": "serveur",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "croc",
+     "ecran": "",
+     "duree": 2,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "halal",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "Yusuf vs Izakaya : le malentendu évité grâce à la Halal Card ! 🍵✨",
+ "hashtags": [
+  "SalamTokyo",
+  "HalalJapan",
+  "TravelTips",
+  "Izakaya"
+ ],
+ "id": "x2701026",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : un izakaya (décor à construire « izakaya » : comptoir en bois, lanternes rouges, menus écrits à la main au mur, bouteilles en arrière-plan, petites tables basses). Yusuf, pointant le menu : \"Tea? No alcohol? Halal?\" Le serveur, très gentil et souriant : 「はい！はい！はい！」 (sous-titre : Yes! Yes! Yes!) Yusuf, pour tester : \"Pork?\" 「はい！」 Yusuf regarde la caméra. Le serveur pose un verre : 「梅酒です！」 (sous-titre : Plum wine!) Yusuf repousse le verre. Le serveur n'est jamais moqué : il veut juste être poli. Amira montre la Halal Card (objet carte, geste montre). Le serveur lit et répond clairement en pointant : 「あ、これはお酒です！すみません。こちらはウーロン茶、お酒なしです。」 (sous-titre : Oh, this is alcohol! Sorry. This is oolong tea, no alcohol.) Il échange les verres, Yusuf trinque avec le thé. Puis carton Comment HALAL. Ne parle que d'alcool.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : un izakaya (décor à construire « izakaya » : comptoir en bois, lanternes rouges, menus écrits à la main au mur, bouteilles en arrière-plan, petites tables basses). Yusuf, pointant le menu : \"Tea? No alcohol? Halal?\" Le serveur, très gentil et souriant : 「はい！はい！はい！」 (sous-titre : Yes! Yes! Yes!) Yusuf, pour tester : \"Pork?\" 「はい！」 Yusuf regarde la caméra. Le serveur pose un verre : 「梅酒です！」 (sous-titre : Plum wine!) Yusuf repousse le verre. Le serveur n'est jamais moqué : il veut juste être poli. Amira montre la Halal Card (objet carte, geste montre). Le serveur lit et répond clairement en pointant : 「あ、これはお酒です！すみません。こちらはウーロン茶、お酒なしです。」 (sous-titre : Oh, this is alcohol! Sorry. This is oolong tea, no alcohol.) Il échange les verres, Yusuf trinque avec le thé. Puis carton Comment HALAL. Ne parle que d'alcool.",
+   "t": "2026-12-26T01:38:40Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai créé l'épisode à l'izakaya avec Yusuf et Amira. Le décor a été ajouté à construire avec tous les détails demandés. J'ai respecté le rythme sans musique et les répliques exactes en anglais et japonais avec les sous-titres anglais.",
+   "t": "2026-12-26T01:38:40Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}

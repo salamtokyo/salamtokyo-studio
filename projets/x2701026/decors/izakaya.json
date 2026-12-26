@@ -1,0 +1,33 @@
+{
+ "nom": "Izakaya",
+ "description": "Intérieur d'un izakaya traditionnel : comptoir en bois sombre, lanternes en papier rouge suspendues, menus calligraphiés à la main collés au mur, étagères de bouteilles en arrière-plan, petites tables basses et tabourets en bois, sol en béton sombre, éclairage tamisé et chaud.",
+ "ambiance": "rue",
+ "interieur": true,
+ "emoji": "🏮",
+ "stand": true,
+ "idees": "saké, bière, thé, oolong, commande, menu",
+ "nom_en": "Izakaya",
+ "plats": [],
+ "places": {
+  "yusuf": [-0.35, 0, 0.0],
+  "amira": [0.35, 0, -0.15],
+  "marchand": [0.95, 0, -1.85],
+  "client1": [-1.15, 0, -1.0],
+  "client2": [-1.0, 0, -2.35]
+ },
+ "comptoir": [
+  [-2.8, 1.02, -1.2],
+  [2.8, 1.02, -1.2],
+  [2.8, 0, -1.2],
+  [-2.8, 0, -1.2]
+ ],
+ "tenue": {
+  "tablier": "#2f3b4a",
+  "texte": "居酒屋",
+  "bandeau": "#f2e6cf"
+ },
+ "large": [
+  [0.2, 1.5, 5.0, 0.24, 1.38, -1.0],
+  [0.17, 1.5, 4.7, 0.24, 1.38, -1.0]
+ ]
+}
