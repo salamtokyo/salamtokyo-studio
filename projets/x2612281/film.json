@@ -30,7 +30,7 @@
   {
    "id": "chef1",
    "nom": "Chef",
-   "modele": "vendeur",
+   "modele": "humain",
    "voix": "homme_pose",
    "taille": 1.66,
    "coupe": "cote",
@@ -41,12 +41,13 @@
    "couvre_couleur": "#FFFFFF",
    "haut": "#F4F1EA",
    "bas": "#2E2E34",
-   "tablier": "#8E2F28"
+   "tablier": "#8E2F28",
+   "change": true
   },
   {
    "id": "chef2",
    "nom": "Halal Chef",
-   "modele": "vendeur",
+   "modele": "humain",
    "voix": "homme_energique",
    "taille": 1.76,
    "coupe": "pics",
@@ -54,7 +55,8 @@
    "peau": "#C9905F",
    "haut": "#2B2B30",
    "bas": "#1E293B",
-   "tablier": "#3B2A20"
+   "tablier": "#3B2A20",
+   "change": true
   }
  ],
  "scenes": [
