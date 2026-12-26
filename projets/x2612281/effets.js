@@ -1,14 +1,13 @@
 // x2612281 « HE ASKED FOR NO PORK » : accroche, serviette au cochon barré, gros plan du bol au porc.
 export default ({g,t,W,H,scene,plan,u}) => {
   const E = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-  if (scene === 0 && t < 3.2) accroche(g, W, H, 1 - E((t - 2.6) / 0.5));
   if (scene === 0 && (plan === 0 || plan === 1)) {
     const a = plan === 0 ? 1 : 1 - E((u - 0.1) / 0.4);
     if (a > 0.01) serviette(g, W, H, t, a);
   }
-  if (scene === 0 && (plan === 5 || plan === 6)) {
-    const a = plan === 6 ? 1 : E((u - 3.4) / 0.5);
-    if (a > 0.01) telephone(g, W, H, plan === 6 ? u : 0, a);
+  if (scene === 0 && (plan === 6 || plan === 7)) {
+    const a = plan === 7 ? 1 : E((u - 3.4) / 0.5);
+    if (a > 0.01) telephone(g, W, H, plan === 7 ? u : 0, a);
   }
   if (scene === 0 && plan === 1) {
     const a = E((u - 0.5) / 0.35) * (1 - E((u - 3.8) / 0.4));
