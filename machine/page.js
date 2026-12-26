@@ -1,7 +1,7 @@
 const API='https://api.github.com/repos/salamtokyo/salamtokyo-studio';
 const jeton=(()=>{try{return JSON.parse(localStorage.getItem('salam.jeton'))||''}catch{return ''}})();
 const $=s=>document.querySelector(s), el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
-const NOMS={propose:'Concept proposé : dis OK pour le fabriquer',doublon:'Écartée : sujet déjà publié',remplace:'Remplacée',rejete:'Concept refusé',a_fabriquer:'En attente de fabrication',en_fabrication:'En fabrication dans l\'atelier',refuse_regle:'Refusée par la règle anti-répétition',annule:'Annulée',idee:'Idée',script:'Script écrit, vidéo en fabrication',a_valider:'Prête : à toi de choisir',a_revoir:'Prête, mais à revoir',programme:'Programmée',refuse:'Refusée'};
+const NOMS={a_corriger:'Correction prévue (après 9 h, voix habituelles)',propose:'Concept proposé : dis OK pour le fabriquer',doublon:'Écartée : sujet déjà publié',remplace:'Remplacée',rejete:'Concept refusé',a_fabriquer:'En attente de fabrication',en_fabrication:'En fabrication dans l\'atelier',refuse_regle:'Refusée par la règle anti-répétition',annule:'Annulée',idee:'Idée',script:'Script écrit, vidéo en fabrication',a_valider:'Prête : à toi de choisir',a_revoir:'Prête, mais à revoir',programme:'Programmée',refuse:'Refusée'};
 const jour=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'numeric'});
 async function lire(p){const r=await fetch(p+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw r.status;return r.json()}
 async function concept(id,decision,box){

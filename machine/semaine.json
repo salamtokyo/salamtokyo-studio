@@ -346,7 +346,7 @@
    "carte": {
     "type": "halal"
    },
-   "statut": "en_fabrication",
+   "statut": "a_corriger",
    "cadrage": "vertical",
    "moteur": "atelier",
    "intro": "gaffe",
@@ -363,7 +363,10 @@
     "fin": "halal",
     "lieu": "ramen",
     "texte": "boite"
-   }
+   },
+   "concept_ok": true,
+   "incruste": false,
+   "correction": "Corrige ce film (tout le reste identique) :\n1) ACCROCHE exactement : « HE ASKED FOR NO PORK.|HE GOT PORK. », tout en anglais.\n2) C'est YUSUF qui tient la serviette avec le cochon barré, jamais le chef.\n3) Rythme plus posé : film de 36 à 38 secondes, une petite pause après chaque réplique, le chef calme, souriant et appliqué (pas pressé), Yusuf d'abord confiant puis choqué.\n4) Les personnages parlent, garde ces répliques mot pour mot, dans cet ordre :\n- Yusuf (confiant, montre la serviette au chef) : \"No pork. You see? NO. PORK.\"\n- Le chef (ravi, hoche la tête) : 「はい、チャーシュー麺、大盛りです！」 (sous-titre : Here you go! Extra-large pork ramen!)\n- Yusuf (choqué, regarde le bol couvert de porc) : \"I drew a pig with a cross… and he gave me MORE pig.\"\n- Amira (calme, pose la Halal Card sur le comptoir) : \"Let me show him this.\"\n- Le chef (lit la carte, s'incline) : 「あ、すみません！うちのスープは豚骨なんです。ハラールのラーメン屋さんなら、駅の近くにありますよ。」 (sous-titre : Oh, sorry! Our broth is made from pork. There's a halal ramen shop near the station.)\n- Coupe, comptoir halal : le chef 2 pose un bol de ramen au poulet. Yusuf (ému, joint les mains) : \"Okay… this one I can eat.\"\n- Amira (closing, face caméra, montre le livre Salam Tokyo, objet 📖) : \"The card and this halal ramen shop? Both from my guide. Get yours at salamtokyo.com!\"\n5) Puis le carton de fin Comment HALAL (fin = halal)."
   },
   {
    "id": "x2612292",
@@ -391,7 +394,8 @@
     "fin": "halal",
     "lieu": "toilettes",
     "texte": "boite"
-   }
+   },
+   "lance_le": "2026-12-25"
   },
   {
    "id": "x2612303",
@@ -419,7 +423,8 @@
     "fin": "halal",
     "lieu": "karaoke",
     "texte": "boite"
-   }
+   },
+   "lance_le": "2026-12-25"
   },
   {
    "id": "x2612314",
@@ -448,7 +453,8 @@
     "lieu": "salon",
     "texte": "boite"
    },
-   "refus": "sujet déjà publié le 13/12 (souvenirs, KitKat au saké) + voix de secours"
+   "refus": "sujet déjà publié le 13/12 (souvenirs, KitKat au saké) + voix de secours",
+   "lance_le": "2026-12-25"
   },
   {
    "id": "x2701015",
@@ -476,7 +482,8 @@
     "fin": "halal",
     "lieu": "ruenuit",
     "texte": "boite"
-   }
+   },
+   "lance_le": "2026-12-25"
   },
   {
    "id": "x2701026",
@@ -509,7 +516,8 @@
     "texte": "boite"
    },
    "refus": "voix de secours (différentes) : à refaire avec les voix habituelles après ton OK",
-   "refaire_voix": true
+   "refaire_voix": true,
+   "lance_le": "2026-12-25"
   },
   {
    "id": "x2701037",
@@ -538,7 +546,8 @@
     "lieu": "konbini",
     "texte": "boite"
    },
-   "refus": "sujet déjà publié le 24/12 (kanji 豚 de l'onigiri au konbini)"
+   "refus": "sujet déjà publié le 24/12 (kanji 豚 de l'onigiri au konbini)",
+   "lance_le": "2026-12-25"
   },
   {
    "id": "y2612311",
