@@ -1,0 +1,27 @@
+name: machine-5-facebook
+on:
+  schedule:
+    - cron: "5 18 * * *"   # 19 h 05 Paris (heure d'hiver)
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "id d'une vidéo déjà validée (vide = celles du jour)"
+        required: false
+permissions:
+  contents: write
+jobs:
+  facebook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publier sur la Page Facebook
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          ID: ${{ inputs.id }}
+        run: python3 machine/facebook.py $ID
+      - name: Enregistrer
+        run: |
+          git config user.name salamtokyo; git config user.email salamtokyo1@gmail.com
+          git add machine/decisions && git commit -qm "Facebook : publications du jour" || exit 0
+          git pull -q --rebase && git push -q
