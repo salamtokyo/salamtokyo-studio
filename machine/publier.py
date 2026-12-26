@@ -70,7 +70,7 @@ def main(eid, decision):
     decf.write_text(json.dumps({"statut": "programme", "programme_le": due, "buffer": posts}, indent=1))
     hf = ROOT / 'machine/historique.json'; h = json.loads(hf.read_text()) if hf.exists() else {"videos": []}
     h['videos'] = [x for x in h['videos'] if x.get('id') != eid] + [dict(id=eid, date=when.date().isoformat(), titre=v.get('titre') or v.get('idee'),
-        **{k: v.get(k) for k in ('decor', 'intro', 'format', 'style', 'scenario', 'cadrage')}, publie=True, buffer=posts, mesures={})]
+        **{k: v.get(k) for k in ('decor', 'intro', 'format', 'style', 'scenario', 'cadrage', 'offre')}, publie=True, buffer=posts, mesures={})]
     hf.write_text(json.dumps(h, ensure_ascii=False, indent=1))
     s = os.environ.get('GITHUB_STEP_SUMMARY')
     if s:

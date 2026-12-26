@@ -369,7 +369,8 @@
    "correction": "Corrige ce film (tout le reste identique) :\n1) ACCROCHE exactement : « HE ASKED FOR NO PORK.|HE GOT PORK. », tout en anglais.\n2) C'est YUSUF qui tient la serviette avec le cochon barré, jamais le chef.\n3) Rythme plus posé : film de 36 à 38 secondes, une petite pause après chaque réplique, le chef calme, souriant et appliqué (pas pressé), Yusuf d'abord confiant puis choqué.\n4) Les personnages parlent, garde ces répliques mot pour mot, dans cet ordre :\n- Yusuf (confiant, montre la serviette au chef) : \"No pork. You see? NO. PORK.\"\n- Le chef (ravi, hoche la tête) : 「はい、チャーシュー麺、大盛りです！」 (sous-titre : Here you go! Extra-large pork ramen!)\n- Yusuf (choqué, regarde le bol couvert de porc) : \"I drew a pig with a cross… and he gave me MORE pig.\"\n- Amira (calme, pose la Halal Card sur le comptoir) : \"Let me show him this.\"\n- Le chef (lit la carte, s'incline) : 「あ、すみません！うちのスープは豚骨なんです。ハラールのラーメン屋さんなら、駅の近くにありますよ。」 (sous-titre : Oh, sorry! Our broth is made from pork. There's a halal ramen shop near the station.)\n- Coupe, comptoir halal : le chef 2 pose un bol de ramen au poulet. Yusuf (ému, joint les mains) : \"Okay… this one I can eat.\"\n- Amira (closing, face caméra, montre le livre Salam Tokyo, objet 📖) : \"The card and this halal ramen shop? Both from my guide. Get yours at salamtokyo.com!\"\n5) Puis le carton de fin Comment HALAL (fin = halal).",
    "lance_le": "2026-12-26",
    "note": "Nouveau scénario du 26/12 12 h 07 : la carte halal du Premium (téléphone) règle le problème ; outro du Day 9 ajoutée après fabrication.",
-   "outro_faite": false
+   "outro_faite": false,
+   "offre": "premium"
   },
   {
    "id": "x2612292",
@@ -380,7 +381,7 @@
    "accroche": "FOOT IN THE SINK.|THE DOOR OPENS.",
    "idee": "Yusuf fait ses ablutions, un pied dans le lavabo de toilettes publiques ; un salarié entre, silence gêné, il s'excuse poliment ; dehors, Amira ouvre le guide à la page des salles de prière avec un espace d'ablutions.",
    "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : toilettes publiques propres d'une gare de Tokyo (décor à construire « toilettes » : lavabos blancs alignés, grand miroir, sèche-mains, carrelage clair, porte d'entrée battante, panneau トイレ). Yusuf, manches relevées, a un pied posé dans le lavabo, en équilibre. La porte s'ouvre : un salarié japonais en costume entre et s'arrête net. Silence total, une goutte tombe. Le salarié, très poli, s'incline : 「あ…失礼しました。」 (sous-titre : Oh… excuse me.) et ressort doucement. Yusuf reste figé, le pied dans le lavabo. Aucune moquerie sur les ablutions : la scène est drôle par le timing, Yusuf reste digne et respectueux. Coupe : dans le couloir de la gare, Amira ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) et pointe une page : \"Prayer rooms with a wudu area. Page 15.\" Coupe : une salle de prière calme (décor mosquee), Yusuf fait ses ablutions sereinement à un vrai point d'eau. Puis carton Comment HALAL.",
-   "statut": "en_fabrication",
+   "statut": "a_corriger",
    "cadrage": "vertical",
    "moteur": "atelier",
    "intro": "gaffe",
@@ -401,7 +402,9 @@
    "lance_le": "2026-12-26",
    "concept_ok": true,
    "incruste": false,
-   "correction": "Corrige ce film (tout le reste identique) : tout le texte à l'écran en anglais ; rythme un peu plus posé (35 à 37 s), petite pause après chaque réplique ; les personnages parlent (Yusuf dit au moins une phrase courte au début pour qu'on comprenne la situation) ; ajoute à la fin un closing d'Amira face caméra, en montrant le livre Salam Tokyo (objet 📖), mot pour mot : \"A wudu area, page 15 of my guide. Get yours at salamtokyo.com!\" ; puis le carton de fin Comment HALAL (fin = halal)."
+   "correction": "Réécris ce film (garde les voix des répliques inchangées si possible). Scénario : 1) dès la 1re image, toilettes d'un bureau : Yusuf a le pied nu DANS le lavabo, en train de faire ses ablutions, l'eau éclabousse ; accroche « FOOT IN THE SINK. » ; Yusuf : \"Just a quick wudu before prayer time…\" ; 2) un employé de bureau japonais entre (ici le costume est à sa place), se fige, poli : 「あ…失礼しました。」 (Oh… excuse me.) et ressort ; 3) Yusuf, gêné : \"Where am I supposed to do wudu in Tokyo?!\" ; 4) Amira arrive et ouvre le guide Salam Tokyo (objet 📖) : \"Prayer rooms with a wudu area. Page 15 of my guide.\" ; 5) coupe : salle de prière avec un vrai espace d'ablutions, Yusuf soulagé : \"Okay… this is way better.\" ; 6) closing d'Amira face caméra avec le livre : \"Wudu areas, page 15 of my guide. Get yours at salamtokyo.com!\" ; 30 à 38 s. Règles : accroche d'UNE seule ligne courte et forte (2 à 4 mots, pas de sous-titre après |), intro 'titre' (pas de carte postale ni d'intro qui cache la scène), la gaffe se voit dès la 1re image ; tout le texte à l'écran en anglais ; rythme posé, petite pause après chaque réplique ; le guide est le héros : aucun Japonais ne donne la solution, il réagit seulement ; chaque figurant est à sa place et habillé pour son métier (employé = uniforme de travail, cuisinier = tenue de cuisine, jamais un salaryman en costume derrière un comptoir) ; pas de Halal Card dans l'histoire ; la fin du studio sera remplacée automatiquement par l'outro du Day 9, garde fin = halal.",
+   "offre": "guide",
+   "outro_faite": false
   },
   {
    "id": "x2612303",
@@ -433,7 +436,9 @@
    "lance_le": "2026-12-25",
    "concept_ok": true,
    "incruste": false,
-   "correction": "Corrige ce film (tout le reste identique) : tout le texte à l'écran en anglais ; rythme un peu plus posé (35 à 37 s), petite pause après chaque réplique ; les personnages parlent (Yusuf dit au moins une phrase courte au début pour qu'on comprenne la situation) ; ajoute à la fin un closing d'Amira face caméra, en montrant le livre Salam Tokyo (objet 📖), mot pour mot : \"Every prayer room is on this map in my guide. Get yours at salamtokyo.com!\" ; puis le carton de fin Comment HALAL (fin = halal)."
+   "correction": "Corrige ce film en gardant l'histoire : l'employé du karaoké porte un uniforme d'employé (polo ou gilet de la boutique, badge), pas un costume-cravate ; accroche « KARAOKE PRAYER ROOM? » ; Yusuf dit au début une phrase courte pour qu'on comprenne qu'il cherche un endroit calme pour prier ; Amira : la carte des salles de prière est dans SON GUIDE (\"my guide\", page 17) ; l'employé réagit seulement ; closing d'Amira face caméra avec le livre : \"Every prayer room is on this map in my guide. Get yours at salamtokyo.com!\" ; 32 à 38 s. Règles : accroche d'UNE seule ligne courte et forte (2 à 4 mots, pas de sous-titre après |), intro 'titre' (pas de carte postale ni d'intro qui cache la scène), la gaffe se voit dès la 1re image ; tout le texte à l'écran en anglais ; rythme posé, petite pause après chaque réplique ; le guide est le héros : aucun Japonais ne donne la solution, il réagit seulement ; chaque figurant est à sa place et habillé pour son métier (employé = uniforme de travail, cuisinier = tenue de cuisine, jamais un salaryman en costume derrière un comptoir) ; pas de Halal Card dans l'histoire ; la fin du studio sera remplacée automatiquement par l'outro du Day 9, garde fin = halal.",
+   "offre": "guide",
+   "outro_faite": false
   },
   {
    "id": "x2612314",
@@ -495,7 +500,9 @@
    "lance_le": "2026-12-25",
    "concept_ok": true,
    "incruste": false,
-   "correction": "Corrige ce film (tout le reste identique) : tout le texte à l'écran en anglais ; rythme un peu plus posé (35 à 37 s), petite pause après chaque réplique ; les personnages parlent (Yusuf dit au moins une phrase courte au début pour qu'on comprenne la situation) ; ajoute à la fin un closing d'Amira face caméra, en montrant le livre Salam Tokyo (objet 📖), mot pour mot : \"Checked and dated addresses, all in my guide. Get yours at salamtokyo.com!\" ; puis le carton de fin Comment HALAL (fin = halal)."
+   "correction": "Corrige ce film en gardant l'histoire : le passant japonais n'est qu'un passant habillé normalement (pas de costume-cravate), il dit seulement que le restaurant a fermé ; accroche « 1 HOUR FOR NOTHING. » ; Yusuf dit au début : \"One hour across Tokyo for this halal place…\" ; Amira : adresses vérifiées et datées dans SON GUIDE (\"my guide\", page 25) ; closing d'Amira face caméra avec le livre : \"Checked and dated addresses, all in my guide. Get yours at salamtokyo.com!\" ; 32 à 38 s. Règles : accroche d'UNE seule ligne courte et forte (2 à 4 mots, pas de sous-titre après |), intro 'titre' (pas de carte postale ni d'intro qui cache la scène), la gaffe se voit dès la 1re image ; tout le texte à l'écran en anglais ; rythme posé, petite pause après chaque réplique ; le guide est le héros : aucun Japonais ne donne la solution, il réagit seulement ; chaque figurant est à sa place et habillé pour son métier (employé = uniforme de travail, cuisinier = tenue de cuisine, jamais un salaryman en costume derrière un comptoir) ; pas de Halal Card dans l'histoire ; la fin du studio sera remplacée automatiquement par l'outro du Day 9, garde fin = halal.",
+   "offre": "guide",
+   "outro_faite": false
   },
   {
    "id": "x2701026",
