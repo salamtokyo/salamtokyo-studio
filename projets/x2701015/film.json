@@ -1,0 +1,261 @@
+{
+ "titre": "EXPIRED MAPS",
+ "accroche": "EXPIRED MAPS|The 58-minute trap",
+ "style": "semi3d",
+ "intro": "zoom_eclair",
+ "camera": "dynamique",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": true,
+ "couleur_fond": "",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme"
+  },
+  {
+   "id": "japonais",
+   "nom": "Passant",
+   "modele": "homme",
+   "voix": "homme_pose",
+   "taille": 1.7,
+   "cheveux": "#222222",
+   "coupe": "court",
+   "lunettes": true
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "ruenuit",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "worried",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "worried",
+     "geste": "court",
+     "objet": "📱",
+     "vers": "",
+     "autres": "",
+     "cadrage": "large",
+     "effet": "secousse",
+     "son": "pas",
+     "ecran": "58 min later…",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "rideauferme",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche",
+     "jeu": "surprised",
+     "assis": false
+    },
+    {
+     "id": "japonais",
+     "place": "droite",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "surprised",
+     "geste": "entre",
+     "objet": "📱",
+     "vers": "",
+     "autres": "",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "souffle",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "japonais",
+     "texte": "ここ、去年閉店しましたよ。",
+     "langue": "ja",
+     "trad": {
+      "en": "This place closed last year."
+     },
+     "jeu": "friendly",
+     "geste": "parle",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "worried",
+     "geste": "pleure",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "large",
+     "effet": "secousse",
+     "son": "boum",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "rideauferme",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche",
+     "jeu": "worried",
+     "assis": true
+    },
+    {
+     "id": "amira",
+     "place": "centre",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "Free maps: 23 places out of 116 had closed. These addresses are checked and dated.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "talk",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 8,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "This one is two streets away.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "pointe",
+     "objet": "📖",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "saute",
+     "objet": "",
+     "vers": "amira",
+     "autres": "grin",
+     "cadrage": "large",
+     "effet": "",
+     "son": "rebond",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "Never trust an old map in Tokyo! 🗺️ Yusuf learned it the hard way. Check our guide for 100% verified spots.",
+ "hashtags": [
+  "SalamTokyo",
+  "HalalJapan",
+  "TravelFail",
+  "TokyoFood"
+ ],
+ "id": "x2701015",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : Yusuf court dans une rue de Tokyo la nuit (décor ruenuit), essoufflé, le téléphone en main avec une carte « FREE HALAL MAP », le ventre qui gargouille ; texte à l'écran \"58 min later…\". Il arrive enfin… devant un rideau métallique baissé, avec une affiche 「閉店しました」. Un passant japonais, désolé : 「ここ、去年閉店しましたよ。」 (sous-titre : This place closed last year.) Yusuf s'effondre sur le trottoir. Amira arrive, calme, ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) : \"Free maps: 23 places out of 116 had closed. These addresses are checked and dated.\" Elle pointe : \"This one is two streets away.\" Yusuf se relève d'un bond. Puis carton Comment HALAL.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : Yusuf court dans une rue de Tokyo la nuit (décor ruenuit), essoufflé, le téléphone en main avec une carte « FREE HALAL MAP », le ventre qui gargouille ; texte à l'écran \"58 min later…\". Il arrive enfin… devant un rideau métallique baissé, avec une affiche 「閉店しました」. Un passant japonais, désolé : 「ここ、去年閉店しましたよ。」 (sous-titre : This place closed last year.) Yusuf s'effondre sur le trottoir. Amira arrive, calme, ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) : \"Free maps: 23 places out of 116 had closed. These addresses are checked and dated.\" Elle pointe : \"This one is two streets away.\" Yusuf se relève d'un bond. Puis carton Comment HALAL.",
+   "t": "2026-12-26T01:38:36Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai réalisé ta vidéo en respectant scrupuleusement la gaffe de Yusuf avec la carte gratuite périmée et l'intervention salvatrice d'Amira avec le guide. Le décor de la boutique fermée a été ajouté à construire pour plus de précision.",
+   "t": "2026-12-26T01:38:36Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}
