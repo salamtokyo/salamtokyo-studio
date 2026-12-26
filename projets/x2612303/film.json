@@ -38,7 +38,6 @@
    "haut": "#D6452F",
    "interieur": "#FFFFFF",
    "bas": "#1E293B",
-   "tablier": "",
    "couvre": "casquette",
    "couvre_couleur": "#D6452F"
   }
@@ -96,7 +95,9 @@
      "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "karaoke",
@@ -126,7 +127,9 @@
      "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "karaoke",
@@ -202,7 +205,9 @@
      "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "studio",
@@ -232,7 +237,9 @@
      "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   }
  ],
  "carte": {

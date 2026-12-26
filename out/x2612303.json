@@ -1,8 +1,8 @@
 {
- "titre": "LOST IN KARAOKE",
- "accroche": "SILENCE PLEASE|Wrong place, Yusuf!",
+ "titre": "HE ASKED FOR A QUIET ROOM TO PRAY.",
+ "accroche": "A QUIET ROOM TO PRAY?|",
  "style": "semi3d",
- "intro": "tampon",
+ "intro": "carte_postale",
  "camera": "intime",
  "format": "vertical",
  "style_texte": "boite",
@@ -27,202 +27,219 @@
   },
   {
    "id": "vendeur",
-   "nom": "Employé",
-   "modele": "homme",
+   "nom": "Karaoke staff",
+   "modele": "humain",
    "change": true,
-   "voix": "homme_pose",
-   "taille": 1.7,
-   "peau": "#E0AC69",
-   "cheveux": "#000000",
-   "coupe": "court"
+   "voix": "homme_energique",
+   "taille": 1.68,
+   "peau": "#E8B992",
+   "cheveux": "#3A2A1E",
+   "coupe": "pics",
+   "haut": "#D6452F",
+   "interieur": "#FFFFFF",
+   "bas": "#1E293B",
+   "couvre": "casquette",
+   "couvre_couleur": "#D6452F"
   }
  ],
  "scenes": [
   {
    "lieu": "karaoke",
    "moment": "nuit",
-   "particules": "",
-   "ambiance": "konbini",
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "centre",
-     "jeu": "worried",
-     "assis": true
+     "place": "centre"
     },
     {
      "id": "vendeur",
-     "place": "droite",
-     "jeu": "happy",
-     "assis": false
-    }
-   ],
-   "plans": [
-    {
-     "qui": "vendeur",
-     "texte": "「何時間にしますか？」",
-     "langue": "ja",
-     "trad": {
-      "en": "How many hours would you like?"
-     },
-     "jeu": "talk",
-     "geste": "donne",
-     "objet": "📱",
-     "vers": "yusuf",
-     "autres": "skeptic",
-     "cadrage": "moyen",
-     "effet": "",
-     "son": "pop",
-     "ecran": "",
-     "duree": 6,
-     "pause": 0,
-     "prise": 0
-    }
-   ]
-  },
-  {
-   "lieu": "ruenuit",
-   "moment": "nuit",
-   "particules": "",
-   "ambiance": "rue",
-   "acteurs": [
-    {
-     "id": "yusuf",
-     "place": "centre",
-     "jeu": "neutral",
-     "assis": false
-    },
-    {
-     "id": "vendeur",
-     "place": "droite",
-     "jeu": "neutral",
-     "assis": false
+     "place": "droite"
     }
    ],
    "plans": [
     {
      "qui": "yusuf",
-     "texte": "",
+     "texte": "Excuse me, I just need a quiet room to pray. Ten minutes.",
      "langue": "en",
      "trad": {},
-     "jeu": "neutral",
-     "geste": "pense",
+     "jeu": "friendly",
+     "geste": "parle",
      "objet": "",
      "vers": "vendeur",
-     "autres": "neutral",
-     "cadrage": "large",
-     "effet": "souvenir",
+     "autres": "friendly",
+     "cadrage": "moyen",
+     "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 3,
-     "pause": 0,
+     "duree": 4.2,
+     "pause": 0.5,
      "prise": 0
-    }
-   ]
-  },
-  {
-   "lieu": "karaoke",
-   "moment": "nuit",
-   "particules": "",
-   "ambiance": "konbini",
-   "acteurs": [
-    {
-     "id": "yusuf",
-     "place": "centre",
-     "jeu": "worried",
-     "assis": true
     },
     {
-     "id": "amira",
-     "place": "fond1",
-     "jeu": "neutral",
-     "assis": false
-    },
-    {
-     "id": "vendeur",
-     "place": "gauche"
-    }
-   ],
-   "plans": [
-    {
-     "qui": "amira",
-     "texte": "",
-     "langue": "en",
-     "trad": {},
+     "qui": "vendeur",
+     "texte": "はい、一時間ですね！三番のお部屋へどうぞ！",
+     "langue": "ja",
+     "trad": {
+      "en": "Sure, one hour! Room 3, please!"
+     },
      "jeu": "happy",
-     "geste": "entre",
-     "objet": "",
+     "geste": "donne",
+     "objet": "🎤",
      "vers": "yusuf",
      "autres": "surprised",
      "cadrage": "moyen",
      "effet": "",
-     "son": "pas",
+     "son": "pop",
      "ecran": "",
-     "duree": 4,
-     "pause": 0,
+     "duree": 4.2,
+     "pause": 0.5,
      "prise": 0
-    },
+    }
+   ],
+   "particules": "",
+   "ambiance": ""
+  },
+  {
+   "lieu": "karaoke",
+   "moment": "nuit",
+   "acteurs": [
     {
-     "qui": "amira",
-     "texte": "Yusuf, what are you doing? Prayer rooms are on this map. One is five minutes away.",
+     "id": "yusuf",
+     "place": "centre"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "This is NOT a quiet room.",
      "langue": "en",
-     "trad": {
-      "fr": "Yusuf, qu'est-ce que tu fais ? Les salles de prière sont sur cette carte. Il y en a une à 5 minutes."
-     },
-     "jeu": "talk",
-     "geste": "montre",
-     "objet": "📖",
-     "vers": "vendeur",
+     "trad": {},
+     "jeu": "worried",
+     "geste": "facepalm",
+     "objet": "",
+     "vers": "",
      "autres": "neutral",
      "cadrage": "gros",
-     "effet": "",
-     "son": "",
-     "ecran": "",
-     "duree": 10,
-     "pause": 0,
+     "effet": "secousse",
+     "son": "boum",
+     "ecran": "BOOM BOOM",
+     "duree": 3.6,
+     "pause": 0.5,
      "prise": 0
+    }
+   ],
+   "particules": "",
+   "ambiance": ""
+  },
+  {
+   "lieu": "karaoke",
+   "moment": "nuit",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre"
     },
     {
-     "qui": "vendeur",
-     "texte": "「あ、お祈りの部屋ですね！」",
-     "langue": "ja",
-     "trad": {
-      "en": "Oh, a prayer room!"
-     },
-     "jeu": "surprised",
-     "geste": "pointe",
-     "objet": "",
-     "vers": "amira",
-     "autres": "happy",
+     "id": "amira",
+     "place": "gauche"
+    },
+    {
+     "id": "vendeur",
+     "place": "droite"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "Yusuf! The prayer rooms are on the map in my guide. One is five minutes away.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "yusuf",
+     "autres": "surprised",
      "cadrage": "moyen",
      "effet": "",
      "son": "ding",
      "ecran": "",
-     "duree": 5,
-     "pause": 0,
+     "duree": 5.5,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
+     "qui": "vendeur",
+     "texte": "あ、お祈りの部屋ですね！気づかなくてすみません！",
+     "langue": "ja",
+     "trad": {
+      "en": "Oh, a prayer room! Sorry, I didn't realize!"
+     },
+     "jeu": "surprised",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4.5,
+     "pause": 0.5,
      "prise": 0
     },
     {
      "qui": "yusuf",
-     "texte": "Thank you Amira! I really needed that quiet spot. Let's go!",
+     "texte": "Thank you, Amira. Let’s go!",
      "langue": "en",
-     "trad": {
-      "fr": "Merci Amira ! J'avais vraiment besoin d'un endroit calme. Allons-y !"
-     },
-     "jeu": "happy",
-     "geste": "hausse",
-     "objet": "🎤",
-     "vers": "amira",
-     "autres": "friendly",
-     "cadrage": "tres_gros",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "",
+     "autres": "happy",
+     "cadrage": "moyen",
      "effet": "",
-     "son": "souffle",
+     "son": "",
      "ecran": "",
-     "duree": 5,
-     "pause": 0,
+     "duree": 3.0,
+     "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
+  },
+  {
+   "lieu": "studio",
+   "moment": "",
+   "acteurs": [
+    {
+     "id": "amira",
+     "place": "centre"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "Every prayer room is on this map in my guide. Get yours at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 5.5,
+     "pause": 0.5,
+     "prise": 0
+    }
+   ],
+   "particules": "",
+   "ambiance": ""
   }
  ],
  "carte": {
