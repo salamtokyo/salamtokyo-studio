@@ -1,10 +1,10 @@
 {
  "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : toilettes publiques propres d'une gare de Tokyo (décor à construire « toilettes » : lavabos blancs alignés, grand miroir, sèche-mains, carrelage clair, porte d'entrée battante, panneau トイレ). Yusuf, manches relevées, a un pied posé dans le lavabo, en équilibre. La porte s'ouvre : un salarié japonais en costume entre et s'arrête net. Silence total, une goutte tombe. Le salarié, très poli, s'incline : 「あ…失礼しました。」 (sous-titre : Oh… excuse me.) et ressort doucement. Yusuf reste figé, le pied dans le lavabo. Aucune moquerie sur les ablutions : la scène est drôle par le timing, Yusuf reste digne et respectueux. Coupe : dans le couloir de la gare, Amira ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) et pointe une page : \"Prayer rooms with a wudu area. Page 15.\" Coupe : une salle de prière calme (décor mosquee), Yusuf fait ses ablutions sereinement à un vrai point d'eau. Puis carton Comment HALAL.",
  "jour": null,
- "titre": "Wrong Sink",
- "accroche": "OOPS...|Finding the right spot",
+ "titre": "WUDU AT THE SINK. THE DOOR OPENS.",
+ "accroche": "WUDU AT THE SINK.|",
  "style": "semi3d",
- "intro": "compte",
+ "intro": "tampon",
  "camera": "classique",
  "format": "vertical",
  "style_texte": "boite",
@@ -29,7 +29,7 @@
   },
   {
    "id": "salarie",
-   "nom": "Salarie",
+   "nom": "Office worker",
    "modele": "humain",
    "change": true,
    "voix": "homme_pose",
@@ -47,62 +47,56 @@
   {
    "lieu": "toilettes",
    "moment": "jour",
-   "particules": "",
-   "ambiance": "aucune",
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "centre",
-     "jeu": "neutral",
-     "assis": false
+     "place": "centre"
     }
    ],
    "plans": [
     {
      "qui": "yusuf",
-     "texte": "Just a quick wudu before prayer time...",
+     "texte": "Bismillah… just a quick wudu before prayer.",
      "langue": "en",
      "trad": {},
-     "jeu": "talk",
+     "jeu": "happy",
      "geste": "parle",
      "objet": "",
      "vers": "",
-     "autres": "",
-     "cadrage": "large",
+     "autres": "neutral",
+     "cadrage": "moyen",
      "effet": "",
-     "son": "pas",
+     "son": "pluie",
      "ecran": "",
-     "duree": 4,
-     "pause": 1,
+     "duree": 3.8,
+     "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "toilettes",
    "moment": "jour",
-   "particules": "",
-   "ambiance": "aucune",
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "centre",
-     "jeu": "surprised",
-     "assis": false
+     "place": "centre"
     },
     {
      "id": "salarie",
-     "place": "fond1",
-     "jeu": "surprised",
-     "assis": false
+     "place": "droite"
     }
    ],
    "plans": [
     {
      "qui": "salarie",
-     "texte": "",
-     "langue": "en",
-     "trad": {},
+     "texte": "あっ…床がびしょびしょ…大丈夫ですか？",
+     "langue": "ja",
+     "trad": {
+      "en": "Oh… the floor is soaked… are you okay?"
+     },
      "jeu": "surprised",
      "geste": "entre",
      "objet": "",
@@ -110,159 +104,153 @@
      "autres": "surprised",
      "cadrage": "moyen",
      "effet": "",
-     "son": "souffle",
+     "son": "pas",
      "ecran": "",
-     "duree": 3.5,
+     "duree": 4.5,
      "pause": 0.5,
      "prise": 0
     },
     {
-     "qui": "salarie",
-     "texte": "あ…失礼しました。",
-     "langue": "ja",
-     "trad": {
-      "en": "Oh… excuse me."
-     },
-     "jeu": "neutral",
-     "geste": "salue_bas",
-     "objet": "",
-     "vers": "yusuf",
-     "autres": "surprised",
-     "cadrage": "gros",
-     "effet": "",
-     "son": "",
-     "ecran": "",
-     "duree": 3.5,
-     "pause": 1,
-     "prise": 0
-    },
-    {
      "qui": "yusuf",
-     "texte": "",
+     "texte": "Sorry! Where am I supposed to do wudu in Tokyo?!",
      "langue": "en",
      "trad": {},
      "jeu": "worried",
      "geste": "hausse",
      "objet": "",
-     "vers": "",
-     "autres": "neutral",
-     "cadrage": "tres_gros",
+     "vers": "salarie",
+     "autres": "surprised",
+     "cadrage": "gros",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 3.5,
+     "duree": 4.0,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
+     "qui": "salarie",
+     "texte": "うーん…すみません、わからないです。",
+     "langue": "ja",
+     "trad": {
+      "en": "Hmm… I'm sorry, I don't know."
+     },
+     "jeu": "worried",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "worried",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4.0,
      "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "quai",
    "moment": "jour",
-   "particules": "",
-   "ambiance": "rue",
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "gauche",
-     "jeu": "skeptic",
-     "assis": false
+     "place": "gauche"
     },
     {
      "id": "amira",
-     "place": "droite",
-     "jeu": "happy",
-     "assis": false
+     "place": "droite"
     }
    ],
    "plans": [
     {
      "qui": "amira",
-     "texte": "Prayer rooms with a wudu area. Page 15.",
+     "texte": "Page 15 of my guide: prayer rooms with a wudu area. There is one in this station.",
      "langue": "en",
      "trad": {},
-     "jeu": "happy",
+     "jeu": "smug",
      "geste": "montre",
      "objet": "📖",
      "vers": "yusuf",
-     "autres": "delight",
+     "autres": "surprised",
      "cadrage": "moyen",
      "effet": "",
-     "son": "pop",
+     "son": "ding",
      "ecran": "",
-     "duree": 4.5,
-     "pause": 1,
+     "duree": 5.5,
+     "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
-   "lieu": "mosquee",
+   "lieu": "priere",
    "moment": "jour",
-   "particules": "",
-   "ambiance": "aucune",
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "centre",
-     "jeu": "delight",
-     "assis": false
+     "place": "centre"
     }
    ],
    "plans": [
     {
      "qui": "yusuf",
-     "texte": "",
+     "texte": "Water, a seat, a quiet room… okay, this is way better.",
      "langue": "en",
      "trad": {},
      "jeu": "delight",
-     "geste": "montre",
+     "geste": "victoire",
      "objet": "",
      "vers": "",
-     "autres": "",
+     "autres": "neutral",
      "cadrage": "moyen",
      "effet": "",
-     "son": "pluie",
+     "son": "",
      "ecran": "",
-     "duree": 5,
-     "pause": 1,
+     "duree": 4.2,
+     "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "studio",
    "moment": "",
-   "particules": "",
-   "ambiance": "aucune",
    "acteurs": [
     {
      "id": "amira",
-     "place": "centre",
-     "jeu": "friendly",
-     "assis": false
+     "place": "centre"
     }
    ],
    "plans": [
     {
      "qui": "amira",
-     "texte": "A wudu area, page 15 of my guide. Get yours at salamtokyo.com!",
+     "texte": "Prayer rooms with a wudu area, page 15 of my guide. Get yours at salamtokyo.com!",
      "langue": "en",
      "trad": {},
-     "jeu": "friendly",
+     "jeu": "smug",
      "geste": "montre",
      "objet": "📖",
      "vers": "",
-     "autres": "",
-     "cadrage": "moyen",
+     "autres": "neutral",
+     "cadrage": "gros",
      "effet": "",
      "son": "ding",
      "ecran": "",
-     "duree": 6,
-     "pause": 1,
+     "duree": 5.5,
+     "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   }
  ],
  "carte": {

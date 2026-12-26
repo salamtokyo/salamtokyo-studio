@@ -72,7 +72,9 @@
      "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "toilettes",
@@ -146,7 +148,9 @@
      "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "quai",
@@ -180,7 +184,9 @@
      "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "priere",
@@ -210,7 +216,9 @@
      "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "studio",
@@ -240,7 +248,9 @@
      "pause": 0.5,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   }
  ],
  "carte": {
