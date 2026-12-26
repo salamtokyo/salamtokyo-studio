@@ -1,0 +1,56 @@
+{
+ "nom": "Karaoké",
+ "description": "Petite salle de karaoké japonaise : banquette sombre en U, table basse avec deux micros, grand écran mural avec paroles fictives et paysage coloré, lumières d'ambiance roses et bleues, télécommande et menu de boissons.",
+ "ambiance": "konbini",
+ "interieur": true,
+ "emoji": "🎤",
+ "sans_chaussures": false,
+ "stand": false,
+ "idees": "chanter, Tokyo, soirée, amis",
+ "nom_en": "Karaoke Room",
+ "places": {
+  "yusuf": [
+   -0.9,
+   0,
+   -2.2
+  ],
+  "amira": [
+   -0.1,
+   0,
+   -2.2
+  ],
+  "marchand": [
+   1.15,
+   0,
+   -1.9
+  ],
+  "client1": [
+   0.95,
+   0,
+   -1.25
+  ],
+  "client2": [
+   -0.95,
+   0,
+   -1.15
+  ]
+ },
+ "large": [
+  [
+   0.0,
+   1.55,
+   5.0,
+   0.0,
+   1.2,
+   -1.5
+  ],
+  [
+   0.0,
+   1.55,
+   4.6,
+   0.0,
+   1.2,
+   -1.5
+  ]
+ ]
+}
