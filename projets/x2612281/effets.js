@@ -1,169 +1,205 @@
 export default ({g,t,W,H,scene,plan,u}) => {
-  // serviette cochonne : visible quand Yusuf brandit son dessin (début scène 1)
-  const show = (scene === 0 && (plan === 0 || plan === 1));
-  if (!show) return;
-  const fadeIn = Math.min(1, u / 0.25);
-  const fadeOut = plan === 1 ? Math.max(0, 1 - (u - 1.2) / 0.8) : 1;
-  const a = Math.max(0, Math.min(1, fadeIn * fadeOut));
+  if (scene !== 0 || (plan !== 0 && plan !== 1)) return;
+  const E = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const a = plan === 0 ? E(u / 0.16) : 1 - E(u / 0.8);
   if (a <= 0.01) return;
 
-  const bob = Math.sin(t * 2.2) * H * 0.006;
-  const tilt = -0.12 + Math.sin(t * 1.7) * 0.015;
-  const w = W * 0.34;
+  const w = W * 0.38;
   const h = w * 0.78;
-  const x = W * 0.58;
-  const y = H * 0.46 + bob;
+  const cx = W * (plan === 0 ? 0.7 : 0.71 + u * 0.04);
+  const cy = H * (plan === 0 ? 0.69 : 0.7 + u * 0.03) + Math.sin(t * 2.1) * H * 0.004;
+  const tilt = (plan === 0 ? -0.11 : -0.11 + u * 0.12) + Math.sin(t * 1.6) * 0.014;
+  const sc = plan === 0 ? 0.94 + 0.06 * E(u / 0.35) : 1;
 
   g.save();
   g.globalAlpha = a;
-  g.translate(x, y);
+  g.translate(cx, cy);
   g.rotate(tilt);
+  g.scale(sc, sc);
 
-  // ombre
   g.save();
-  g.translate(10, 14);
-  g.fillStyle = 'rgba(0,0,0,0.18)';
-  drawNapkin(g, w, h, true);
+  g.translate(w * 0.025, h * 0.04);
+  g.fillStyle = 'rgba(12,10,8,0.22)';
+  chemin(g, w, h);
+  g.fill();
   g.restore();
 
-  // serviette
-  drawNapkin(g, w, h, false);
+  const papier = g.createLinearGradient(-w * 0.6, -h * 0.6, w * 0.6, h * 0.6);
+  papier.addColorStop(0, '#ffffff');
+  papier.addColorStop(0.42, '#fbfbf9');
+  papier.addColorStop(0.78, '#f1f0ea');
+  papier.addColorStop(1, '#e5e3db');
+  chemin(g, w, h);
+  g.fillStyle = papier;
+  g.fill();
 
-  // texture papier
+  g.save();
+  chemin(g, w, h);
+  g.clip();
+
+  facet(g, [[-w*.52,-h*.52],[w*.04,-h*.46],[-w*.14,h*.06],[-w*.52,h*.20]], 'rgba(255,255,255,0.85)');
+  facet(g, [[w*.04,-h*.46],[w*.52,-h*.52],[w*.52,-h*.04],[-w*.14,h*.06]], 'rgba(95,102,115,0.09)');
+  facet(g, [[-w*.52,h*.20],[-w*.14,h*.06],[w*.12,h*.52],[-w*.52,h*.52]], 'rgba(105,112,125,0.11)');
+  facet(g, [[w*.52,-h*.04],[w*.52,h*.52],[w*.12,h*.52],[-w*.14,h*.06]], 'rgba(255,255,255,0.65)');
+  facet(g, [[-w*.14,h*.06],[w*.52,-h*.04],[w*.34,h*.22]], 'rgba(90,98,112,0.10)');
+  facet(g, [[-w*.52,-h*.12],[-w*.14,h*.06],[-w*.34,h*.52],[-w*.52,h*.52]], 'rgba(255,255,255,0.55)');
+
+  const pli = (x1,y1,x2,y2,qx,qy,f) => {
+    g.save();
+    g.translate(-1.4, -1.4);
+    g.beginPath(); g.moveTo(x1,y1); g.quadraticCurveTo(qx,qy,x2,y2);
+    g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = Math.max(1.4, w*0.005); g.stroke();
+    g.restore();
+    g.beginPath(); g.moveTo(x1,y1); g.quadraticCurveTo(qx,qy,x2,y2);
+    g.strokeStyle = `rgba(88,94,106,${0.20*f})`; g.lineWidth = Math.max(1.2, w*0.0045); g.stroke();
+  };
+  pli(-w*.5, -h*.44, -w*.14, h*.06, -w*.36, -h*.20, 1);
+  pli(w*.04, -h*.5, -w*.14, h*.06, w*.02, -h*.18, 1.1);
+  pli(-w*.14, h*.06, w*.5, -h*.04, w*.14, h*.04, 0.9);
+  pli(-w*.14, h*.06, w*.12, h*.5, -w*.02, h*.28, 0.8);
+  pli(-w*.48, h*.18, -w*.14, h*.06, -w*.32, h*.10, 0.6);
+  pli(w*.5, h*.02, w*.28, h*.5, w*.44, h*.22, 0.55);
+
+  g.save();
+  g.strokeStyle = 'rgba(150,150,145,0.24)';
+  g.lineWidth = 1.2;
+  g.setLineDash([3, 5]);
+  g.strokeRect(-w*.44, -h*.41, w*.88, h*.82);
+  g.restore();
+
+  for (let i = 0; i < 130; i++) {
+    const px = -w*.5 + ((i * 79 + 13) % 1000) / 1000 * w;
+    const py = -h*.5 + ((i * 137 + 41) % 1000) / 1000 * h;
+    g.fillStyle = i % 3 ? 'rgba(120,118,110,0.06)' : 'rgba(255,255,255,0.6)';
+    g.fillRect(px, py, 1.5 + (i % 2), 1);
+  }
+  g.restore();
+
+  chemin(g, w, h);
+  g.strokeStyle = 'rgba(150,150,145,0.55)';
+  g.lineWidth = 1.6;
+  g.stroke();
+
   g.save();
   g.beginPath();
-  napkinPath(g, w, h);
-  g.clip();
-  for (let i = 0; i < 140; i++) {
-    const px = -w/2 + (i * 37 % (w));
-    const py = -h/2 + (i * 53 % (h));
-    g.fillStyle = `rgba(180,170,150,${0.04 + (i%5)*0.01})`;
-    g.fillRect(px, py, 2 + (i%3), 1);
-  }
-  // plis
-  g.strokeStyle = 'rgba(160,150,130,0.35)';
-  g.lineWidth = 2;
-  const folds = [[-0.28,-0.35,0.05,0.32], [0.18,-0.28,0.25,0.25], [-0.05,-0.1,0.1,0.38], [-0.35,0.05,-0.1,-0.2]];
-  folds.forEach(f=>{
-    g.beginPath();
-    g.moveTo(f[0]*w, f[1]*h);
-    g.quadraticCurveTo((f[0]+f[2])*0.3*w, (f[1]+f[3])*0.2*h, f[2]*w, f[3]*h);
+  g.moveTo(w*.5, -h*.5); g.lineTo(w*.5 - w*.17, -h*.5 + h*.01); g.lineTo(w*.5 - w*.01, -h*.5 + h*.21);
+  g.closePath();
+  g.shadowColor = 'rgba(0,0,0,0.18)'; g.shadowBlur = 8; g.shadowOffsetX = -3; g.shadowOffsetY = 3;
+  g.fillStyle = '#ffffff'; g.fill();
+  g.shadowColor = 'transparent';
+  g.strokeStyle = 'rgba(130,130,125,0.45)'; g.lineWidth = 1.5; g.stroke();
+  g.restore();
+
+  const px = -w*0.02;
+  const py = -h*0.02;
+  const R = Math.min(w, h) * 0.265;
+  const trait = (dessin, lw, couleur, alpha) => {
+    g.save();
+    g.strokeStyle = couleur;
+    g.globalAlpha = a * alpha;
+    g.lineWidth = lw;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    dessin(g);
     g.stroke();
-  });
-  // ombres de froissement
-  g.strokeStyle = 'rgba(120,110,95,0.18)';
-  g.lineWidth = 3;
-  g.beginPath(); g.moveTo(-w*0.15,-h*0.3); g.lineTo(w*0.02,h*0.05); g.lineTo(-w*0.08,h*0.35); g.stroke();
-  g.beginPath(); g.moveTo(w*0.25,-h*0.1); g.lineTo(w*0.05,h*0.15); g.stroke();
-  g.restore();
+    g.restore();
+  };
+  const feutre = (dessin, lw) => {
+    trait(dessin, lw, 'rgba(16,16,16,1)', 0.95);
+    g.save(); g.translate(w*0.003, -w*0.002);
+    trait(dessin, lw*0.55, 'rgba(30,30,30,1)', 0.36);
+    g.restore();
+  };
 
-  // dessin de cochon rond (feutre)
-  const cx = -w*0.02;
-  const cy = -h*0.02;
-  const R = Math.min(w,h) * 0.23;
+  feutre(c => {
+    c.moveTo(px - R*.74, py - R*.62);
+    c.quadraticCurveTo(px - R*1.04, py - R*1.18, px - R*1.06, py - R*1.12);
+    c.quadraticCurveTo(px - R*1.02, py - R*.58, px - R*.42, py - R*.88);
+  }, w*.015);
+  feutre(c => {
+    c.moveTo(px + R*.74, py - R*.62);
+    c.quadraticCurveTo(px + R*1.04, py - R*1.18, px + R*1.06, py - R*1.12);
+    c.quadraticCurveTo(px + R*1.02, py - R*.58, px + R*.42, py - R*.88);
+  }, w*.015);
+  feutre(c => {
+    c.moveTo(px - R*.84, py - R*.76);
+    c.lineTo(px - R*.98, py - R*1.03);
+    c.moveTo(px + R*.84, py - R*.76);
+    c.lineTo(px + R*.98, py - R*1.03);
+  }, w*.008);
+
+  feutre(c => {
+    const n = 28;
+    for (let i = 0; i <= n; i++) {
+      const A = i / n * Math.PI * 2 - Math.PI / 2;
+      const rr = R * (1 + 0.022 * Math.sin(A * 3 + 0.7) + 0.012 * Math.cos(A * 5));
+      const X = px + Math.cos(A) * rr;
+      const Y = py + Math.sin(A) * rr * 0.96;
+      i ? c.lineTo(X, Y) : c.moveTo(X, Y);
+    }
+    c.closePath();
+  }, w*.017);
+
   g.save();
-  g.lineCap = 'round';
-  g.lineJoin = 'round';
-
-  // oreilles
-  g.fillStyle = '#f2a8b3';
-  g.strokeStyle = '#7a4a52';
-  g.lineWidth = Math.max(2, w*0.012);
-  g.beginPath(); g.moveTo(cx-R*0.75, cy-R*0.75); g.lineTo(cx-R*1.05, cy-R*1.15); g.lineTo(cx-R*0.35, cy-R*0.92); g.closePath(); g.fill(); g.stroke();
-  g.beginPath(); g.moveTo(cx+R*0.75, cy-R*0.75); g.lineTo(cx+R*1.05, cy-R*1.15); g.lineTo(cx+R*0.35, cy-R*0.92); g.closePath(); g.fill(); g.stroke();
-
-  // tête ronde
-  g.fillStyle = '#f7bfd0';
-  g.strokeStyle = '#7a4a52';
-  g.lineWidth = Math.max(2.5, w*0.016);
-  g.beginPath(); g.arc(cx, cy, R, 0, Math.PI*2); g.fill(); g.stroke();
-
-  // taches joues
-  g.fillStyle = 'rgba(235,120,140,0.25)';
-  g.beginPath(); g.arc(cx-R*0.55, cy+R*0.1, R*0.18, 0, Math.PI*2); g.fill();
-  g.beginPath(); g.arc(cx+R*0.55, cy+R*0.1, R*0.18, 0, Math.PI*2); g.fill();
-
-  // yeux
-  g.fillStyle = '#3a2a2a';
-  g.beginPath(); g.arc(cx-R*0.32, cy-R*0.15, R*0.09, 0, Math.PI*2); g.fill();
-  g.beginPath(); g.arc(cx+R*0.32, cy-R*0.15, R*0.09, 0, Math.PI*2); g.fill();
-  g.fillStyle = '#fff';
-  g.beginPath(); g.arc(cx-R*0.29, cy-R*0.18, R*0.03, 0, Math.PI*2); g.fill();
-  g.beginPath(); g.arc(cx+R*0.35, cy-R*0.18, R*0.03, 0, Math.PI*2); g.fill();
-
-  // groin
-  g.fillStyle = '#f09db2';
-  g.strokeStyle = '#7a4a52';
-  g.lineWidth = Math.max(2, w*0.012);
-  g.beginPath(); g.ellipse(cx, cy+R*0.28, R*0.38, R*0.26, 0, 0, Math.PI*2); g.fill(); g.stroke();
-  g.fillStyle = '#8a4f5d';
-  g.beginPath(); g.ellipse(cx-R*0.12, cy+R*0.28, R*0.07, R*0.09, 0, 0, Math.PI*2); g.fill();
-  g.beginPath(); g.ellipse(cx+R*0.12, cy+R*0.28, R*0.07, R*0.09, 0, 0, Math.PI*2); g.fill();
-
-  // bouche
-  g.strokeStyle = '#7a4a52';
-  g.lineWidth = Math.max(1.5, w*0.008);
-  g.beginPath(); g.arc(cx, cy+R*0.55, R*0.12, 0.1*Math.PI, 0.9*Math.PI); g.stroke();
-
-  // grosse croix rouge au feutre
-  g.strokeStyle = '#d91f1f';
-  g.lineWidth = Math.max(6, w*0.04);
-  g.lineCap = 'round';
-  const s = R * 1.25;
-  g.beginPath(); g.moveTo(cx-s, cy-s); g.lineTo(cx+s, cy+s); g.stroke();
-  g.beginPath(); g.moveTo(cx+s, cy-s); g.lineTo(cx-s, cy+s); g.stroke();
-  // deuxième passage feutre (aspect marqueur)
-  g.strokeStyle = 'rgba(220,30,30,0.55)';
-  g.lineWidth = Math.max(4, w*0.025);
-  g.beginPath(); g.moveTo(cx-s*0.95, cy-s*0.9); g.lineTo(cx+s*0.92, cy+s*0.95); g.stroke();
-  g.beginPath(); g.moveTo(cx+s*0.9, cy-s*0.95); g.lineTo(cx-s*0.95, cy+s*0.9); g.stroke();
-
-  // cercle rouge interdit
-  g.strokeStyle = '#d91f1f';
-  g.lineWidth = Math.max(5, w*0.03);
-  g.beginPath(); g.arc(cx, cy, R*1.35, 0, Math.PI*2); g.stroke();
-
+  g.fillStyle = '#141414';
+  g.globalAlpha = a * 0.95;
+  g.beginPath(); g.ellipse(px - R*.34, py - R*.17, R*.078, R*.095, -0.1, 0, Math.PI*2); g.fill();
+  g.beginPath(); g.ellipse(px + R*.34, py - R*.17, R*.078, R*.095, 0.1, 0, Math.PI*2); g.fill();
   g.restore();
 
-  // petit coin plié
+  feutre(c => {
+    c.ellipse(px, py + R*.25, R*.37, R*.26, 0, 0, Math.PI*2);
+  }, w*.014);
   g.save();
-  g.beginPath(); g.moveTo(w*0.5, -h*0.5); g.lineTo(w*0.22, -h*0.5); g.lineTo(w*0.5, -h*0.18); g.closePath();
-  g.fillStyle = '#efe8d8'; g.fill();
-  g.strokeStyle = 'rgba(160,150,130,0.5)'; g.lineWidth=1.5; g.stroke();
+  g.fillStyle = '#141414';
+  g.globalAlpha = a * 0.95;
+  g.beginPath(); g.ellipse(px - R*.14, py + R*.25, R*.055, R*.085, 0, 0, Math.PI*2); g.fill();
+  g.beginPath(); g.ellipse(px + R*.14, py + R*.25, R*.055, R*.085, 0, 0, Math.PI*2); g.fill();
   g.restore();
 
-  g.restore();
+  feutre(c => {
+    c.moveTo(px - R*.10, py + R*.57);
+    c.quadraticCurveTo(px, py + R*.68, px + R*.10, py + R*.57);
+  }, w*.011);
 
-  function napkinPath(ctx, w, h) {
-    const x0=-w/2, y0=-h/2, x1=w/2, y1=h/2, r=w*0.04;
-    ctx.moveTo(x0+r, y0);
-    ctx.lineTo(x1-r- w*0.18, y0);
-    // bord supérieur irrégulier
-    ctx.quadraticCurveTo(x1-r-w*0.06, y0+2, x1-r, y0+6);
-    ctx.lineTo(x1, y0+r+10);
-    ctx.quadraticCurveTo(x1-2, y0+h*0.25, x1+1, y0+h*0.45);
-    ctx.quadraticCurveTo(x1-3, y0+h*0.7, x1, y1-r);
-    ctx.quadraticCurveTo(x1-r, y1, x1-r-5, y1-1);
-    ctx.lineTo(x0+r+10, y1);
-    ctx.quadraticCurveTo(x0+w*0.25, y1+3, x0+r, y1);
-    ctx.quadraticCurveTo(x0, y1-r, x0+2, y1-r-10);
-    ctx.lineTo(x0, y0+r+8);
-    ctx.quadraticCurveTo(x0+3, y0+h*0.3, x0-1, y0+r);
-    ctx.quadraticCurveTo(x0, y0, x0+r, y0);
-    ctx.closePath();
-  }
-  function drawNapkin(ctx, w, h, shadowOnly) {
-    ctx.beginPath();
-    napkinPath(ctx, w, h);
-    if (shadowOnly) { ctx.fill(); return; }
-    const paper = ctx.createLinearGradient(-w/2, -h/2, w/2, h/2);
-    paper.addColorStop(0, '#fbf7ef');
-    paper.addColorStop(0.5, '#f3ede0');
-    paper.addColorStop(1, '#ece3d0');
-    ctx.fillStyle = paper;
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(170,160,140,0.7)';
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-  }
+  const s = Math.min(w, h) * 0.61;
+  const barre = (x1,y1,x2,y2,dx,dy) => c => {
+    c.moveTo(x1 + dx, y1 + dy);
+    c.bezierCurveTo(x1 + (x2-x1)*.34 + 4, y1 + (y2-y1)*.34 - 3,
+                    x1 + (x2-x1)*.67 - 3, y1 + (y2-y1)*.67 + 4,
+                    x2 + dx, y2 + dy);
+  };
+  trait(barre(px-s, py-s, px+s, py+s, 0, 0), w*.055, 'rgba(212,22,22,1)', 0.94);
+  trait(barre(px+s, py-s, px-s, py+s, 0, 0), w*.055, 'rgba(212,22,22,1)', 0.94);
+  trait(barre(px-s, py-s, px+s, py+s, 3, -2), w*.028, 'rgba(240,58,38,1)', 0.42);
+  trait(barre(px+s, py-s, px-s, py+s, -3, 2), w*.028, 'rgba(240,58,38,1)', 0.42);
+
+  g.restore();
 };
+
+function chemin(c, w, h) {
+  const x = -w/2, y = -h/2, X = w/2, Y = h/2;
+  const P = [
+    [x+w*.05, y-h*.012], [x+w*.28, y+h*.014], [x+w*.52, y-h*.016], [x+w*.75, y+h*.010], [X-w*.03, y-h*.006],
+    [X+w*.010, y+h*.30], [X-w*.012, y+h*.68], [X+w*.006, Y-h*.04],
+    [X-w*.24, Y+h*.012], [X-w*.56, Y-h*.014], [x+w*.30, Y+h*.010], [x+w*.03, Y-h*.010],
+    [x-w*.012, y+h*.70], [x+w*.012, y+h*.34], [x-w*.008, y+h*.06]
+  ];
+  const mid = (p, q) => [(p[0]+q[0])/2, (p[1]+q[1])/2];
+  c.beginPath();
+  const m = mid(P[P.length-1], P[0]);
+  c.moveTo(m[0], m[1]);
+  for (let i = 0; i < P.length; i++) {
+    const p = P[i], n = mid(p, P[(i+1)%P.length]);
+    c.quadraticCurveTo(p[0], p[1], n[0], n[1]);
+  }
+  c.closePath();
+}
+
+function facet(c, pts, couleur) {
+  c.beginPath();
+  pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]));
+  c.closePath();
+  c.fillStyle = couleur;
+  c.fill();
+}

@@ -1,6 +1,8 @@
 {
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : au comptoir d'un ramen-ya (décor ramen), Yusuf brandit vers le chef une serviette où il a dessiné un cochon barré d'une croix, l'air très fier. Le chef hoche la tête, ravi, et pose devant lui un énorme bol couvert de tranches de porc : 「はい、チャーシュー麺、大盛りです！」 (sous-titre : Here you go! Extra-large pork ramen!) Yusuf se fige, la bouche ouverte, la serviette à la main. Amira pose la Halal Card sur le comptoir (objet carte, geste montre). Le chef lit, comprend, s'incline : 「あ、すみません！うちのスープは豚骨なんです。ハラールのラーメン屋さんなら、駅の近くにありますよ。」 (sous-titre : Oh, sorry! Our broth is made from pork. There's a halal ramen shop near the station.) Coupe : un autre comptoir, une lanterne « ハラール » (halal) ; un bol de ramen au poulet arrive devant Yusuf, qui joint les mains, soulagé. Amira (dernière réplique, courte) : \"Show the card first. Draw later.\" Puis carton Comment HALAL.",
+ "jour": null,
  "titre": "THE NAPKIN TRAP",
- "accroche": "YUSUF'S ART|The Ramen Mistake",
+ "accroche": "HE ASKED FOR NO PORK.|HE GOT PORK.",
  "style": "semi3d",
  "intro": "carte_postale",
  "camera": "cinema",
@@ -17,39 +19,39 @@
    "id": "yusuf",
    "nom": "Yusuf",
    "modele": "yusuf",
-   "change": true,
-   "voix": "jeune_homme",
-   "taille": 1.75,
-   "coupe": "pics"
+   "voix": "jeune_homme"
   },
   {
    "id": "amira",
    "nom": "Amira",
    "modele": "amira",
-   "change": true,
-   "voix": "jeune_femme",
-   "taille": 1.65,
-   "hijab": "#FF69B4"
+   "voix": "jeune_femme"
   },
   {
    "id": "chef1",
    "nom": "Chef",
    "modele": "homme",
-   "voix": "homme_energique",
+   "voix": "homme_pose",
    "taille": 1.7,
    "coupe": "court",
    "couvre": "bonnet",
-   "couvre_couleur": "#FFFFFF"
+   "couvre_couleur": "#FFFFFF",
+   "haut": "#FFFFFF",
+   "bas": "#1E293B",
+   "tablier": "#0F172A"
   },
   {
    "id": "chef2",
    "nom": "Halal Chef",
    "modele": "homme",
-   "voix": "homme_pose",
+   "voix": "homme_energique",
    "taille": 1.72,
    "coupe": "court",
    "couvre": "bonnet",
-   "couvre_couleur": "#228B22"
+   "couvre_couleur": "#228B22",
+   "haut": "#FFFFFF",
+   "bas": "#1E293B",
+   "tablier": "#166534"
   }
  ],
  "scenes": [
@@ -57,7 +59,7 @@
    "lieu": "ramen",
    "moment": "soir",
    "particules": "",
-   "ambiance": "",
+   "ambiance": "cuisine",
    "acteurs": [
     {
      "id": "yusuf",
@@ -74,27 +76,27 @@
     {
      "id": "chef1",
      "place": "comptoir",
-     "jeu": "happy",
+     "jeu": "friendly",
      "assis": false
     }
    ],
    "plans": [
     {
      "qui": "yusuf",
-     "texte": "",
+     "texte": "No pork. You see? NO. PORK.",
      "langue": "en",
      "trad": {},
      "jeu": "smug",
      "geste": "montre",
      "objet": "",
      "vers": "chef1",
-     "autres": "happy",
+     "autres": "friendly",
      "cadrage": "moyen",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 4,
-     "pause": 0,
+     "duree": 4.5,
+     "pause": 0.5,
      "prise": 0
     },
     {
@@ -111,28 +113,46 @@
      "autres": "surprised",
      "cadrage": "gros",
      "effet": "",
-     "son": "pas",
+     "son": "pop",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "I drew a pig with a cross… and he gave me MORE pig.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "worried",
+     "geste": "facepalm",
+     "objet": "",
+     "vers": "amira",
+     "autres": "skeptic",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "souffle",
      "ecran": "",
      "duree": 5,
-     "pause": 0,
+     "pause": 0.5,
      "prise": 0
     },
     {
      "qui": "amira",
-     "texte": "",
+     "texte": "Let me show him this.",
      "langue": "en",
      "trad": {},
-     "jeu": "neutral",
+     "jeu": "friendly",
      "geste": "montre",
      "objet": "carte",
      "vers": "chef1",
-     "autres": "worried",
-     "cadrage": "tres_gros",
+     "autres": "neutral",
+     "cadrage": "moyen",
      "effet": "",
      "son": "ding",
      "ecran": "",
-     "duree": 4,
-     "pause": 0,
+     "duree": 3,
+     "pause": 0.5,
      "prise": 0
     },
     {
@@ -146,13 +166,13 @@
      "geste": "salue_bas",
      "objet": "",
      "vers": "amira",
-     "autres": "pense",
+     "autres": "neutral",
      "cadrage": "moyen",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 8,
-     "pause": 0,
+     "duree": 7.5,
+     "pause": 0.5,
      "prise": 0
     }
    ]
@@ -161,24 +181,24 @@
    "lieu": "ramenhalal",
    "moment": "soir",
    "particules": "",
-   "ambiance": "",
+   "ambiance": "cuisine",
    "acteurs": [
     {
      "id": "yusuf",
      "place": "centre",
-     "jeu": "happy",
+     "jeu": "delight",
      "assis": true
     },
     {
      "id": "amira",
      "place": "gauche",
-     "jeu": "smug",
+     "jeu": "happy",
      "assis": true
     },
     {
      "id": "chef2",
      "place": "comptoir",
-     "jeu": "happy",
+     "jeu": "friendly",
      "assis": false
     }
    ],
@@ -188,7 +208,7 @@
      "texte": "",
      "langue": "en",
      "trad": {},
-     "jeu": "happy",
+     "jeu": "friendly",
      "geste": "donne",
      "objet": "ramen",
      "vers": "yusuf",
@@ -197,26 +217,44 @@
      "effet": "",
      "son": "pop",
      "ecran": "",
-     "duree": 4,
+     "duree": 2.5,
      "pause": 0,
      "prise": 0
     },
     {
-     "qui": "amira",
-     "texte": "Show the card first. Draw later.",
+     "qui": "yusuf",
+     "texte": "Okay… this one I can eat.",
      "langue": "en",
      "trad": {},
-     "jeu": "smug",
-     "geste": "parle",
+     "jeu": "delight",
+     "geste": "priere",
      "objet": "",
-     "vers": "yusuf",
-     "autres": "laugh",
+     "vers": "",
+     "autres": "happy",
      "cadrage": "gros",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 4,
-     "pause": 0,
+     "duree": 3,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "The card and this halal ramen shop? Both from my guide. Get yours at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "",
+     "autres": "mange",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 5.5,
+     "pause": 0.5,
      "prise": 0
     }
    ]
@@ -238,8 +276,6 @@
   "TravelTips"
  ],
  "id": "x2612281",
- "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : au comptoir d'un ramen-ya (décor ramen), Yusuf brandit vers le chef une serviette où il a dessiné un cochon barré d'une croix, l'air très fier. Le chef hoche la tête, ravi, et pose devant lui un énorme bol couvert de tranches de porc : 「はい、チャーシュー麺、大盛りです！」 (sous-titre : Here you go! Extra-large pork ramen!) Yusuf se fige, la bouche ouverte, la serviette à la main. Amira pose la Halal Card sur le comptoir (objet carte, geste montre). Le chef lit, comprend, s'incline : 「あ、すみません！うちのスープは豚骨なんです。ハラールのラーメン屋さんなら、駅の近くにありますよ。」 (sous-titre : Oh, sorry! Our broth is made from pork. There's a halal ramen shop near the station.) Coupe : un autre comptoir, une lanterne « ハラール » (halal) ; un bol de ramen au poulet arrive devant Yusuf, qui joint les mains, soulagé. Amira (dernière réplique, courte) : \"Show the card first. Draw later.\" Puis carton Comment HALAL.",
- "jour": null,
  "discussion": [
   {
    "de": "toi",
@@ -250,8 +286,18 @@
    "de": "studio",
    "texte": "J'ai réalisé ton court-métrage de 33 secondes en respectant scrupuleusement la 'gaffe' de Yusuf et la solution d'Amira. Le décor du second restaurant et la serviette dessinée ont été ajoutés à construire pour un rendu visuel précis.",
    "t": "2026-12-26T01:38:40Z"
+  },
+  {
+   "de": "toi",
+   "texte": "Corrige ce film (tout le reste identique) :\n1) ACCROCHE exactement : « HE ASKED FOR NO PORK.|HE GOT PORK. », tout en anglais.\n2) C'est YUSUF qui tient la serviette avec le cochon barré, jamais le chef.\n3) Rythme plus posé : film de 36 à 38 secondes, une petite pause après chaque réplique, le chef calme, souriant et appliqué (pas pressé), Yusuf d'abord confiant puis choqué.\n4) Les personnages parlent, garde ces répliques mot pour mot, dans cet ordre :\n- Yusuf (confiant, montre la serviette au chef) : \"No pork. You see? NO. PORK.\"\n- Le chef (ravi, hoche la tête) : 「はい、チャーシュー麺、大盛りです！」 (sous-titre : Here you go! Extra-large pork ramen!)\n- Yusuf (choqué, regarde le bol couvert de porc) : \"I drew a pig with a cross… and he gave me MORE pig.\"\n- Amira (calme, pose la Halal Card sur le comptoir) : \"Let me show him this.\"\n- Le chef (lit la carte, s'incline) : 「あ、すみません！うちのスープは豚骨なんです。ハラールのラーメン屋さんなら、駅の近くにありますよ。」 (sous-titre : Oh, sorry! Our broth is made from pork. There's a halal ramen shop near the station.)\n- Coupe, comptoir halal : le chef 2 pose un bol de ramen au poulet. Yusuf (ému, joint les mains) : \"Okay… this one I can eat.\"\n- Amira (closing, face caméra, montre le livre Salam Tokyo, objet 📖) : \"The card and this halal ramen shop? Both from my guide. Get yours at salamtokyo.com!\"\n5) Puis le carton de fin Comment HALAL (fin = halal).",
+   "t": "2026-12-26T10:39:04Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai recalé le film sur 37 secondes avec un tempo plus posé et des pauses nettes. Les répliques exactes de Yusuf, du chef et d'Amira ont été intégrées, avec la serviette dessinée tenue par Yusuf et la présentation finale du guide.",
+   "t": "2026-12-26T10:39:04Z"
   }
  ],
- "ecrit_par": "gemini-3-flash-preview",
+ "ecrit_par": "gemini-flash-latest",
  "a_construire": []
 }
