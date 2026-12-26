@@ -338,7 +338,7 @@
    "id": "x2612281",
    "date": "2026-12-26",
    "decor": "ramen",
-   "page": "halalcard",
+   "page": null,
    "titre": "HE ASKED FOR NO PORK. HE GOT PORK.",
    "accroche": "HE ASKED FOR NO PORK.|HE GOT PORK.",
    "idee": "Yusuf dessine un cochon barré sur une serviette ; le chef de ramen lui apporte fièrement un bol couvert de porc ; Amira montre la Halal Card ; le chef explique que son bouillon est au porc et indique le ramen halal d'à côté, où le bon bol arrive.",
@@ -365,9 +365,10 @@
     "texte": "boite"
    },
    "concept_ok": true,
-   "incruste": false,
+   "incruste": true,
    "correction": "Corrige ce film (tout le reste identique) :\n1) ACCROCHE exactement : « HE ASKED FOR NO PORK.|HE GOT PORK. », tout en anglais.\n2) C'est YUSUF qui tient la serviette avec le cochon barré, jamais le chef.\n3) Rythme plus posé : film de 36 à 38 secondes, une petite pause après chaque réplique, le chef calme, souriant et appliqué (pas pressé), Yusuf d'abord confiant puis choqué.\n4) Les personnages parlent, garde ces répliques mot pour mot, dans cet ordre :\n- Yusuf (confiant, montre la serviette au chef) : \"No pork. You see? NO. PORK.\"\n- Le chef (ravi, hoche la tête) : 「はい、チャーシュー麺、大盛りです！」 (sous-titre : Here you go! Extra-large pork ramen!)\n- Yusuf (choqué, regarde le bol couvert de porc) : \"I drew a pig with a cross… and he gave me MORE pig.\"\n- Amira (calme, pose la Halal Card sur le comptoir) : \"Let me show him this.\"\n- Le chef (lit la carte, s'incline) : 「あ、すみません！うちのスープは豚骨なんです。ハラールのラーメン屋さんなら、駅の近くにありますよ。」 (sous-titre : Oh, sorry! Our broth is made from pork. There's a halal ramen shop near the station.)\n- Coupe, comptoir halal : le chef 2 pose un bol de ramen au poulet. Yusuf (ému, joint les mains) : \"Okay… this one I can eat.\"\n- Amira (closing, face caméra, montre le livre Salam Tokyo, objet 📖) : \"The card and this halal ramen shop? Both from my guide. Get yours at salamtokyo.com!\"\n5) Puis le carton de fin Comment HALAL (fin = halal).",
-   "lance_le": "2026-12-26"
+   "lance_le": "2026-12-26",
+   "note": "Nouveau scénario du 26/12 12 h 07 : la carte halal du Premium (téléphone) règle le problème ; outro du Day 9 ajoutée après fabrication."
   },
   {
    "id": "x2612292",

@@ -1,6 +1,6 @@
 {
  "nom": "Ramen Halal",
- "description": "Comptoir de ramen halal lumineux : bois clair, lanterne verte ハラール, noren à croissant de lune, menus illustrant du poulet, ambiance chaleureuse et propre.",
+ "description": "Ramen-ya halal en bois, chaleureux : lanternes rouges, noren rouge, un seul petit panneau ハラール.",
  "plats": [
   "ramen"
  ],
@@ -55,8 +55,8 @@
   ]
  ],
  "tenue": {
-  "tablier": "#2E7D5B",
-  "texte": "HALAL",
+  "tablier": "#3B2A20",
+  "texte": "",
   "bandeau": "#FFFFFF"
  },
  "large": [
