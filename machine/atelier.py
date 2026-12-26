@@ -7,13 +7,13 @@ sys.path.insert(0, str(ROOT / 'machine'))
 import variete
 SEM = ROOT / 'machine/semaine.json'
 
-def lancer(limite=1):
+def lancer(limite=2):
     import datetime as dt
     from zoneinfo import ZoneInfo
     aujourdhui = dt.datetime.now(ZoneInfo('America/Los_Angeles')).date().isoformat()   # le quota gratuit des voix repart à minuit en Californie (9 h à Paris)
     s = json.loads(SEM.read_text())
     h = [x for x in variete.historique()['videos'] if x.get('publie')]
-    avant = list(h); n = sum(1 for x in s['videos'] if x.get('lance_le') == aujourdhui)   # quota gratuit des voix : 1 vidéo par jour
+    avant = list(h); n = sum(1 for x in s['videos'] if x.get('lance_le') == aujourdhui)   # 2 vidéos par jour (demande du 26/12)
     for v in sorted([x for x in s['videos'] if x.get('statut') not in ('refuse', 'annule')], key=lambda x: x['date']):
         if v.get('statut') == 'a_corriger' and n < limite:      # correction demandée par Abdelmadjid sur une vidéo déjà faite
             subprocess.run(['gh', 'workflow', 'run', 'atelier.yml', '-f', f"id={v['id']}", '-f', 'etape=corriger', '-f', f"message={v['correction']}",
