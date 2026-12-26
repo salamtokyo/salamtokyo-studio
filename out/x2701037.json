@@ -1,0 +1,248 @@
+{
+ "titre": "SEA FRIEND?",
+ "accroche": "MISTAKE!|Scan the back",
+ "style": "semi3d",
+ "intro": "objet",
+ "camera": "classique",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": false,
+ "couleur_fond": "",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "change": true,
+   "voix": "jeune_homme",
+   "taille": 1.75
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "change": true,
+   "voix": "jeune_femme",
+   "taille": 1.65
+  },
+  {
+   "id": "vendeur",
+   "nom": "Staff",
+   "modele": "vendeur",
+   "voix": "homme_pose",
+   "taille": 1.7
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "konbini",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "konbini",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "happy",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "droite",
+     "jeu": "neutral",
+     "assis": false
+    },
+    {
+     "id": "vendeur",
+     "place": "comptoir",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "Sea friend. Fish. Halal!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "telephone",
+     "objet": "onigiri",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "montre",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "tres_gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "mange",
+     "objet": "onigiri",
+     "vers": "",
+     "autres": "surprised",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "stern",
+     "geste": "sort",
+     "objet": "onigiri",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "secousse",
+     "son": "pop",
+     "ecran": "",
+     "duree": 2,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "montre",
+     "objet": "",
+     "vers": "",
+     "autres": "",
+     "cadrage": "tres_gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "vendeur",
+     "texte": "それは豚肉ですよ。鮭はこちらです。",
+     "langue": "ja",
+     "trad": {
+      "en": "That one is pork. The salmon is over here."
+     },
+     "jeu": "friendly",
+     "geste": "pointe",
+     "objet": "onigiri",
+     "vers": "yusuf",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Scan the back, not the front. 豚 means pork.",
+     "langue": "ja",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "yusuf",
+     "autres": "worried",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 7,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "salue",
+     "objet": "onigiri",
+     "vers": "vendeur",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pas",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "Always check the back of the label! 豚 (pork) can hide even behind 'sea friends' labels. 🍙",
+ "hashtags": [
+  "SalamTokyo",
+  "JapanTrip",
+  "HalalJapan",
+  "Onigiri"
+ ],
+ "id": "x2701037",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : konbini la nuit (décor konbini). Yusuf pointe son téléphone vers le DEVANT d'un onigiri ; à l'écran du téléphone, en gros : \"HAPPY SEA FRIEND\". Yusuf : \"Sea friend. Fish. Halal!\" Il ouvre grand la bouche pour croquer. Amira lui prend l'onigiri des mains juste avant, le retourne : gros plan sur l'étiquette du dos, le kanji 豚. L'employé du konbini, poli : 「それは豚肉ですよ。鮭はこちらです。」 (sous-titre : That one is pork. The salmon is over here.) Amira ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) : \"Scan the back, not the front. 豚 means pork.\" Yusuf prend l'onigiri au saumon et salue l'employé. Puis carton Comment HALAL. Ne parle que du porc.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : konbini la nuit (décor konbini). Yusuf pointe son téléphone vers le DEVANT d'un onigiri ; à l'écran du téléphone, en gros : \"HAPPY SEA FRIEND\". Yusuf : \"Sea friend. Fish. Halal!\" Il ouvre grand la bouche pour croquer. Amira lui prend l'onigiri des mains juste avant, le retourne : gros plan sur l'étiquette du dos, le kanji 豚. L'employé du konbini, poli : 「それは豚肉ですよ。鮭はこちらです。」 (sous-titre : That one is pork. The salmon is over here.) Amira ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) : \"Scan the back, not the front. 豚 means pork.\" Yusuf prend l'onigiri au saumon et salue l'employé. Puis carton Comment HALAL. Ne parle que du porc.",
+   "t": "2026-12-26T01:38:38Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai réalisé cette vidéo verticale de 33 secondes en style Semi 3D, en me concentrant sur l'aspect visuel 'montrer sans expliquer'. Yusuf fait sa gaffe dès le début, Amira intervient avec le guide Salam Tokyo, et le vendeur japonais apporte l'alternative poliment.",
+   "t": "2026-12-26T01:38:38Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}
