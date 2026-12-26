@@ -1,0 +1,57 @@
+{
+ "nom": "Guide livre",
+ "description": "Gros plan sur une table avec le livre Salam Tokyo ouvert, illustrations colorées de nourriture et kanjis expliqués.",
+ "plats": [],
+ "ambiance": "konbini",
+ "interieur": true,
+ "places": {
+  "yusuf": [
+   -0.42,
+   0,
+   0.0
+  ],
+  "amira": [
+   0.3,
+   0,
+   -0.15
+  ],
+  "marchand": [
+   1.02,
+   0,
+   -1.75
+  ],
+  "client1": [
+   -1.15,
+   0,
+   -2.3
+  ],
+  "client2": [
+   1.0,
+   0,
+   -2.6
+  ]
+ },
+ "large": [
+  [
+   0.0,
+   1.45,
+   3.2,
+   0.0,
+   0.85,
+   -0.8
+  ],
+  [
+   0.05,
+   1.35,
+   2.9,
+   0.0,
+   0.85,
+   -0.8
+  ]
+ ],
+ "sans_chaussures": false,
+ "emoji": "📖",
+ "stand": false,
+ "idees": "guide, livre, halal, kanji",
+ "nom_en": "Guide Book"
+}
