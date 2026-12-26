@@ -24,7 +24,7 @@ jobs:
           pip install -q numpy pillow
           python machine/atelier.py finir
           python machine/atelier.py lancer
-          git add machine; git commit -m "Machine : atelier" || true; git pull --rebase -q; git push
+          git add machine out; git commit -m "Machine : atelier" || true; git pull --rebase -q; git push
       - name: Réécrire les scripts manqués
         run: |
           python machine/reessayer.py
