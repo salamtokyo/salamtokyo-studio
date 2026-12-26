@@ -1,7 +1,7 @@
 name: "Machine 1 · Préparer la semaine"
 # Mesure (Buffer), règle de décision, 7 vidéos toutes différentes (décor, intro, scénario) pour l'Atelier. Lundi 7 h (Paris) : mesure de la semaine passée, les 2 meilleures (temps regardé + enregistrements) donnent 2 variantes ; 7 vidéos à partir du jour même.
 on:
-  schedule: [{ cron: "0 6 * * 1" }]
+  schedule: [{ cron: "0 6 * * 1" }, { cron: "0 6 * * 4" }]
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: machine, cancel-in-progress: false }

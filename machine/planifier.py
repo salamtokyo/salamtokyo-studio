@@ -122,7 +122,11 @@ def main():
     lecons = (ROOT / 'machine/lecons.md').read_text() if (ROOT / 'machine/lecons.md').exists() else ''
     s = json.loads(SEM.read_text())
     dernier = max([dt.date.fromisoformat(v['date']) for v in s['videos'] if v.get('statut') not in ('refuse', 'annule', 'refuse_regle')] + [dt.date.today()])
-    plan = choisir(CFG['videos_par_semaine'], dernier + dt.timedelta(days=1), dec)
+    debut = max(dernier + dt.timedelta(days=1), dt.date.today())
+    # lundi : 7 vidéos ; les autres jours : on comble seulement les jours vides jusqu'au dimanche (jamais de jour sans vidéo)
+    n = CFG['videos_par_semaine'] if dt.date.today().weekday() == 0 else max(0, 6 - debut.weekday() + 1) if debut.weekday() <= 6 and (debut - dt.date.today()).days < 7 else 0
+    if n == 0: print('rien à combler'); return
+    plan = choisir(n, debut, dec)
     for k, m in enumerate(meilleures(h)):                 # 2 variantes des gagnantes : même idée et même intro, autre décor
         plan[k].update(intro=m.get('intro') or plan[k]['intro'], scenario=m.get('scenario') or plan[k]['scenario'], variante_de=m.get('titre'), exception="variante d'une des 2 meilleures")
     stamp = dt.date.today().strftime('%y%m%d'); resume = []
