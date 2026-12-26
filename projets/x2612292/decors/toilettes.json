@@ -1,0 +1,57 @@
+{
+ "nom": "Toilettes publiques",
+ "description": "Toilettes publiques japonaises impeccables : rangée de trois lavabos blancs, grand miroir mural, sèche-mains automatique gris, carrelage mural blanc brillant, porte battante avec hublot, panneau bleu avec l'inscription トイレ, distributeur de savon moussant, lumière néon blanche, une poubelle en inox au sol, un crochet vide sur le mur.",
+ "plats": [],
+ "ambiance": "aucune",
+ "interieur": true,
+ "places": {
+  "yusuf": [
+   -0.42,
+   0,
+   0.0
+  ],
+  "amira": [
+   0.26,
+   0,
+   -0.15
+  ],
+  "marchand": [
+   1.02,
+   0,
+   -1.75
+  ],
+  "client1": [
+   -1.0,
+   0,
+   -2.4
+  ],
+  "client2": [
+   0.9,
+   0,
+   -2.7
+  ]
+ },
+ "large": [
+  [
+   0.0,
+   1.5,
+   5.0,
+   0.0,
+   1.3,
+   -1.2
+  ],
+  [
+   -0.05,
+   1.5,
+   4.6,
+   -0.05,
+   1.3,
+   -1.2
+  ]
+ ],
+ "sans_chaussures": false,
+ "emoji": "🚻",
+ "stand": false,
+ "idees": "toilettes publiques, lavabos, miroir, gare",
+ "nom_en": "Public Restroom"
+}
