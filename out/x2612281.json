@@ -2,9 +2,9 @@
  "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : au comptoir d'un ramen-ya (décor ramen), Yusuf brandit vers le chef une serviette où il a dessiné un cochon barré d'une croix, l'air très fier. Le chef hoche la tête, ravi, et pose devant lui un énorme bol couvert de tranches de porc : 「はい、チャーシュー麺、大盛りです！」 (sous-titre : Here you go! Extra-large pork ramen!) Yusuf se fige, la bouche ouverte, la serviette à la main. Amira pose la Halal Card sur le comptoir (objet carte, geste montre). Le chef lit, comprend, s'incline : 「あ、すみません！うちのスープは豚骨なんです。ハラールのラーメン屋さんなら、駅の近くにありますよ。」 (sous-titre : Oh, sorry! Our broth is made from pork. There's a halal ramen shop near the station.) Coupe : un autre comptoir, une lanterne « ハラール » (halal) ; un bol de ramen au poulet arrive devant Yusuf, qui joint les mains, soulagé. Amira (dernière réplique, courte) : \"Show the card first. Draw later.\" Puis carton Comment HALAL.",
  "jour": null,
  "titre": "HE ASKED FOR NO PORK. HE GOT PORK.",
- "accroche": "|",
+ "accroche": "HE ASKED FOR NO PORK.|",
  "style": "semi3d",
- "intro": "titre",
+ "intro": "carte_postale",
  "camera": "cinema",
  "format": "vertical",
  "style_texte": "boite",
@@ -143,22 +143,40 @@
      "prise": 0
     },
     {
+     "qui": "amira",
+     "texte": "Let me show him this.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "montre",
+     "objet": "carte",
+     "vers": "chef1",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0.5,
+     "prise": 0
+    },
+    {
      "qui": "chef1",
-     "texte": "すみません…うちのスープは全部豚骨なんです。お力になれなくて…",
+     "texte": "あ、すみません…うちは豚骨しかないんです。",
      "langue": "ja",
      "trad": {
-      "en": "I'm so sorry… all our broth is made from pork. I can't help you."
+      "en": "Oh, I'm so sorry… we only have pork broth here."
      },
      "jeu": "worried",
      "geste": "salue_bas",
      "objet": "",
-     "vers": "yusuf",
+     "vers": "amira",
      "autres": "worried",
      "cadrage": "moyen",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 6.5,
+     "duree": 5.5,
      "pause": 0.5,
      "prise": 0
     },
@@ -182,7 +200,7 @@
     },
     {
      "qui": "amira",
-     "texte": "Relax. I have the halal map, right in my Google Maps.",
+     "texte": "Wait, let me check the halal map in my Premium guide.",
      "langue": "en",
      "trad": {},
      "jeu": "friendly",
@@ -246,10 +264,12 @@
    "plans": [
     {
      "qui": "chef2",
-     "texte": "",
-     "langue": "en",
-     "trad": {},
-     "jeu": "friendly",
+     "texte": "いらっしゃいませ！チキンラーメンです、どうぞ。",
+     "langue": "ja",
+     "trad": {
+      "en": "Welcome! Here's your chicken ramen."
+     },
+     "jeu": "happy",
      "geste": "donne",
      "objet": "ramen",
      "vers": "",
@@ -258,8 +278,8 @@
      "effet": "",
      "son": "pop",
      "ecran": "",
-     "duree": 2.0,
-     "pause": 0,
+     "duree": 4.5,
+     "pause": 0.5,
      "prise": 0
     },
     {
