@@ -40,6 +40,9 @@ def finir():
             if v.get('page') and not v.get('incruste'):          # vraie page du guide ou vraie Halal Card avant la fin
                 r = subprocess.run([sys.executable, str(ROOT / 'machine/incruster.py'), v['id'], v['page']])
                 v['incruste'] = r.returncode == 0
+            if not v.get('outro_faite') and v['id'][0] in 'xyz':     # outro complète du Day 9 sur toutes les vidéos (règle du 26/12)
+                r = subprocess.run([sys.executable, str(ROOT / 'machine/outro.py'), v['id']])
+                v['outro_faite'] = r.returncode == 0
             SEM.write_text(json.dumps(s, ensure_ascii=False, indent=1))
             subprocess.run([sys.executable, str(ROOT / 'machine/apres.py'), v['id']], check=False)
             s = json.loads(SEM.read_text())
