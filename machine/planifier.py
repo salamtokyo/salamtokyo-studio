@@ -90,20 +90,31 @@ def choisir(n, debut, dec):
         plan.append(v); avant.append(v)
     return plan
 
+def meilleures(h, n=2):
+    """Les 2 meilleures vidéos des 7 derniers jours, au temps regardé et aux enregistrements (rang moyen)."""
+    lim = (dt.date.today() - dt.timedelta(days=8)).isoformat()
+    vs = [v for v in h['videos'] if v.get('date', '') >= lim and (v.get('mesures') or {}).get('duree_moyenne_s') is not None]
+    if len(vs) < 2: return []
+    r1 = sorted(vs, key=lambda v: -(v['mesures']['duree_moyenne_s'] or 0)); r2 = sorted(vs, key=lambda v: -(v['mesures'].get('enregistrements') or 0))
+    return sorted(vs, key=lambda v: r1.index(v) + r2.index(v))[:n]
+
 def ecrire(v, lecons):
     cat = variete.catalogue()
     r = chat_json(
         "Tu écris un épisode court de la série Instagram « Salam Tokyo » (Yusuf, sûr de lui ; Amira, hijab rose, rapide, taquine ; touristes musulmans à Tokyo). "
         "Réponds en JSON : {\"titre\":\"3 à 5 mots EN MAJUSCULES\",\"accroche\":\"TITRE|sous-titre en anglais\",\"idee\":\"une phrase en français\","
-        "\"message\":\"la demande complète pour le studio, en français, avec toutes les répliques écrites (anglais ; japonais pour les Japonais, avec sous-titre anglais)\"}. "
-        "Règles : 30 à 35 secondes ; la 1re seconde suit exactement l'intro imposée ; faits vrais et prudents seulement ; "
+        "\"page\":\"p15|p17|p22|p25|p42|halalcard\",\"message\":\"la demande complète pour le studio, en français, avec toutes les répliques écrites (anglais ; japonais pour les Japonais, avec sous-titre anglais)\"}. "
+        "Recette (26/12) : la gaffe de Yusuf se voit dès la 1re image avec le titre par-dessus ; on montre sans expliquer (compris sans le son) ; "
+        "Amira apporte la solution ; un Japonais réagit poliment ; fin = carton « Comment HALAL » seulement, aucune mention du site. "
+        "RÈGLE PERMANENTE : les seules solutions montrées sont LE GUIDE (objet 📖, avec le numéro de page réel) et LA HALAL CARD (objet carte) ; jamais de Phrase Card ni d'autre carte, n'en invente pas. "
+        "Règles : 30 à 35 secondes ; faits vrais et prudents seulement ; "
         "si on parle de nourriture : seulement porc et alcool, sans aucun détail d'ingrédient ; Amira ne cite le guide que pour ce qu'il contient "
         "(mosquées et salles de prière, aéroports compris ; restaurants classés certifié / tenu par des musulmans / sans porc ; les kanji des étiquettes ; transports avec une carte et une appli ; phrases à montrer) ; "
         "pas de vraie marque ni de vraie personne, pas de prix du guide ni de code promo, pas de musique ; humour jamais sur la religion, le Japon ou l'accent ; "
-        "dernière réplique d'Amira : « Get yours at salamtokyo.com! ».",
+        "Indique dans \"page\" la page du guide montrée (p15 salles de prière et ablutions, p17 carte des lieux de prière, p22 kanji des étiquettes, p25 adresses fermées / vérifiées, p42 souvenirs) ou \"halalcard\".",
         json.dumps({"decor": f"{v['decor']} ({cat['decors'].get(v['decor'])})", "intro": f"{v['intro']} : {variete.INTROS[v['intro']]}",
                     "format": f"{v['format']} : {variete.FORMATS[v['format']]}", "style": v['style'], "scenario": v['scenario'],
-                    "date": v['date'], "lecons": lecons[-2000:]}, ensure_ascii=False), temperature=0.9)
+                    "date": v['date'], "variante_de": v.get('variante_de'), "lecons": lecons[-2000:]}, ensure_ascii=False), temperature=0.9)
     return r
 
 def main():
@@ -112,11 +123,13 @@ def main():
     s = json.loads(SEM.read_text())
     dernier = max([dt.date.fromisoformat(v['date']) for v in s['videos'] if v.get('statut') not in ('refuse', 'annule', 'refuse_regle')] + [dt.date.today()])
     plan = choisir(CFG['videos_par_semaine'], dernier + dt.timedelta(days=1), dec)
+    for k, m in enumerate(meilleures(h)):                 # 2 variantes des gagnantes : même idée et même intro, autre décor
+        plan[k].update(intro=m.get('intro') or plan[k]['intro'], scenario=m.get('scenario') or plan[k]['scenario'], variante_de=m.get('titre'), exception="variante d'une des 2 meilleures")
     stamp = dt.date.today().strftime('%y%m%d'); resume = []
     for k, v in enumerate(plan):
         try: r = ecrire(v, lecons)
         except Exception as e: resume.append(f"- {v['date']} : écriture impossible ({e})"); continue
-        v.update(id=f"w{stamp}{k + 1}", titre=r.get('titre'), accroche=r.get('accroche'), idee=r.get('idee'), statut='a_fabriquer', cadrage='vertical', moteur='atelier',
+        v.update(page=r.get('page') if r.get('page') in ('p15', 'p17', 'p22', 'p25', 'p42', 'halalcard') else 'halalcard', id=f"w{stamp}{k + 1}", titre=r.get('titre'), accroche=r.get('accroche'), idee=r.get('idee'), statut='a_fabriquer', cadrage='vertical', moteur='atelier',
                  reglages=dict(style=v['style'], format='vertical', langue='en', duree=34, direct=True, fin='halal', lieu=v['decor'], texte='boite'),
                  message=r.get('message', ''))
         s['videos'].append(v); resume.append(f"- {v['date']} · {v['titre']} · {v['decor']} / {v['intro']} / {v['format']} / {v['style']} / {v['scenario']}")

@@ -110,7 +110,7 @@
    "accroche": "TOKYO GATE FAIL|the card trick",
    "idee": "Yusuf passe les portiques du métro avec assurance, sa carte n'a plus de crédit, le portique se ferme ; un agent lui montre la machine de recharge.",
    "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (faux départ) : dès la 1re seconde, Yusuf avance vers les portiques du métro, très fier : \"Tokyo metro? Easy. I'm basically a local now.\" Il pose sa carte : bip, le portique se ferme devant lui (gros plan comique). Scène dans une station de métro de Tokyo (décor quai), heure de pointe, des Japonais passent sans s'arrêter. Agent de gare (japonais, calme et poli) : 「残高が足りないので、あちらの精算機でチャージしてください。」 (sous-titre : Your balance is too low. Please top up at that fare machine.) Yusuf : \"The gate rejected me. In front of everyone.\" Amira arrive en riant : \"Your card is empty, not cursed. Top it up and tap once.\" Yusuf recharge, repasse, le portique s'ouvre : \"Bismillah… I'm in.\" Amira : \"One card for every train in the city. The guide shows you how in one evening. Get yours at salamtokyo.com!\"",
-   "statut": "a_valider",
+   "statut": "remplace",
    "cadrage": "vertical",
    "moteur": "atelier",
    "reglages": {
@@ -127,7 +127,8 @@
     "ok": true,
     "problemes": [],
     "duree": 38
-   }
+   },
+   "refus": "26/12 : remplacée par la semaine « gaffe dès la 1re seconde » (consigne d'Abdelmadjid)"
   },
   {
    "id": "w2612292",
@@ -141,7 +142,7 @@
    "accroche": "WHERE DO YOU PRAY|in Tokyo?",
    "idee": "Amira répond face caméra à « où prier à Tokyo ? » en 3 points numérotés, Yusuf illustre chaque point.",
    "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (question à la caméra) : 1re seconde, Amira regarde la caméra : \"Where do you pray in Tokyo? Three places.\" Gros chiffres 1, 2, 3 qui s'affichent à l'écran au fil de la vidéo. Décor : salle de prière lumineuse (décor mosquee), lieu respecté. 1 : Amira : \"One: mosques. Tokyo has more than one, with space for sisters too.\" 2 : Amira : \"Two: prayer rooms. Some malls and big stores have a quiet room, often with a place for wudu.\" Yusuf, étonné : \"In a shopping mall? Subhanallah.\" 3 : Amira : \"Three: the airport. Haneda and Narita both have prayer rooms, so you can pray the moment you land.\" Yusuf se met en rang pour prier, calme. Amira : \"Every mosque and prayer room is in the guide, airports included. Get yours at salamtokyo.com!\" Ton doux, aucune blague sur la prière elle-même.",
-   "statut": "a_valider",
+   "statut": "remplace",
    "cadrage": "vertical",
    "moteur": "atelier",
    "reglages": {
@@ -160,7 +161,8 @@
      "contrôle automatique indisponible (HTTP Error 503: Service Unavailable)"
     ],
     "duree": 34
-   }
+   },
+   "refus": "26/12 : remplacée par la semaine « gaffe dès la 1re seconde » (consigne d'Abdelmadjid)"
   },
   {
    "id": "w2612303",
@@ -174,7 +176,7 @@
    "accroche": "FAJR IN A TINY ROOM|3 hotel tips",
    "idee": "Première prière de l'aube dans une minuscule chambre d'hôtel : on voit d'abord Yusuf prier face à la climatisation, puis Amira explique la qibla, l'heure et le tapis.",
    "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (la fin d'abord) : 1re image, Yusuf en position de prière… face au climatiseur, Amira le regarde, bras croisés. Texte à l'écran : \"30 seconds earlier…\" Décor : petite chambre d'hôtel japonaise (décor salon), il fait encore nuit dehors. Yusuf, endormi : \"Fajr in a room this small? Where is the qibla even?\" Amira (tuto, 3 étapes affichées à l'écran) : \"Step one: in Tokyo the qibla is west-northwest, about 293 degrees. Check your compass app.\" \"Step two: Fajr is early, around 5:15 in winter. Set an alarm the night before.\" \"Step three: no prayer mat? A clean towel works.\" Yusuf se tourne dans la bonne direction, sourit. Yusuf : \"So the air conditioner wasn't the qibla.\" Amira : \"No. Prayer times and tips are all in the guide. Get yours at salamtokyo.com!\"",
-   "statut": "a_valider",
+   "statut": "remplace",
    "cadrage": "vertical",
    "moteur": "atelier",
    "reglages": {
@@ -193,7 +195,8 @@
      "contrôle automatique indisponible (HTTP Error 503: Service Unavailable)"
     ],
     "duree": 39
-   }
+   },
+   "refus": "26/12 : remplacée par la semaine « gaffe dès la 1re seconde » (consigne d'Abdelmadjid)"
   },
   {
    "id": "w2612314",
@@ -207,7 +210,7 @@
    "accroche": "豚 = PORK|the only kanji you need",
    "idee": "Au konbini, un seul kanji en grand (豚 = porc) ; Yusuf prend un onigiri au hasard, Amira lui montre le kanji, l'employé confirme et propose le saumon.",
    "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (mot japonais) : 1re seconde, le kanji 豚 en énorme au centre de l'écran, avec « buta = PORK » en dessous. Puis la scène. Décor : konbini la nuit (décor konbini), étagère d'onigiri. Yusuf attrape un onigiri au hasard : \"I'm starving. They all look the same anyway.\" Amira lui montre l'étiquette du doigt : \"See this one? 豚. Buta. Pork. Learn this one first.\" Employé du konbini (japonais, poli) : 「こちらは豚肉入りです。鮭はお肉なしですよ。」 (sous-titre : This one has pork. The salmon one has no meat.) Yusuf : 「鮭、ひとつください！」 (sous-titre : One salmon, please!) Yusuf, la bouche pleine : \"One kanji just saved my dinner.\" Amira : \"Learn the kanji for pork and alcohol in the guide. Get yours at salamtokyo.com!\" Ne parle que du porc : aucun ingrédient précis en plus.",
-   "statut": "a_valider",
+   "statut": "remplace",
    "cadrage": "vertical",
    "moteur": "atelier",
    "reglages": {
@@ -226,7 +229,8 @@
      "contrôle automatique indisponible (The read operation timed out)"
     ],
     "duree": 32
-   }
+   },
+   "refus": "26/12 : remplacée par la semaine « gaffe dès la 1re seconde » (consigne d'Abdelmadjid)"
   },
   {
    "id": "w2612281",
@@ -240,7 +244,7 @@
    "accroche": "1 WORD|3 MEANINGS",
    "idee": "POV : Yusuf a appris un seul mot japonais, « sumimasen », et l'utilise pour tout dans une rue de Tokyo la nuit ; Amira explique ses 3 sens.",
    "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (chiffre-choc) : 1re seconde, en très gros : \"1 WORD. 3 MEANINGS.\" puis \"POV: you only learned one Japanese word.\" Décor : rue de Tokyo la nuit, néons (décor ruenuit). Format POV : Yusuf parle face caméra entre chaque mini-scène. Yusuf bouscule quelqu'un : 「すみません！」 (sous-titre : Sorry!). Yusuf appelle un serveur depuis une terrasse : 「すみません！」 (sous-titre : Excuse me!). On lui tient la porte : 「すみません！」 (sous-titre : Thank you!). Une passante japonaise sourit : 「日本語、上手ですね！」 (sous-titre : Your Japanese is good!) Yusuf, fier : \"I know ONE word.\" Amira : \"Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.\" Amira : \"Five phrases and you'll get smiles everywhere. They're in the guide. Get yours at salamtokyo.com!\" Humour gentil, jamais sur les Japonais ni leur accent.",
-   "statut": "a_valider",
+   "statut": "remplace",
    "cadrage": "vertical",
    "moteur": "atelier",
    "reglages": {
@@ -259,7 +263,8 @@
      "contrôle automatique indisponible (The read operation timed out)"
     ],
     "duree": 32
-   }
+   },
+   "refus": "26/12 : remplacée par la semaine « gaffe dès la 1re seconde » (consigne d'Abdelmadjid)"
   },
   {
    "id": "w2701026",
@@ -273,7 +278,7 @@
    "accroche": "DON'T DO THIS|in Tokyo",
    "idee": "Sur fond uni, carton « Don't do this in Tokyo », puis 3 erreurs de voyageurs musulmans, que Yusuf commet une par une et qu'Amira corrige.",
    "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (texte seul) : 1re seconde, carton texte seul, en très gros : \"DON'T DO THIS IN TOKYO.\" Puis le fond uni coloré (décor studio). Chiffres 1, 2, 3 à l'écran. 1 : Yusuf : \"The menu says pork-free, so it's halal.\" Amira : \"Pork-free isn't the same as halal. Check the label: certified, Muslim-owned, or pork-free only.\" 2 : Yusuf : \"Tokyo has one mosque, right?\" Amira : \"Wrong. There are several, plus prayer rooms in malls and airports.\" 3 : Yusuf : \"I don't speak Japanese, so I can't ask.\" Amira lui tend une carte : \"Show this card. It asks for you, politely.\" Yusuf : \"Three mistakes, zero dignity.\" Amira : \"All three are fixed in the guide. Get yours at salamtokyo.com!\"",
-   "statut": "a_valider",
+   "statut": "remplace",
    "cadrage": "vertical",
    "moteur": "atelier",
    "reglages": {
@@ -292,7 +297,8 @@
      "contrôle automatique indisponible (HTTP Error 503: Service Unavailable)"
     ],
     "duree": 41
-   }
+   },
+   "refus": "26/12 : remplacée par la semaine « gaffe dès la 1re seconde » (consigne d'Abdelmadjid)"
   },
   {
    "id": "w2701037",
@@ -306,7 +312,7 @@
    "accroche": "HANAMI WITHOUT BEER?|the calm sakura spot",
    "idee": "Écran coupé en deux : un hanami bruyant avec canettes / un jardin calme sans alcool ; voix off d'Amira pour préparer son voyage aux cerisiers.",
    "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (avant / après) : 1re seconde, écran coupé en deux. À gauche : un groupe japonais trinque sous les cerisiers, 「かんぱーい！」 (sous-titre : Cheers!). À droite : Yusuf et Amira pique-niquent au calme dans un jardin. Puis le parc aux cerisiers (décor parc), format mini-documentaire : voix off d'Amira sur des plans du parc, pétales qui tombent. Amira (voix off) : \"Planning cherry blossoms in Tokyo? In an average year, the first flowers open around March 24 and peak around March 31.\" \"Most hanami spots are full of drinking groups. Shinjuku Gyoen bans alcohol inside. Same sakura, calm picnic, 500 yen to enter.\" Yusuf, allongé sous un arbre : \"Best picnic of my life.\" Amira : \"Book early, dates change every year. Get yours at salamtokyo.com!\"",
-   "statut": "a_valider",
+   "statut": "remplace",
    "cadrage": "vertical",
    "moteur": "atelier",
    "reglages": {
@@ -325,6 +331,209 @@
      "contrôle automatique indisponible (HTTP Error 503: Service Unavailable)"
     ],
     "duree": 28
+   },
+   "refus": "26/12 : remplacée par la semaine « gaffe dès la 1re seconde » (consigne d'Abdelmadjid)"
+  },
+  {
+   "id": "x2612281",
+   "date": "2026-12-28",
+   "decor": "ramen",
+   "page": "halalcard",
+   "titre": "HE ASKED FOR NO PORK. HE GOT PORK.",
+   "accroche": "HE ASKED FOR NO PORK.|HE GOT PORK.",
+   "idee": "Yusuf dessine un cochon barré sur une serviette ; le chef de ramen lui apporte fièrement un bol couvert de porc ; Amira montre la Halal Card ; le chef explique que son bouillon est au porc et indique le ramen halal d'à côté, où le bon bol arrive.",
+   "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : au comptoir d'un ramen-ya (décor ramen), Yusuf brandit vers le chef une serviette où il a dessiné un cochon barré d'une croix, l'air très fier. Le chef hoche la tête, ravi, et pose devant lui un énorme bol couvert de tranches de porc : 「はい、チャーシュー麺、大盛りです！」 (sous-titre : Here you go! Extra-large pork ramen!) Yusuf se fige, la bouche ouverte, la serviette à la main. Amira pose la Halal Card sur le comptoir (objet carte, geste montre). Le chef lit, comprend, s'incline : 「あ、すみません！うちのスープは豚骨なんです。ハラールのラーメン屋さんなら、駅の近くにありますよ。」 (sous-titre : Oh, sorry! Our broth is made from pork. There's a halal ramen shop near the station.) Coupe : un autre comptoir, une lanterne « ハラール » (halal) ; un bol de ramen au poulet arrive devant Yusuf, qui joint les mains, soulagé. Amira (dernière réplique, courte) : \"Show the card first. Draw later.\" Puis carton Comment HALAL.",
+   "carte": {
+    "type": "halal"
+   },
+   "statut": "a_fabriquer",
+   "cadrage": "vertical",
+   "moteur": "atelier",
+   "intro": "gaffe",
+   "format": "sketch",
+   "style": "semi3d",
+   "scenario": "nourriture",
+   "exception": "recette imposée le 26/12 (même intro « gaffe » pour tester l'hypothèse Halal Card)",
+   "reglages": {
+    "style": "semi3d",
+    "format": "vertical",
+    "langue": "en",
+    "duree": 33,
+    "direct": true,
+    "fin": "halal",
+    "lieu": "ramen",
+    "texte": "boite"
+   }
+  },
+  {
+   "id": "x2612292",
+   "date": "2026-12-29",
+   "decor": "toilettes",
+   "page": "p15",
+   "titre": "FOOT IN THE SINK. THE DOOR OPENS.",
+   "accroche": "FOOT IN THE SINK.|THE DOOR OPENS.",
+   "idee": "Yusuf fait ses ablutions, un pied dans le lavabo de toilettes publiques ; un salarié entre, silence gêné, il s'excuse poliment ; dehors, Amira ouvre le guide à la page des salles de prière avec un espace d'ablutions.",
+   "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : toilettes publiques propres d'une gare de Tokyo (décor à construire « toilettes » : lavabos blancs alignés, grand miroir, sèche-mains, carrelage clair, porte d'entrée battante, panneau トイレ). Yusuf, manches relevées, a un pied posé dans le lavabo, en équilibre. La porte s'ouvre : un salarié japonais en costume entre et s'arrête net. Silence total, une goutte tombe. Le salarié, très poli, s'incline : 「あ…失礼しました。」 (sous-titre : Oh… excuse me.) et ressort doucement. Yusuf reste figé, le pied dans le lavabo. Aucune moquerie sur les ablutions : la scène est drôle par le timing, Yusuf reste digne et respectueux. Coupe : dans le couloir de la gare, Amira ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) et pointe une page : \"Prayer rooms with a wudu area. Page 15.\" Coupe : une salle de prière calme (décor mosquee), Yusuf fait ses ablutions sereinement à un vrai point d'eau. Puis carton Comment HALAL.",
+   "statut": "a_fabriquer",
+   "cadrage": "vertical",
+   "moteur": "atelier",
+   "intro": "gaffe",
+   "format": "sketch",
+   "style": "semi3d",
+   "scenario": "priere",
+   "exception": "recette imposée le 26/12 (même intro « gaffe » pour tester l'hypothèse Halal Card)",
+   "reglages": {
+    "style": "semi3d",
+    "format": "vertical",
+    "langue": "en",
+    "duree": 33,
+    "direct": true,
+    "fin": "halal",
+    "lieu": "toilettes",
+    "texte": "boite"
+   }
+  },
+  {
+   "id": "x2612303",
+   "date": "2026-12-30",
+   "decor": "karaoke",
+   "page": "p17",
+   "titre": "HE ASKED FOR A PLACE TO PRAY. THEY TOOK HIM TO KARAOKE.",
+   "accroche": "HE ASKED FOR A PLACE TO PRAY.|THEY TOOK HIM TO KARAOKE.",
+   "idee": "Yusuf mime « un endroit calme » à un employé, qui l'installe dans une cabine de karaoké avec un micro ; Amira ouvre le guide à la carte des salles de prière.",
+   "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : une cabine de karaoké (décor à construire « karaoke » : petite pièce, grand écran avec paroles imaginaires, deux micros, banquette en cuir, lumières colorées, télécommande, menu de boissons). Yusuf est assis, un micro dans la main, perdu, sous les lumières qui clignotent ; l'employé japonais souriant lui tend la télécommande : 「何時間にしますか？」 (sous-titre : How many hours would you like?) Retour en arrière très court (2 s) : dans la rue, Yusuf mimait à l'employé « un endroit calme » : doigt sur la bouche, mains jointes, yeux fermés. Amira entre dans la cabine, ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) sur une carte : \"Prayer rooms are on this map. One is five minutes away.\" L'employé regarde la page et comprend : 「あ、お祈りの部屋ですね！」 (sous-titre : Oh, a prayer room!) Yusuf repose le micro avec soulagement. Puis carton Comment HALAL.",
+   "statut": "a_fabriquer",
+   "cadrage": "vertical",
+   "moteur": "atelier",
+   "intro": "gaffe",
+   "format": "sketch",
+   "style": "semi3d",
+   "scenario": "priere",
+   "exception": "recette imposée le 26/12 (même intro « gaffe » pour tester l'hypothèse Halal Card)",
+   "reglages": {
+    "style": "semi3d",
+    "format": "vertical",
+    "langue": "en",
+    "duree": 33,
+    "direct": true,
+    "fin": "halal",
+    "lieu": "karaoke",
+    "texte": "boite"
+   }
+  },
+  {
+   "id": "x2612314",
+   "date": "2026-12-31",
+   "decor": "salon",
+   "page": "p42",
+   "titre": "THE WHOLE FAMILY ATE THE GIFT. THEN MOM READ THE BOX.",
+   "accroche": "THE WHOLE FAMILY ATE THE GIFT.|THEN MOM READ THE BOX.",
+   "idee": "Dans l'appartement, toute la famille mange les chocolats offerts par Yusuf ; la mère lit la boîte : 洋酒, alcool ; tout le monde se fige ; Kenji, l'ami japonais, confirme ; Amira ouvre le guide au chapitre souvenirs.",
+   "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : petit appartement (décor salon). Yusuf, sa mère, son père et sa petite sœur mangent joyeusement des chocolats d'une boîte cadeau ouverte (boîte générique, sans marque). La mère retourne la boîte et lit : gros plan sur 洋酒. Tout le monde se fige, un chocolat à mi-chemin de la bouche. Kenji (ami japonais, présent) regarde la boîte, gêné : 「あ、それ…お酒入りです。」 (sous-titre : Oh, that one… has alcohol in it.) Yusuf, livide : \"I bought ten boxes.\" Amira ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) : \"Souvenirs chapter. Check the box for 洋酒 before you buy.\" Elle sort du thé matcha : tout le monde soupire et rit. Puis carton Comment HALAL. Ne parle que d'alcool.",
+   "statut": "a_fabriquer",
+   "cadrage": "vertical",
+   "moteur": "atelier",
+   "intro": "gaffe",
+   "format": "sketch",
+   "style": "semi3d",
+   "scenario": "nourriture",
+   "exception": "recette imposée le 26/12 (même intro « gaffe » pour tester l'hypothèse Halal Card)",
+   "reglages": {
+    "style": "semi3d",
+    "format": "vertical",
+    "langue": "en",
+    "duree": 33,
+    "direct": true,
+    "fin": "halal",
+    "lieu": "salon",
+    "texte": "boite"
+   }
+  },
+  {
+   "id": "x2701015",
+   "date": "2027-01-01",
+   "decor": "ruenuit",
+   "page": "p25",
+   "titre": "1 HOUR ACROSS TOKYO FOR HALAL.",
+   "accroche": "1 HOUR ACROSS TOKYO|FOR HALAL.",
+   "idee": "Yusuf court à travers Tokyo, affamé, une carte halal gratuite sur son téléphone, et arrive devant un rideau baissé ; un passant dit que l'endroit a fermé ; Amira ouvre le guide aux adresses vérifiées.",
+   "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : Yusuf court dans une rue de Tokyo la nuit (décor ruenuit), essoufflé, le téléphone en main avec une carte « FREE HALAL MAP », le ventre qui gargouille ; texte à l'écran \"58 min later…\". Il arrive enfin… devant un rideau métallique baissé, avec une affiche 「閉店しました」. Un passant japonais, désolé : 「ここ、去年閉店しましたよ。」 (sous-titre : This place closed last year.) Yusuf s'effondre sur le trottoir. Amira arrive, calme, ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) : \"Free maps: 23 places out of 116 had closed. These addresses are checked and dated.\" Elle pointe : \"This one is two streets away.\" Yusuf se relève d'un bond. Puis carton Comment HALAL.",
+   "statut": "a_fabriquer",
+   "cadrage": "vertical",
+   "moteur": "atelier",
+   "intro": "gaffe",
+   "format": "sketch",
+   "style": "semi3d",
+   "scenario": "nourriture",
+   "exception": "recette imposée le 26/12 (même intro « gaffe » pour tester l'hypothèse Halal Card)",
+   "reglages": {
+    "style": "semi3d",
+    "format": "vertical",
+    "langue": "en",
+    "duree": 33,
+    "direct": true,
+    "fin": "halal",
+    "lieu": "ruenuit",
+    "texte": "boite"
+   }
+  },
+  {
+   "id": "x2701026",
+   "date": "2027-01-02",
+   "decor": "izakaya",
+   "page": "halalcard",
+   "titre": "HALAL? YES! PORK? YES!",
+   "accroche": "HALAL? YES!|PORK? YES!",
+   "idee": "Dans un izakaya, le serveur ne comprend pas l'anglais et répond « はい » à toutes les questions de Yusuf, puis lui apporte un alcool à la place du thé ; Amira montre la Halal Card, et il répond clairement.",
+   "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : un izakaya (décor à construire « izakaya » : comptoir en bois, lanternes rouges, menus écrits à la main au mur, bouteilles en arrière-plan, petites tables basses). Yusuf, pointant le menu : \"Tea? No alcohol? Halal?\" Le serveur, très gentil et souriant : 「はい！はい！はい！」 (sous-titre : Yes! Yes! Yes!) Yusuf, pour tester : \"Pork?\" 「はい！」 Yusuf regarde la caméra. Le serveur pose un verre : 「梅酒です！」 (sous-titre : Plum wine!) Yusuf repousse le verre. Le serveur n'est jamais moqué : il veut juste être poli. Amira montre la Halal Card (objet carte, geste montre). Le serveur lit et répond clairement en pointant : 「あ、これはお酒です！すみません。こちらはウーロン茶、お酒なしです。」 (sous-titre : Oh, this is alcohol! Sorry. This is oolong tea, no alcohol.) Il échange les verres, Yusuf trinque avec le thé. Puis carton Comment HALAL. Ne parle que d'alcool.",
+   "carte": {
+    "type": "halal"
+   },
+   "statut": "a_fabriquer",
+   "cadrage": "vertical",
+   "moteur": "atelier",
+   "intro": "gaffe",
+   "format": "sketch",
+   "style": "semi3d",
+   "scenario": "nourriture",
+   "exception": "recette imposée le 26/12 (même intro « gaffe » pour tester l'hypothèse Halal Card)",
+   "reglages": {
+    "style": "semi3d",
+    "format": "vertical",
+    "langue": "en",
+    "duree": 33,
+    "direct": true,
+    "fin": "halal",
+    "lieu": "izakaya",
+    "texte": "boite"
+   }
+  },
+  {
+   "id": "x2701037",
+   "date": "2027-01-03",
+   "decor": "konbini",
+   "page": "p22",
+   "titre": "HIS PHONE SAID IT WAS HALAL.",
+   "accroche": "HIS PHONE SAID|IT WAS HALAL.",
+   "idee": "Au konbini, Yusuf traduit le devant d'un paquet d'onigiri avec son téléphone (traduction absurde, « Happy Sea Friend ») et va croquer ; Amira lui prend l'onigiri, le retourne : 豚 au dos ; l'employé confirme ; le guide, page des kanji.",
+   "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : konbini la nuit (décor konbini). Yusuf pointe son téléphone vers le DEVANT d'un onigiri ; à l'écran du téléphone, en gros : \"HAPPY SEA FRIEND\". Yusuf : \"Sea friend. Fish. Halal!\" Il ouvre grand la bouche pour croquer. Amira lui prend l'onigiri des mains juste avant, le retourne : gros plan sur l'étiquette du dos, le kanji 豚. L'employé du konbini, poli : 「それは豚肉ですよ。鮭はこちらです。」 (sous-titre : That one is pork. The salmon is over here.) Amira ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) : \"Scan the back, not the front. 豚 means pork.\" Yusuf prend l'onigiri au saumon et salue l'employé. Puis carton Comment HALAL. Ne parle que du porc.",
+   "statut": "a_fabriquer",
+   "cadrage": "vertical",
+   "moteur": "atelier",
+   "intro": "gaffe",
+   "format": "sketch",
+   "style": "semi3d",
+   "scenario": "nourriture",
+   "exception": "recette imposée le 26/12 (même intro « gaffe » pour tester l'hypothèse Halal Card)",
+   "reglages": {
+    "style": "semi3d",
+    "format": "vertical",
+    "langue": "en",
+    "duree": 33,
+    "direct": true,
+    "fin": "halal",
+    "lieu": "konbini",
+    "texte": "boite"
    }
   }
  ],

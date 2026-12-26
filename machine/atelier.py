@@ -27,6 +27,9 @@ def finir():
     s = json.loads(SEM.read_text())
     for v in s['videos']:
         if v.get('statut') == 'en_fabrication' and (ROOT / f"out/{v['id']}.mp4").exists():
+            if v.get('page') and not v.get('incruste'):          # vraie page du guide ou vraie Halal Card avant la fin
+                r = subprocess.run([sys.executable, str(ROOT / 'machine/incruster.py'), v['id'], v['page']])
+                v['incruste'] = r.returncode == 0
             SEM.write_text(json.dumps(s, ensure_ascii=False, indent=1))
             subprocess.run([sys.executable, str(ROOT / 'machine/apres.py'), v['id']], check=False)
             s = json.loads(SEM.read_text())

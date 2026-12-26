@@ -17,6 +17,7 @@ def catalogue():
     return {"decors": decors, "styles": styles, "cadrages": cadrages}
 
 INTROS = {
+    "gaffe": "la gaffe de Yusuf se voit dès la 1re image, titre par-dessus, compris sans le son (recette du 26/12)",
     "faux_depart": "Yusuf, sûr de lui, annonce que c'est facile, et ça rate dès la 2e seconde",
     "question_camera": "Amira regarde la caméra et pose une question directe au spectateur",
     "fin_dabord": "on montre d'abord la fin (le moment drôle ou réussi), puis « 30 secondes plus tôt… »",
@@ -41,17 +42,18 @@ def historique():
 def refus(v, avant):
     """Raisons de refuser la vidéo v, au vu des vidéos publiées ou prévues juste avant (liste du plus ancien au plus récent)."""
     r = []
+    if v.get('decor') == 'shotengai': return ["shotengai mis de côté (décision du 25/12)"]
+    if v.get('exception'): return []                   # recette imposée par Abdelmadjid : on ne bloque que le shotengai
     for champ, n in FENETRE.items():
         recents = [x.get(champ) for x in avant[-n:]]
         if v.get(champ) and v.get(champ) in recents:
             r.append(f"{champ} « {v[champ]} » déjà dans les {n} dernières vidéos")
-    if v.get('decor') == 'shotengai': r.append("shotengai mis de côté (décision du 25/12)")
     return r
 
 def verifier(sem=None):
     h = [x for x in historique()['videos'] if x.get('publie')]
     sem = sem or json.loads((ROOT / 'machine/semaine.json').read_text())
-    suite = sorted([v for v in sem['videos'] if v.get('statut') not in ('refuse', 'annule')], key=lambda v: v['date'])
+    suite = sorted([v for v in sem['videos'] if v.get('statut') not in ('refuse', 'annule', 'remplace', 'refuse_regle')], key=lambda v: v['date'])
     avant, ok = list(h), True
     for v in suite:
         r = refus(v, avant)

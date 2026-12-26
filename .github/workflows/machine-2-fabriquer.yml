@@ -21,6 +21,7 @@ jobs:
         run: |
           git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
           grep -q '"en_fabrication"' machine/semaine.json && { which ffmpeg >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg; }; } || true
+          pip install -q numpy pillow
           python machine/atelier.py finir
           python machine/atelier.py lancer
           git add machine; git commit -m "Machine : atelier" || true; git pull --rebase -q; git push

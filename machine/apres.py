@@ -43,6 +43,7 @@ def legende(ep, v):
         "📩 Send this to the friend you're going to Tokyo with.\n"
         "💬 Comment HALAL and I'll DM you the free Halal Card.\n"
         "➕ Follow to travel Tokyo with us, one day at a time.\n"
+        "Aucune mention du site ni de « link in bio » (règle du 26/12 : fin « Comment HALAL » seulement). "
         "puis 6 à 8 hashtags (#halaltokyo #muslimtravel #tokyotravel …). Jamais de prix ni de code promo. "
         "Titre YouTube ≤ 90 caractères avec #shorts ; titre TikTok ≤ 90 caractères. "
         "Réponds UNIQUEMENT en JSON : {\"instagram\":\"...\",\"youtube_titre\":\"...\",\"tiktok_titre\":\"...\"}",
@@ -57,9 +58,10 @@ def main(eid):
     epf = ROOT / f'episodes/{eid}.json'
     if epf.exists(): ep = json.loads(epf.read_text())
     else:                                              # vidéo de l'Atelier : on lit le film rangé dans out/
-        o = json.loads((ROOT / f'out/{eid}.json').read_text())
-        ep = {"cover": [o.get('titre', '')], "day": None, "script": [[q, t, tr] for q, t, tr in (o.get('script') or [])],
-              "card_jp": None, "card_en": None}
+        fp = ROOT / f'projets/{eid}/film.json'
+        o = json.loads((fp if fp.exists() else ROOT / f'out/{eid}.json').read_text())
+        lignes = [[p.get('qui'), p.get('texte'), (p.get('trad') or {}).get('en', '')] for c in o.get('scenes') or [] for p in c.get('plans') or [] if p.get('texte')]
+        ep = {"cover": [v.get('titre') or o.get('titre', '')], "day": None, "script": lignes, "card_jp": None, "card_en": None}
     mp4 = str(ROOT / f'out/{eid}.mp4')
     c = controle(mp4, ep)
     leg = legende(ep, v)

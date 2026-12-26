@@ -249,24 +249,6 @@
     "commentaires": 3,
     "releve": "2026-12-25 (Buffer)"
    }
-  },
-  {
-   "id": "w2612292",
-   "date": "2026-12-29",
-   "titre": "3 PLACES TO PRAY",
-   "decor": "mosquee",
-   "intro": "question_camera",
-   "format": "liste",
-   "style": "semi3d",
-   "scenario": "priere",
-   "cadrage": "vertical",
-   "publie": true,
-   "buffer": {
-    "instagram": "6b2effa03b7750b7eac105e6",
-    "tiktok": "6b2effa13b7750b7eac105f9",
-    "youtube": "6b2effa1b240e18b87b58aa3"
-   },
-   "mesures": {}
   }
  ]
 }
