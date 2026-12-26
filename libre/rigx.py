@@ -136,7 +136,7 @@ def pose(svg, p, kind, e, up=0, head=0, armL=(8, 0), armR=(-8, 0), holdL='', hol
     svg = svg.replace('<g id="FACE"></g>', face('a' if kind == 'a' else ('y' if kind == 'y' else 'g'), e, browc, 0.0 if feat else turn))
     return svg
 def ik(sh, tgt, L1=48, L2=54, prefer_low=True):
-    """2-bone IK in the rig box. Returns (shoulder_rot, elbow_rot) in SVG degrees; picks the elbow that hangs lower."""
+    """2-bone IK in the rig box. Returns (shoulder_rot, elbow_rot) in SVG degrees; elbow always bends outward (human joint), lower one on a tie."""
     dx, dy = tgt[0] - sh[0], tgt[1] - sh[1]; d = min(math.hypot(dx, dy), L1 + L2 - .01); d = max(d, abs(L1 - L2) + .01)
     phi = math.degrees(math.atan2(-dx, dy))
     a = math.degrees(math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)))
@@ -146,8 +146,13 @@ def ik(sh, tgt, L1=48, L2=54, prefer_low=True):
         ex = sh[0] - L1 * math.sin(math.radians(t1)); ey = sh[1] + L1 * math.cos(math.radians(t1))
         # forearm direction to target
         t12 = math.degrees(math.atan2(-(sh[0] + dx - ex), (sh[1] + dy - ey)))
-        cand = (ey, t1, t12 - t1)
-        if best is None or (cand[0] > best[0]) == prefer_low: best = cand
+        cand = (ey, t1, t12 - t1, ex)
+        if best is None: best = cand; continue
+        # coude humain : toujours vers l'extérieur du corps (jamais plié vers le ventre) ; à égalité, le plus bas
+        side = 1 if sh[0] >= 100 else -1
+        if abs(cand[3] - best[3]) > 4:
+            if side * cand[3] > side * best[3]: best = cand
+        elif (cand[0] > best[0]) == prefer_low: best = cand
     return best[1], best[2]
 def arm_to(kind, side, world_target, X, Y, S, up=0):
     """Target given in screen coords for a character whose feet-centre is at (X,Y) scale S (rig units 200x400, feet at y=388)."""

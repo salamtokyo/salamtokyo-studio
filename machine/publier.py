@@ -49,7 +49,7 @@ def main(eid, decision):
     if not KEY:
         sys.exit("::error::Ajoute le secret BUFFER_API_KEY (Settings → Secrets and variables → Actions)")
     leg = json.loads((ROOT / f'machine/legendes/{eid}.json').read_text())
-    tz = ZoneInfo(CFG['fuseau']); h, m = map(int, CFG['heure_publication'].split(':'))
+    tz = ZoneInfo(CFG['fuseau']); h, m = map(int, (v.get('heure') or CFG['heure_publication']).split(':'))   # 12:30 ou 19:00 (2 vidéos par jour depuis le 27/12)
     when = dt.datetime.combine(dt.date.fromisoformat(v['date']), dt.time(h, m), tz)
     now = dt.datetime.now(tz)
     if when < now + dt.timedelta(minutes=30):  # date passée : le prochain 19 h libre
