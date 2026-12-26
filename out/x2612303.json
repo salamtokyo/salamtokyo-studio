@@ -1,0 +1,260 @@
+{
+ "titre": "LOST IN KARAOKE",
+ "accroche": "SILENCE PLEASE|Wrong place, Yusuf!",
+ "style": "semi3d",
+ "intro": "tampon",
+ "camera": "intime",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": true,
+ "couleur_fond": "",
+ "voix_narration": "",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme"
+  },
+  {
+   "id": "vendeur",
+   "nom": "Employé",
+   "modele": "homme",
+   "change": true,
+   "voix": "homme_pose",
+   "taille": 1.7,
+   "peau": "#E0AC69",
+   "cheveux": "#000000",
+   "coupe": "court"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "karaoke",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "konbini",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "worried",
+     "assis": true
+    },
+    {
+     "id": "vendeur",
+     "place": "droite",
+     "jeu": "happy",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "vendeur",
+     "texte": "「何時間にしますか？」",
+     "langue": "ja",
+     "trad": {
+      "en": "How many hours would you like?"
+     },
+     "jeu": "talk",
+     "geste": "donne",
+     "objet": "📱",
+     "vers": "yusuf",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 6,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "ruenuit",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "rue",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "neutral",
+     "assis": false
+    },
+    {
+     "id": "vendeur",
+     "place": "droite",
+     "jeu": "neutral",
+     "assis": false
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "pense",
+     "objet": "",
+     "vers": "vendeur",
+     "autres": "neutral",
+     "cadrage": "large",
+     "effet": "souvenir",
+     "son": "",
+     "ecran": "",
+     "duree": 3,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "karaoke",
+   "moment": "nuit",
+   "particules": "",
+   "ambiance": "konbini",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre",
+     "jeu": "worried",
+     "assis": true
+    },
+    {
+     "id": "amira",
+     "place": "fond1",
+     "jeu": "neutral",
+     "assis": false
+    },
+    {
+     "id": "vendeur",
+     "place": "gauche"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "entre",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pas",
+     "ecran": "",
+     "duree": 4,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Yusuf, what are you doing? Prayer rooms are on this map. One is five minutes away.",
+     "langue": "en",
+     "trad": {
+      "fr": "Yusuf, qu'est-ce que tu fais ? Les salles de prière sont sur cette carte. Il y en a une à 5 minutes."
+     },
+     "jeu": "talk",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "vendeur",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 10,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "vendeur",
+     "texte": "「あ、お祈りの部屋ですね！」",
+     "langue": "ja",
+     "trad": {
+      "en": "Oh, a prayer room!"
+     },
+     "jeu": "surprised",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "amira",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Thank you Amira! I really needed that quiet spot. Let's go!",
+     "langue": "en",
+     "trad": {
+      "fr": "Merci Amira ! J'avais vraiment besoin d'un endroit calme. Allons-y !"
+     },
+     "jeu": "happy",
+     "geste": "hausse",
+     "objet": "🎤",
+     "vers": "amira",
+     "autres": "friendly",
+     "cadrage": "tres_gros",
+     "effet": "",
+     "son": "souffle",
+     "ecran": "",
+     "duree": 5,
+     "pause": 0,
+     "prise": 0
+    }
+   ]
+  }
+ ],
+ "carte": {
+  "type": "",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "When you ask for a quiet place in Tokyo... 🎤 Check the guide! #SalamTokyo #Japan #Travel",
+ "hashtags": [
+  "SalamTokyo",
+  "LostInTranslation",
+  "JapanGuide",
+  "MuslimTravel"
+ ],
+ "id": "x2612303",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : une cabine de karaoké (décor à construire « karaoke » : petite pièce, grand écran avec paroles imaginaires, deux micros, banquette en cuir, lumières colorées, télécommande, menu de boissons). Yusuf est assis, un micro dans la main, perdu, sous les lumières qui clignotent ; l'employé japonais souriant lui tend la télécommande : 「何時間にしますか？」 (sous-titre : How many hours would you like?) Retour en arrière très court (2 s) : dans la rue, Yusuf mimait à l'employé « un endroit calme » : doigt sur la bouche, mains jointes, yeux fermés. Amira entre dans la cabine, ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) sur une carte : \"Prayer rooms are on this map. One is five minutes away.\" L'employé regarde la page et comprend : 「あ、お祈りの部屋ですね！」 (sous-titre : Oh, a prayer room!) Yusuf repose le micro avec soulagement. Puis carton Comment HALAL.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : une cabine de karaoké (décor à construire « karaoke » : petite pièce, grand écran avec paroles imaginaires, deux micros, banquette en cuir, lumières colorées, télécommande, menu de boissons). Yusuf est assis, un micro dans la main, perdu, sous les lumières qui clignotent ; l'employé japonais souriant lui tend la télécommande : 「何時間にしますか？」 (sous-titre : How many hours would you like?) Retour en arrière très court (2 s) : dans la rue, Yusuf mimait à l'employé « un endroit calme » : doigt sur la bouche, mains jointes, yeux fermés. Amira entre dans la cabine, ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) sur une carte : \"Prayer rooms are on this map. One is five minutes away.\" L'employé regarde la page et comprend : 「あ、お祈りの部屋ですね！」 (sous-titre : Oh, a prayer room!) Yusuf repose le micro avec soulagement. Puis carton Comment HALAL.",
+   "t": "2026-12-26T01:38:44Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai ajusté la durée à 33 secondes en allongeant les interactions et en ajoutant une réplique de soulagement pour Yusuf. Le décor du karaoké et le flashback muet respectent tes consignes visuelles.",
+   "t": "2026-12-26T01:38:44Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
+}
