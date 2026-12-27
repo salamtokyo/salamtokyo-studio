@@ -353,6 +353,24 @@
      "son": "ding",
      "ecran": "-10% · salamtokyo.com",
      "duree": 4.0,
+     "pause": 0.4,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "See you in Japan!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "salue",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 2.4,
      "pause": 0.8,
      "prise": 0
     }
