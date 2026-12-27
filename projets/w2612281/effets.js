@@ -22,6 +22,6 @@ function fleche(g, W, H, t, a) {
 }
 function rond(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 export default ({g,t,W,H,scene,plan,u}) => {
-  if (plan >= 9 && plan <= 12) page(g, W, H, plan === 9 ? E((u - 3.2) / 0.35) : plan === 12 ? 1 - E((u - 2.6) / 0.35) : 1, 'SALAM TOKYO GUIDE · PAGE 45');
-  if (plan === 15) fleche(g, W, H, t, E(u / 0.3));
+  if (plan >= 10 && plan <= 13) page(g, W, H, plan === 10 ? E((u - 3.2) / 0.35) : plan === 13 ? 1 - E((u - 2.6) / 0.35) : 1, 'SALAM TOKYO GUIDE · PAGE 45');
+  if (plan === 21) fleche(g, W, H, t, E(u / 0.3));
 };

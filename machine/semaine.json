@@ -244,7 +244,7 @@
    "accroche": "SUMIMASEN x12",
    "idee": "POV : Yusuf a appris un seul mot japonais, « sumimasen », et l'utilise pour tout dans une rue de Tokyo la nuit ; Amira explique ses 3 sens.",
    "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (chiffre-choc) : 1re seconde, en très gros : \"1 WORD. 3 MEANINGS.\" puis \"POV: you only learned one Japanese word.\" Décor : rue de Tokyo la nuit, néons (décor ruenuit). Format POV : Yusuf parle face caméra entre chaque mini-scène. Yusuf bouscule quelqu'un : 「すみません！」 (sous-titre : Sorry!). Yusuf appelle un serveur depuis une terrasse : 「すみません！」 (sous-titre : Excuse me!). On lui tient la porte : 「すみません！」 (sous-titre : Thank you!). Une passante japonaise sourit : 「日本語、上手ですね！」 (sous-titre : Your Japanese is good!) Yusuf, fier : \"I know ONE word.\" Amira : \"Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.\" Amira : \"Five phrases and you'll get smiles everywhere. They're in the guide. Get yours at salamtokyo.com!\" Humour gentil, jamais sur les Japonais ni leur accent.",
-   "statut": "a_valider",
+   "statut": "en_rendu",
    "cadrage": "vertical",
    "moteur": "atelier",
    "reglages": {
@@ -263,14 +263,14 @@
     "note": "Contrôle fait par Claude image par image (Gemini indisponible) : page 45, flèche Comment HALAL, Halal Card, fin."
    },
    "refus": "26/12 : remplacée par la semaine « gaffe dès la 1re seconde » (consigne d'Abdelmadjid)",
-   "heure": "12:30",
+   "heure": "14:00",
    "offre": "guide",
    "page": null,
    "incruste": true,
    "outro_faite": true,
    "lance_le": "2026-12-26",
    "concept_ok": true,
-   "note": "Voix de secours à la 1re fabrication (quota Gemini du jour épuisé) : voix effacées, refabrication à 9 h 03."
+   "note": "Version 2 demandée le 27/12 12 h 24 : Yusuf pose son plan au début, petites conversations avec Amira, il applique arigatō avec un vendeur de konbini."
   },
   {
    "id": "w2701026",
