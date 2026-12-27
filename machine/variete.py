@@ -55,7 +55,7 @@ def refus(v, avant):
 def verifier(sem=None):
     h = [x for x in historique()['videos'] if x.get('publie')]
     sem = sem or json.loads((ROOT / 'machine/semaine.json').read_text())
-    suite = sorted([v for v in sem['videos'] if v.get('statut') not in ('refuse', 'annule', 'remplace', 'refuse_regle')], key=lambda v: v['date'])
+    suite = sorted([v for v in sem['videos'] if v.get('statut') not in ('refuse', 'annule', 'remplace', 'refuse_regle')], key=lambda v: v.get('date') or '9999')
     avant, ok = list(h), True
     for v in suite:
         r = refus(v, avant)

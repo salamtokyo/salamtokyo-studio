@@ -1,7 +1,7 @@
 {
- "titre": "The Power of Sumimasen",
- "accroche": "1 WORD. 3 MEANINGS.|POV: you only learned one Japanese word.",
- "style": "anime",
+ "titre": "HE ONLY KNOWS ONE JAPANESE WORD.",
+ "accroche": "SUMIMASEN x12|",
+ "style": "semi3d",
  "format": "vertical",
  "style_texte": "boite",
  "sous_titres": [
@@ -15,133 +15,107 @@
    "id": "yusuf",
    "nom": "Yusuf",
    "modele": "yusuf",
-   "change": true,
-   "voix": "jeune_homme",
-   "taille": 1.75,
-   "haut": "#228B22"
+   "voix": "jeune_homme"
   },
   {
    "id": "amira",
    "nom": "Amira",
    "modele": "amira",
-   "change": true,
-   "voix": "jeune_femme",
-   "taille": 1.62,
-   "hijab": "#FF69B4"
+   "voix": "jeune_femme"
   },
   {
    "id": "sarariman",
-   "nom": "Salaryman",
-   "modele": "homme",
+   "nom": "Office worker",
+   "modele": "humain",
+   "change": true,
    "voix": "grave",
-   "taille": 1.7
+   "taille": 1.74,
+   "peau": "#E3B38C",
+   "cheveux": "#1C1C1C",
+   "coupe": "cote",
+   "haut": "#2E3440",
+   "interieur": "#FFFFFF",
+   "bas": "#2E3440",
+   "cravate": "#3A5A8C"
   },
   {
-   "id": "waiter",
-   "nom": "Waiter",
-   "modele": "vendeur",
-   "voix": "homme_energique",
-   "taille": 1.72
-  },
-  {
-   "id": "passerby",
-   "nom": "Japanese Woman",
+   "id": "passante",
+   "nom": "Passer-by",
    "modele": "femme",
    "voix": "douce",
    "taille": 1.6
+  },
+  {
+   "id": "gardien",
+   "nom": "Guard",
+   "modele": "humain",
+   "change": true,
+   "voix": "homme_pose",
+   "taille": 1.7,
+   "peau": "#D9A47A",
+   "cheveux": "#3B3B3B",
+   "coupe": "court",
+   "haut": "#2B4C7E",
+   "interieur": "#DDE6F2",
+   "bas": "#1E2A40",
+   "couvre": "casquette",
+   "couvre_couleur": "#1E2A40",
+   "lunettes": true
   }
  ],
  "scenes": [
   {
    "lieu": "ruenuit",
    "moment": "nuit",
-   "particules": "",
-   "ambiance": "rue",
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "centre",
-     "jeu": "smug",
-     "assis": false
-    }
-   ],
-   "plans": [
-    {
-     "qui": "",
-     "texte": "",
-     "langue": "en",
-     "trad": {},
-     "jeu": "neutral",
-     "geste": "",
-     "objet": "",
-     "vers": "",
-     "autres": "",
-     "cadrage": "large",
-     "effet": "",
-     "son": "",
-     "ecran": "1 WORD. 3 MEANINGS.",
-     "duree": 1.5,
-     "pause": 0,
-     "prise": 0
-    },
-    {
-     "qui": "",
-     "texte": "",
-     "langue": "en",
-     "trad": {},
-     "jeu": "neutral",
-     "geste": "",
-     "objet": "",
-     "vers": "",
-     "autres": "",
-     "cadrage": "large",
-     "effet": "",
-     "son": "",
-     "ecran": "POV: you only learned one Japanese word.",
-     "duree": 2,
-     "pause": 0,
-     "prise": 0
-    }
-   ]
-  },
-  {
-   "lieu": "ruenuit",
-   "moment": "nuit",
-   "particules": "",
-   "ambiance": "rue",
-   "acteurs": [
-    {
-     "id": "yusuf",
-     "place": "droite",
-     "jeu": "worried",
-     "assis": false
+     "place": "centre"
     },
     {
      "id": "sarariman",
-     "place": "gauche",
-     "jeu": "surprised",
-     "assis": false
+     "place": "droite"
     }
    ],
    "plans": [
     {
      "qui": "yusuf",
-     "texte": "「すみません！」",
+     "texte": "すみません！",
      "langue": "ja",
      "trad": {
       "en": "Sorry!"
      },
-     "jeu": "worried",
+     "jeu": "surprised",
      "geste": "salue_bas",
      "objet": "",
      "vers": "sarariman",
      "autres": "surprised",
      "cadrage": "moyen",
      "effet": "secousse",
-     "son": "pas",
+     "son": "boum",
+     "ecran": "SUMIMASEN x1",
+     "duree": 3.0,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "sarariman",
+     "texte": "あ、大丈夫ですよ。",
+     "langue": "ja",
+     "trad": {
+      "en": "Oh, it's okay."
+     },
+     "jeu": "friendly",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
      "ecran": "",
-     "duree": 2.5,
-     "pause": 0.5,
+     "duree": 3.0,
+     "pause": 0.45,
      "prise": 0
     }
    ]
@@ -149,278 +123,354 @@
   {
    "lieu": "ruenuit",
    "moment": "nuit",
-   "particules": "",
-   "ambiance": "rue",
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "centre",
-     "jeu": "smug",
-     "assis": false
+     "place": "centre"
+    },
+    {
+     "id": "passante",
+     "place": "droite"
     }
    ],
    "plans": [
     {
+     "qui": "passante",
+     "texte": "これ、落としましたよ。",
+     "langue": "ja",
+     "trad": {
+      "en": "You dropped this."
+     },
+     "jeu": "friendly",
+     "geste": "donne",
+     "objet": "📱",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 3.0,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
      "qui": "yusuf",
-     "texte": "",
-     "langue": "en",
-     "trad": {},
-     "jeu": "smug",
-     "geste": "parle",
+     "texte": "すみません！",
+     "langue": "ja",
+     "trad": {
+      "en": "(He means: thank you!)"
+     },
+     "jeu": "happy",
+     "geste": "salue_bas",
      "objet": "",
-     "vers": "",
-     "autres": "",
-     "cadrage": "gros",
+     "vers": "passante",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "SUMIMASEN x5",
+     "duree": 3.0,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "passante",
+     "texte": "いえいえ、どういたしまして。",
+     "langue": "ja",
+     "trad": {
+      "en": "Oh, you're welcome."
+     },
+     "jeu": "happy",
+     "geste": "salue",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 1.5,
-     "pause": 0,
+     "duree": 3.0,
+     "pause": 0.45,
      "prise": 0
     }
    ]
   },
   {
-   "lieu": "terrasse",
+   "lieu": "ruenuit",
    "moment": "nuit",
-   "particules": "",
-   "ambiance": "rue",
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "gauche",
-     "jeu": "happy",
-     "assis": true
+     "place": "centre"
     },
     {
-     "id": "waiter",
-     "place": "fond1",
-     "jeu": "neutral",
-     "assis": false
+     "id": "gardien",
+     "place": "droite"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "gardien",
+     "texte": "こんばんは！",
+     "langue": "ja",
+     "trad": {
+      "en": "Good evening!"
+     },
+     "jeu": "friendly",
+     "geste": "salue",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.0,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "すみません！",
+     "langue": "ja",
+     "trad": {
+      "en": "(He means: hello!)"
+     },
+     "jeu": "grin",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "gardien",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "SUMIMASEN x9",
+     "duree": 3.0,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "gardien",
+     "texte": "え…？あ、はい…",
+     "langue": "ja",
+     "trad": {
+      "en": "Uh…? Oh, okay…"
+     },
+     "jeu": "surprised",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.0,
+     "pause": 0.45,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "ruenuit",
+   "moment": "nuit",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "centre"
+    },
+    {
+     "id": "amira",
+     "place": "droite"
     }
    ],
    "plans": [
     {
      "qui": "yusuf",
-     "texte": "「すみません！」",
-     "langue": "ja",
-     "trad": {
-      "en": "Excuse me!"
-     },
-     "jeu": "happy",
-     "geste": "pointe",
+     "texte": "Twelve sumimasen tonight. I’m basically fluent.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "victoire",
      "objet": "",
-     "vers": "waiter",
+     "vers": "amira",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "SUMIMASEN x12",
+     "duree": 3.6,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "You said sorry to everyone. Even for hello and thank you! Look.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "laugh",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "yusuf",
      "autres": "surprised",
      "cadrage": "moyen",
      "effet": "",
      "son": "ding",
      "ecran": "",
-     "duree": 3,
-     "pause": 0.5,
-     "prise": 0
-    }
-   ]
-  },
-  {
-   "lieu": "ruenuit",
-   "moment": "nuit",
-   "particules": "",
-   "ambiance": "rue",
-   "acteurs": [
-    {
-     "id": "yusuf",
-     "place": "centre",
-     "jeu": "grin",
-     "assis": false
-    }
-   ],
-   "plans": [
-    {
-     "qui": "yusuf",
-     "texte": "",
-     "langue": "en",
-     "trad": {},
-     "jeu": "grin",
-     "geste": "parle",
-     "objet": "",
-     "vers": "",
-     "autres": "",
-     "cadrage": "gros",
-     "effet": "",
-     "son": "",
-     "ecran": "",
-     "duree": 1.5,
-     "pause": 0,
-     "prise": 0
-    }
-   ]
-  },
-  {
-   "lieu": "konbini",
-   "moment": "nuit",
-   "particules": "",
-   "ambiance": "konbini",
-   "acteurs": [
-    {
-     "id": "yusuf",
-     "place": "centre",
-     "jeu": "delight",
-     "assis": false
-    },
-    {
-     "id": "passerby",
-     "place": "droite",
-     "jeu": "friendly",
-     "assis": false
-    }
-   ],
-   "plans": [
-    {
-     "qui": "yusuf",
-     "texte": "「すみません！」",
-     "langue": "ja",
-     "trad": {
-      "en": "Thank you!"
-     },
-     "jeu": "happy",
-     "geste": "salue",
-     "objet": "",
-     "vers": "passerby",
-     "autres": "friendly",
-     "cadrage": "moyen",
-     "effet": "",
-     "son": "",
-     "ecran": "",
-     "duree": 2.5,
-     "pause": 0.5,
-     "prise": 0
-    },
-    {
-     "qui": "passerby",
-     "texte": "「日本語、上手ですね！」",
-     "langue": "ja",
-     "trad": {
-      "en": "Your Japanese is good!"
-     },
-     "jeu": "happy",
-     "geste": "applaudit",
-     "objet": "",
-     "vers": "yusuf",
-     "autres": "smug",
-     "cadrage": "gros",
-     "effet": "",
-     "son": "",
-     "ecran": "",
-     "duree": 3,
-     "pause": 0,
-     "prise": 0
-    }
-   ]
-  },
-  {
-   "lieu": "ruenuit",
-   "moment": "nuit",
-   "particules": "",
-   "ambiance": "rue",
-   "acteurs": [
-    {
-     "id": "yusuf",
-     "place": "centre",
-     "jeu": "smug",
-     "assis": false
-    },
-    {
-     "id": "amira",
-     "place": "droite",
-     "jeu": "friendly",
-     "assis": false
-    }
-   ],
-   "plans": [
-    {
-     "qui": "yusuf",
-     "texte": "I know ONE word.",
-     "langue": "en",
-     "trad": {},
-     "jeu": "smug",
-     "geste": "victoire",
-     "objet": "",
-     "vers": "",
-     "autres": "skeptic",
-     "cadrage": "gros",
-     "effet": "",
-     "son": "pop",
-     "ecran": "",
-     "duree": 2,
-     "pause": 0.5,
+     "duree": 4.2,
+     "pause": 0.45,
      "prise": 0
     },
     {
      "qui": "amira",
-     "texte": "Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.",
+     "texte": "Sumimasen is excuse me or sorry. Thank you is arigatō gozaimasu. Page 45 of my guide.",
      "langue": "en",
      "trad": {},
      "jeu": "friendly",
-     "geste": "parle",
-     "objet": "",
+     "geste": "montre",
+     "objet": "📖",
      "vers": "yusuf",
      "autres": "surprised",
      "cadrage": "moyen",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 5.5,
-     "pause": 0.5,
+     "duree": 6.0,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Arigatō… gozaimasu?",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "amira",
+     "autres": "delight",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2.6,
+     "pause": 0.45,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "studio",
+   "moment": "",
+   "acteurs": [
+    {
+     "id": "amira",
+     "place": "centre"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "Survival Japanese, page 45 of my guide. Get yours at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 5.0,
+     "pause": 0.45,
      "prise": 0
     },
     {
      "qui": "amira",
-     "texte": "Five phrases and you'll get smiles everywhere. They're in the guide.",
+     "texte": "Want the guide? Comment HALAL below!",
      "langue": "en",
      "trad": {},
      "jeu": "happy",
-     "geste": "montre",
-     "objet": "📖",
+     "geste": "pointe",
+     "objet": "",
      "vers": "",
-     "autres": "happy",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 3.2,
+     "pause": 0.4,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "I'll send you the free Halal Card.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "montre",
+     "objet": "carte",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 3.0,
+     "pause": 0.4,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Show it to the staff, for pork or alcohol.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "parle",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
      "cadrage": "gros",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 4.5,
-     "pause": 0.5,
+     "duree": 3.2,
+     "pause": 0.4,
      "prise": 0
     },
     {
      "qui": "amira",
-     "texte": "Get yours at salamtokyo.com!",
+     "texte": "And you get 10% off the guide at salamtokyo.com!",
      "langue": "en",
      "trad": {},
      "jeu": "delight",
      "geste": "victoire",
      "objet": "",
      "vers": "",
-     "autres": "happy",
+     "autres": "neutral",
      "cadrage": "moyen",
      "effet": "",
-     "son": "",
-     "ecran": "",
-     "duree": 3.5,
-     "pause": 0,
+     "son": "ding",
+     "ecran": "-10% · salamtokyo.com",
+     "duree": 4.0,
+     "pause": 0.8,
      "prise": 0
     }
    ]
   }
  ],
  "carte": {
-  "type": "",
+  "type": "halal",
   "jp": [],
   "jp2": [],
   "en": "",
   "en2": ""
  },
- "fin": "halal",
+ "fin": "",
  "legende": "One word to rule them all in Tokyo! 🇯🇵 Learn how to use 'Sumimasen' like a pro.",
  "hashtags": [
   "salamtokyo",
@@ -445,5 +495,6 @@
   }
  ],
  "ecrit_par": "gemini-3-flash-preview",
- "a_construire": []
+ "a_construire": [],
+ "intro": "tampon"
 }

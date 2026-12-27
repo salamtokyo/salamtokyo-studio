@@ -75,7 +75,7 @@ def choisir(n, debut, dec):
     options = {'decor': [d for d in cat['decors'] if d != 'shotengai'], 'intro': [i for i in variete.INTROS if i not in ('ami_type', 'day_x', 'passant_japonais')],
                'format': list(variete.FORMATS), 'style': list(cat['styles']), 'scenario': variete.SCENARIOS}
     h = [x for x in variete.historique()['videos'] if x.get('publie')]
-    s = json.loads(SEM.read_text()); prevues = sorted([v for v in s['videos'] if v.get('statut') not in ('refuse', 'annule', 'refuse_regle')], key=lambda v: v['date'])
+    s = json.loads(SEM.read_text()); prevues = sorted([v for v in s['videos'] if v.get('statut') not in ('refuse', 'annule', 'refuse_regle')], key=lambda v: v.get('date') or '9999')
     avant = h + prevues; plan = []
     for k in range(n):
         v = dict(date=(debut + dt.timedelta(days=k)).isoformat())
@@ -121,7 +121,7 @@ def main():
     h = mesurer(); dec = decisions(h); tableau(dec)
     lecons = (ROOT / 'machine/lecons.md').read_text() if (ROOT / 'machine/lecons.md').exists() else ''
     s = json.loads(SEM.read_text())
-    dernier = max([dt.date.fromisoformat(v['date']) for v in s['videos'] if v.get('statut') not in ('refuse', 'annule', 'refuse_regle')] + [dt.date.today()])
+    dernier = max([dt.date.fromisoformat(v['date']) for v in s['videos'] if v.get('date') and v.get('statut') not in ('refuse', 'annule', 'refuse_regle')] + [dt.date.today()])
     debut = max(dernier + dt.timedelta(days=1), dt.date.today())
     # lundi : 7 vidéos ; les autres jours : on comble seulement les jours vides jusqu'au dimanche (jamais de jour sans vidéo)
     n = CFG['videos_par_semaine'] if dt.date.today().weekday() == 0 else max(0, 6 - debut.weekday() + 1) if debut.weekday() <= 6 and (debut - dt.date.today()).days < 7 else 0
