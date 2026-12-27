@@ -294,7 +294,7 @@
    "plans": [
     {
      "qui": "yusuf",
-     "texte": "Twelve sumimasen tonight. I’m basically fluent.",
+     "texte": "",
      "langue": "en",
      "trad": {},
      "jeu": "smug",
@@ -304,9 +304,9 @@
      "autres": "skeptic",
      "cadrage": "moyen",
      "effet": "",
-     "son": "",
+     "son": "pop",
      "ecran": "SUMIMASEN x12",
-     "duree": 3.6,
+     "duree": 2.2,
      "pause": 0.45,
      "prise": 0
     },
@@ -330,7 +330,7 @@
     },
     {
      "qui": "amira",
-     "texte": "Sumimasen is excuse me or sorry. Thank you is arigatō gozaimasu. Page 45 of my guide.",
+     "texte": "That word only means excuse me, or sorry.",
      "langue": "en",
      "trad": {},
      "jeu": "friendly",
@@ -342,15 +342,55 @@
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 6.0,
+     "duree": 3.4,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "ありがとうございます。",
+     "langue": "ja",
+     "trad": {
+      "en": "Thank you is arigatō gozaimasu."
+     },
+     "jeu": "friendly",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.0,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "It’s all on page 45 of my guide.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.0,
      "pause": 0.45,
      "prise": 0
     },
     {
      "qui": "yusuf",
-     "texte": "Arigatō… gozaimasu?",
-     "langue": "en",
-     "trad": {},
+     "texte": "ありがとう…ございます？",
+     "langue": "ja",
+     "trad": {
+      "en": "Arigatō… gozaimasu?"
+     },
      "jeu": "happy",
      "geste": "salue_bas",
      "objet": "",
@@ -506,6 +546,6 @@
  ],
  "ecrit_par": "gemini-3-flash-preview",
  "a_construire": [],
- "intro": "tampon",
+ "intro": "notification",
  "camera": "classique"
 }
