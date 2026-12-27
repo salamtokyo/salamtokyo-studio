@@ -668,7 +668,7 @@
    "accroche": "HE PACKED 20 KG OF FOOD|FOR TOKYO.",
    "idee": "Au comptoir d'enregistrement, la valise de Yusuf pèse le double : elle est pleine de nourriture de chez lui « au cas où » ; Amira ouvre le guide : épiceries halal et adresses à Tokyo.",
    "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) closing : Amira dit face caméra que la solution vient de son guide, puis « Get yours at salamtokyo.com! », puis le carton de la série « Comment HALAL » (fin = halal) ; pas de prix ; tout le texte à l'écran en anglais ; rythme posé, les personnages parlent. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : comptoir d'enregistrement d'un aéroport (décor à construire « aeroport » : comptoir d'enregistrement, balance à bagages avec écran, tapis, panneaux départs). La balance affiche « 46 kg » en rouge ; la valise de Yusuf déborde de paquets de nourriture et de conserves. L'agente japonaise, polie, montre l'écran : 「重量オーバーです…」 (sous-titre : It's over the weight limit…) Yusuf, serrant une boîte de conserve : \"What if there's nothing halal in Tokyo?\" Amira ouvre le livre Salam Tokyo (objet 📖, geste montre) : \"Halal groceries in Okachimachi, Shin-Okubo, even the mosque market. Leave the cans.\" Yusuf retire les paquets un par un ; la balance passe au vert ; l'agente sourit : 「はい、大丈夫です！」 (sous-titre : All good now!) Puis carton Comment HALAL.",
-   "statut": "propose",
+   "statut": "remplace",
    "cadrage": "vertical",
    "moteur": "atelier",
    "intro": "gaffe",
@@ -685,7 +685,26 @@
     "fin": "halal",
     "lieu": "aeroport",
     "texte": "boite"
-   }
+   },
+   "note": "Remplacé par v2612281 (20 KG OF HALAL SAUSAGES), validé le 27/12."
+  },
+  {
+   "id": "v2612281",
+   "date": "2026-12-28",
+   "heure": "19:00",
+   "statut": "en_rendu",
+   "concept_ok": true,
+   "scenario": "preparation",
+   "offre": "guide",
+   "decor": "aeroport",
+   "intro": "polaroid",
+   "titre": "20 KG OF HALAL SAUSAGES.",
+   "accroche": "20 KG OF HALAL SAUSAGES",
+   "page": null,
+   "incruste": true,
+   "outro_faite": true,
+   "lance_le": "2026-12-28",
+   "idee": "À l'aéroport, l'agent de quarantaine confisque les 20 kg de saucisses halal de Yusuf (la viande est interdite à l'entrée au Japon) ; Amira montre la page 24 du guide (restos halal) ; ils mangent au ramen-ya halal."
   }
  ],
  "maj": "2026-12-24T21:50:47Z"
