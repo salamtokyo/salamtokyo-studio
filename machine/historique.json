@@ -268,6 +268,25 @@
     "youtube": "6b2fd7c7b240e18b87fcae7b"
    },
    "mesures": {}
+  },
+  {
+   "id": "x2612303",
+   "date": "2026-12-27",
+   "titre": "HE ASKED FOR A QUIET ROOM TO PRAY.",
+   "decor": "karaoke",
+   "intro": "gaffe",
+   "format": "sketch",
+   "style": "semi3d",
+   "scenario": "priere",
+   "cadrage": "vertical",
+   "offre": "guide",
+   "publie": true,
+   "buffer": {
+    "instagram": "6b30d27737f76de5f0d8190b",
+    "tiktok": "6b30d278eecc05c0d3e2b0fd",
+    "youtube": "6b30d278099bea9d03ee6b73"
+   },
+   "mesures": {}
   }
  ]
 }
