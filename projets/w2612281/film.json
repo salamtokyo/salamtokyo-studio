@@ -482,15 +482,15 @@
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "yusuf"
+     "place": "gauche"
     },
     {
      "id": "amira",
-     "place": "amira"
+     "place": "centre"
     },
     {
      "id": "caissier",
-     "place": "marchand"
+     "place": "droite"
     }
    ],
    "plans": [
@@ -554,7 +554,9 @@
      "pause": 0.45,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "studio",

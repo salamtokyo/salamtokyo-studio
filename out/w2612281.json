@@ -61,6 +61,20 @@
    "couvre": "casquette",
    "couvre_couleur": "#1E2A40",
    "lunettes": true
+  },
+  {
+   "id": "caissier",
+   "nom": "Konbini staff",
+   "modele": "humain",
+   "change": true,
+   "voix": "homme_energique",
+   "taille": 1.69,
+   "peau": "#EDC09A",
+   "cheveux": "#5A3A22",
+   "coupe": "pics",
+   "haut": "#2F7FC1",
+   "interieur": "#FFFFFF",
+   "bas": "#2B2B30"
   }
  ],
  "scenes": [
@@ -78,6 +92,24 @@
     }
    ],
    "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "Okay. One Japanese word for everything. Got it!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "SUMIMASEN",
+     "duree": 3.2,
+     "pause": 0.45,
+     "prise": 0
+    },
     {
      "qui": "yusuf",
      "texte": "すみません！",
@@ -368,7 +400,7 @@
     },
     {
      "qui": "amira",
-     "texte": "It’s all on page 45 of my guide.",
+     "texte": "It's all on page 45 of my guide.",
      "langue": "en",
      "trad": {},
      "jeu": "friendly",
@@ -401,6 +433,124 @@
      "son": "",
      "ecran": "",
      "duree": 2.6,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "See? That's it, you got it!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2.6,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "We should use this guide more often. It's actually useful.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "parle",
+     "objet": "",
+     "vers": "amira",
+     "autres": "smug",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.6,
+     "pause": 0.45,
+     "prise": 0
+    }
+   ],
+   "particules": "",
+   "ambiance": ""
+  },
+  {
+   "lieu": "konbini",
+   "moment": "nuit",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche"
+    },
+    {
+     "id": "amira",
+     "place": "centre"
+    },
+    {
+     "id": "caissier",
+     "place": "droite"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "caissier",
+     "texte": "レシートです。",
+     "langue": "ja",
+     "trad": {
+      "en": "Here's your receipt."
+     },
+     "jeu": "friendly",
+     "geste": "donne",
+     "objet": "🧾",
+     "vers": "yusuf",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 2.6,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "ありがとうございます！",
+     "langue": "ja",
+     "trad": {
+      "en": "Thank you!"
+     },
+     "jeu": "happy",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "caissier",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "ARIGATŌ x1",
+     "duree": 2.8,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "caissier",
+     "texte": "ありがとうございました！またどうぞ！",
+     "langue": "ja",
+     "trad": {
+      "en": "Thank you! Come again!"
+     },
+     "jeu": "happy",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "delight",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.2,
      "pause": 0.45,
      "prise": 0
     }
