@@ -1,8 +1,8 @@
 {
- "titre": "EXPIRED MAPS",
- "accroche": "EXPIRED MAPS|The 58-minute trap",
+ "titre": "1 HOUR ACROSS TOKYO FOR HALAL.",
+ "accroche": "1 HOUR… CLOSED?!|",
  "style": "semi3d",
- "intro": "zoom_eclair",
+ "intro": "tampon",
  "camera": "dynamique",
  "format": "vertical",
  "style_texte": "boite",
@@ -27,46 +27,47 @@
   },
   {
    "id": "japonais",
-   "nom": "Passant",
-   "modele": "homme",
+   "nom": "Passer-by",
+   "modele": "humain",
+   "change": true,
    "voix": "homme_pose",
-   "taille": 1.7,
+   "taille": 1.72,
+   "peau": "#E6B58F",
    "cheveux": "#222222",
    "coupe": "court",
-   "lunettes": true
+   "lunettes": true,
+   "haut": "#5E6B5A",
+   "interieur": "#D9D2C3",
+   "bas": "#2F3440"
   }
  ],
  "scenes": [
   {
    "lieu": "ruenuit",
    "moment": "nuit",
-   "particules": "",
-   "ambiance": "rue",
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "centre",
-     "jeu": "worried",
-     "assis": false
+     "place": "centre"
     }
    ],
    "plans": [
     {
      "qui": "yusuf",
-     "texte": "",
+     "texte": "One hour across Tokyo… for the best halal ramen on this free map!",
      "langue": "en",
      "trad": {},
-     "jeu": "worried",
+     "jeu": "happy",
      "geste": "court",
      "objet": "📱",
      "vers": "",
-     "autres": "",
-     "cadrage": "large",
-     "effet": "secousse",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
      "son": "pas",
-     "ecran": "58 min later…",
-     "duree": 6,
-     "pause": 0,
+     "ecran": "",
+     "duree": 4.2,
+     "pause": 0.4,
      "prise": 0
     }
    ]
@@ -74,39 +75,33 @@
   {
    "lieu": "rideauferme",
    "moment": "nuit",
-   "particules": "",
-   "ambiance": "rue",
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "gauche",
-     "jeu": "surprised",
-     "assis": false
+     "place": "gauche"
     },
     {
      "id": "japonais",
-     "place": "droite",
-     "jeu": "neutral",
-     "assis": false
+     "place": "droite"
     }
    ],
    "plans": [
     {
      "qui": "yusuf",
-     "texte": "",
+     "texte": "No… no, no, no. It’s closed?!",
      "langue": "en",
      "trad": {},
      "jeu": "surprised",
      "geste": "entre",
      "objet": "📱",
      "vers": "",
-     "autres": "",
-     "cadrage": "moyen",
+     "autres": "neutral",
+     "cadrage": "gros",
      "effet": "",
-     "son": "souffle",
+     "son": "",
      "ecran": "",
-     "duree": 4,
-     "pause": 0,
+     "duree": 3.2,
+     "pause": 0.4,
      "prise": 0
     },
     {
@@ -120,7 +115,7 @@
      "geste": "parle",
      "objet": "",
      "vers": "yusuf",
-     "autres": "skeptic",
+     "autres": "worried",
      "cadrage": "moyen",
      "effet": "",
      "son": "",
@@ -131,20 +126,20 @@
     },
     {
      "qui": "yusuf",
-     "texte": "",
+     "texte": "One hour… for a metal shutter.",
      "langue": "en",
      "trad": {},
      "jeu": "worried",
      "geste": "pleure",
      "objet": "",
      "vers": "",
-     "autres": "neutral",
-     "cadrage": "large",
-     "effet": "secousse",
-     "son": "boum",
+     "autres": "worried",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
      "ecran": "",
-     "duree": 3,
-     "pause": 0,
+     "duree": 3.2,
+     "pause": 0.4,
      "prise": 0
     }
    ]
@@ -152,20 +147,14 @@
   {
    "lieu": "rideauferme",
    "moment": "nuit",
-   "particules": "",
-   "ambiance": "rue",
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "gauche",
-     "jeu": "worried",
-     "assis": true
+     "place": "gauche"
     },
     {
      "id": "amira",
-     "place": "centre",
-     "jeu": "neutral",
-     "assis": false
+     "place": "centre"
     }
    ],
    "plans": [
@@ -181,7 +170,7 @@
      "autres": "surprised",
      "cadrage": "gros",
      "effet": "",
-     "son": "pop",
+     "son": "ding",
      "ecran": "",
      "duree": 8,
      "pause": 0,
@@ -207,33 +196,135 @@
     },
     {
      "qui": "yusuf",
-     "texte": "",
+     "texte": "Two streets? Let’s go!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "saute",
+     "objet": "",
+     "vers": "",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2.6,
+     "pause": 0.4,
+     "prise": 0
+    }
+   ]
+  },
+  {
+   "lieu": "studio",
+   "moment": "",
+   "acteurs": [
+    {
+     "id": "amira",
+     "place": "centre"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "Checked and dated addresses, all in my guide. Get yours at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 5.5,
+     "pause": 0.4,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Want the guide? Comment HALAL below!",
      "langue": "en",
      "trad": {},
      "jeu": "happy",
-     "geste": "saute",
+     "geste": "pointe",
      "objet": "",
-     "vers": "amira",
-     "autres": "grin",
-     "cadrage": "large",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
      "effet": "",
-     "son": "rebond",
+     "son": "pop",
      "ecran": "",
-     "duree": 3,
-     "pause": 0,
+     "duree": 3.2,
+     "pause": 0.4,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "I'll send you the free Halal Card.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "montre",
+     "objet": "carte",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 3.0,
+     "pause": 0.4,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Show it to the staff, for pork or alcohol.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "parle",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.2,
+     "pause": 0.4,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "And you get 10% off the guide at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "-10% · salamtokyo.com",
+     "duree": 4.0,
+     "pause": 0.8,
      "prise": 0
     }
    ]
   }
  ],
  "carte": {
-  "type": "",
+  "type": "halal",
   "jp": [],
   "jp2": [],
   "en": "",
   "en2": ""
  },
- "fin": "halal",
+ "fin": "",
  "legende": "Never trust an old map in Tokyo! 🗺️ Yusuf learned it the hard way. Check our guide for 100% verified spots.",
  "hashtags": [
   "SalamTokyo",

@@ -381,7 +381,7 @@
   },
   {
    "id": "x2612292",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "decor": "toilettes",
    "page": "p15",
    "titre": "WUDU AT THE SINK. THE DOOR OPENS.",
@@ -495,14 +495,14 @@
   },
   {
    "id": "x2701015",
-   "date": "2026-12-28",
+   "date": "2026-12-27",
    "decor": "ruenuit",
    "page": "p25",
    "titre": "1 HOUR ACROSS TOKYO FOR HALAL.",
    "accroche": "1 HOUR ACROSS TOKYO|FOR HALAL.",
    "idee": "Yusuf court à travers Tokyo, affamé, une carte halal gratuite sur son téléphone, et arrive devant un rideau baissé ; un passant dit que l'endroit a fermé ; Amira ouvre le guide aux adresses vérifiées.",
    "message": "Série Salam Tokyo : Yusuf (garçon, veste verte, impulsif) et Amira (fille, hijab rose, rapide, calme, a toujours la solution). Vidéo verticale de 30 à 35 secondes, style semi3d, pas de musique (ambiance du lieu seulement). RECETTE OBLIGATOIRE : 1) la gaffe de Yusuf se voit dès la toute première image, avec le titre affiché par-dessus (accroche) ; 2) on MONTRE sans expliquer : gestes clairs, compréhensible sans le son, très peu de mots ; 3) Amira apporte la solution, qui est uniquement LE GUIDE (livre Salam Tokyo ouvert) ou LA HALAL CARD, jamais une autre carte ; 4) un Japonais réagit (poli, naturel, jamais moqueur) ; 5) fin = carton de la série « Comment HALAL » (fin = halal), et rien d'autre : pas de « Get yours at salamtokyo.com », pas de site, pas de prix. Dialogues en anglais, les Japonais parlent japonais, sous-titres anglais ; garde mot pour mot les répliques écrites. Pas de vraie marque, pas de vraie personne. Quand on parle de nourriture : seulement porc ou alcool, aucun autre ingrédient. Humour jamais sur la religion, le Japon ou l'accent. Première image : Yusuf court dans une rue de Tokyo la nuit (décor ruenuit), essoufflé, le téléphone en main avec une carte « FREE HALAL MAP », le ventre qui gargouille ; texte à l'écran \"58 min later…\". Il arrive enfin… devant un rideau métallique baissé, avec une affiche 「閉店しました」. Un passant japonais, désolé : 「ここ、去年閉店しましたよ。」 (sous-titre : This place closed last year.) Yusuf s'effondre sur le trottoir. Amira arrive, calme, ouvre le livre Salam Tokyo (objet 📖 qui représente le guide Salam Tokyo, geste montre) : \"Free maps: 23 places out of 116 had closed. These addresses are checked and dated.\" Elle pointe : \"This one is two streets away.\" Yusuf se relève d'un bond. Puis carton Comment HALAL.",
-   "statut": "a_corriger",
+   "statut": "en_rendu",
    "cadrage": "vertical",
    "moteur": "atelier",
    "intro": "gaffe",
@@ -520,12 +520,12 @@
     "lieu": "ruenuit",
     "texte": "boite"
    },
-   "lance_le": "2026-12-25",
+   "lance_le": "2026-12-26",
    "concept_ok": true,
-   "incruste": false,
+   "incruste": true,
    "correction": "Corrige ce film en gardant l'histoire : le passant japonais n'est qu'un passant habillé normalement (pas de costume-cravate), il dit seulement que le restaurant a fermé ; accroche « 1 HOUR FOR NOTHING. » ; Yusuf dit au début : \"One hour across Tokyo for this halal place…\" ; Amira : adresses vérifiées et datées dans SON GUIDE (\"my guide\", page 25) ; closing d'Amira face caméra avec le livre : \"Checked and dated addresses, all in my guide. Get yours at salamtokyo.com!\" ; 32 à 38 s. Règles : accroche d'UNE seule ligne courte et forte (2 à 4 mots, pas de sous-titre après |), intro 'titre' (pas de carte postale ni d'intro qui cache la scène), la gaffe se voit dès la 1re image ; tout le texte à l'écran en anglais ; rythme posé, petite pause après chaque réplique ; le guide est le héros : aucun Japonais ne donne la solution, il réagit seulement ; chaque figurant est à sa place et habillé pour son métier (employé = uniforme de travail, cuisinier = tenue de cuisine, jamais un salaryman en costume derrière un comptoir) ; pas de Halal Card dans l'histoire ; la fin du studio sera remplacée automatiquement par l'outro du Day 9, garde fin = halal.",
    "offre": "guide",
-   "outro_faite": false,
+   "outro_faite": true,
    "heure": "12:30"
   },
   {

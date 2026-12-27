@@ -43,7 +43,9 @@ def refus(v, avant):
     """Raisons de refuser la vidéo v, au vu des vidéos publiées ou prévues juste avant (liste du plus ancien au plus récent)."""
     r = []
     if v.get('decor') == 'shotengai': return ["shotengai mis de côté (décision du 25/12)"]
-    if v.get('exception'): return []                   # recette imposée par Abdelmadjid : on ne bloque que le shotengai
+    meme_jour = [x for x in avant if x.get('id') != v.get('id') and x.get('date') and x.get('date') == v.get('date') and x.get('scenario') and x.get('scenario') == v.get('scenario')]
+    if meme_jour: r.append(f"thème « {v['scenario']} » déjà publié le même jour ({meme_jour[0].get('id')}) — règle du 27/12")
+    if v.get('exception'): return r                    # recette imposée par Abdelmadjid : on ne bloque que le shotengai et le même thème le même jour
     for champ, n in FENETRE.items():
         recents = [x.get(champ) for x in avant[-n:]]
         if v.get(champ) and v.get(champ) in recents:
