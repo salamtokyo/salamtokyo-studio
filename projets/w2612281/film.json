@@ -294,7 +294,7 @@
    "plans": [
     {
      "qui": "yusuf",
-     "texte": "Twelve times tonight. I’m basically fluent.",
+     "texte": "",
      "langue": "en",
      "trad": {},
      "jeu": "smug",
@@ -304,9 +304,9 @@
      "autres": "skeptic",
      "cadrage": "moyen",
      "effet": "",
-     "son": "",
+     "son": "pop",
      "ecran": "SUMIMASEN x12",
-     "duree": 3.6,
+     "duree": 2.2,
      "pause": 0.45,
      "prise": 0
     },
