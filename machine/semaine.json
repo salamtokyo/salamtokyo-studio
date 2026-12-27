@@ -237,7 +237,7 @@
    "date": "2026-12-27",
    "decor": "ruenuit",
    "scenario": "langue",
-   "intro": "tampon",
+   "intro": "notification",
    "format": "pov",
    "style": "anime",
    "titre": "HE ONLY KNOWS ONE JAPANESE WORD.",
@@ -271,7 +271,8 @@
    "incruste": true,
    "outro_faite": true,
    "lance_le": "2026-12-26",
-   "concept_ok": true
+   "concept_ok": true,
+   "note": "Voix de secours à la 1re fabrication (quota Gemini du jour épuisé) : voix effacées, refabrication à 9 h 03."
   },
   {
    "id": "w2701026",
