@@ -1,0 +1,443 @@
+{
+ "titre": "20 KG OF HALAL SAUSAGES.",
+ "accroche": "20 KG OF HALAL SAUSAGES|",
+ "style": "semi3d",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": true,
+ "couleur_fond": "#000000",
+ "voix_narration": "",
+ "carte": {
+  "type": "halal",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "",
+ "legende": "One word to rule them all in Tokyo! 🇯🇵 Learn how to use 'Sumimasen' like a pro.",
+ "hashtags": [
+  "salamtokyo",
+  "sumimasen",
+  "japaneselesson",
+  "musliminjapan",
+  "tokyovibes"
+ ],
+ "id": "v2612281",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (chiffre-choc) : 1re seconde, en très gros : \"1 WORD. 3 MEANINGS.\" puis \"POV: you only learned one Japanese word.\" Décor : rue de Tokyo la nuit, néons (décor ruenuit). Format POV : Yusuf parle face caméra entre chaque mini-scène. Yusuf bouscule quelqu'un : 「すみません！」 (sous-titre : Sorry!). Yusuf appelle un serveur depuis une terrasse : 「すみません！」 (sous-titre : Excuse me!). On lui tient la porte : 「すみません！」 (sous-titre : Thank you!). Une passante japonaise sourit : 「日本語、上手ですね！」 (sous-titre : Your Japanese is good!) Yusuf, fier : \"I know ONE word.\" Amira : \"Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.\" Amira : \"Five phrases and you'll get smiles everywhere. They're in the guide. Get yours at salamtokyo.com!\" Humour gentil, jamais sur les Japonais ni leur accent.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (chiffre-choc) : 1re seconde, en très gros : \"1 WORD. 3 MEANINGS.\" puis \"POV: you only learned one Japanese word.\" Décor : rue de Tokyo la nuit, néons (décor ruenuit). Format POV : Yusuf parle face caméra entre chaque mini-scène. Yusuf bouscule quelqu'un : 「すみません！」 (sous-titre : Sorry!). Yusuf appelle un serveur depuis une terrasse : 「すみません！」 (sous-titre : Excuse me!). On lui tient la porte : 「すみません！」 (sous-titre : Thank you!). Une passante japonaise sourit : 「日本語、上手ですね！」 (sous-titre : Your Japanese is good!) Yusuf, fier : \"I know ONE word.\" Amira : \"Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.\" Amira : \"Five phrases and you'll get smiles everywhere. They're in the guide. Get yours at salamtokyo.com!\" Humour gentil, jamais sur les Japonais ni leur accent.",
+   "t": "2026-12-25T17:57:11Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai réalisé une vidéo verticale au style animé de 34 secondes, centrée sur le mot multifonction 'Sumimasen'. Yusuf utilise ce seul mot dans trois contextes différents (excuse, appel, merci) avant qu'Amira n'explique son usage et propose le guide.",
+   "t": "2026-12-25T17:57:11Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": [],
+ "intro": "polaroid",
+ "camera": "classique",
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme"
+  },
+  {
+   "id": "agent",
+   "nom": "Quarantine officer",
+   "modele": "humain",
+   "change": true,
+   "voix": "grave",
+   "taille": 1.72,
+   "peau": "#E2B38E",
+   "cheveux": "#222222",
+   "coupe": "court",
+   "haut": "#2F4A6B",
+   "interieur": "#FFFFFF",
+   "bas": "#2F4A6B",
+   "couvre": "casquette",
+   "couvre_couleur": "#2F4A6B",
+   "lunettes": true
+  },
+  {
+   "id": "chef2",
+   "nom": "Halal Chef",
+   "modele": "humain",
+   "voix": "homme_energique",
+   "taille": 1.76,
+   "coupe": "pics",
+   "cheveux": "#1A1A1A",
+   "peau": "#C9905F",
+   "haut": "#2B2B30",
+   "bas": "#1E293B",
+   "tablier": "#3B2A20",
+   "change": true
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "aeroport",
+   "moment": "jour",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "Twenty kilos of halal food. I'm not starving in Tokyo!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "victoire",
+     "objet": "🧳",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "20 KG",
+     "duree": 3.6,
+     "pause": 0.45,
+     "prise": 0
+    }
+   ],
+   "particules": "",
+   "ambiance": ""
+  },
+  {
+   "lieu": "aeroport",
+   "moment": "jour",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche"
+    },
+    {
+     "id": "amira",
+     "place": "centre"
+    },
+    {
+     "id": "agent",
+     "place": "droite"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "agent",
+     "texte": "すみません、お肉は日本に持ち込めません。",
+     "langue": "ja",
+     "trad": {
+      "en": "Sorry, meat can't be brought into Japan."
+     },
+     "jeu": "friendly",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4.2,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Not even halal sausages?!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "surprised",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "agent",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "secousse",
+     "son": "",
+     "ecran": "",
+     "duree": 2.8,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "agent",
+     "texte": "はい、申し訳ありません。",
+     "langue": "ja",
+     "trad": {
+      "en": "Yes. I'm very sorry."
+     },
+     "jeu": "worried",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "worried",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.0,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "You should have asked me! Tokyo is full of halal food. Look!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 4.0,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Page 24 of my guide: halal ramen, curry, wagyu, all over Tokyo.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4.6,
+     "pause": 0.45,
+     "prise": 0
+    }
+   ],
+   "particules": "",
+   "ambiance": ""
+  },
+  {
+   "lieu": "ramenhalal",
+   "moment": "jour",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche"
+    },
+    {
+     "id": "amira",
+     "place": "centre"
+    },
+    {
+     "id": "chef2",
+     "place": "droite"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "chef2",
+     "texte": "いらっしゃいませ！チキンラーメンです、どうぞ。",
+     "langue": "ja",
+     "trad": {
+      "en": "Welcome! Here's your chicken ramen."
+     },
+     "jeu": "happy",
+     "geste": "donne",
+     "objet": "ramen",
+     "vers": "",
+     "autres": "delight",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 4.0,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Okay… I packed twenty kilos for nothing.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "facepalm",
+     "objet": "",
+     "vers": "amira",
+     "autres": "smug",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.4,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Told you!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "laugh",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2.2,
+     "pause": 0.45,
+     "prise": 0
+    }
+   ],
+   "particules": "",
+   "ambiance": ""
+  },
+  {
+   "lieu": "studio",
+   "moment": "",
+   "acteurs": [
+    {
+     "id": "amira",
+     "place": "centre"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "Halal restaurants, page 24 of my guide. Get yours at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "montre",
+     "objet": "📖",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 5.0,
+     "pause": 0.45,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Want the guide? Comment HALAL below!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 3.2,
+     "pause": 0.4,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "I'll send you the free Halal Card.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "montre",
+     "objet": "carte",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 3.0,
+     "pause": 0.4,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Show it to the staff, for pork or alcohol.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "parle",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.2,
+     "pause": 0.4,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "And you get 10% off the guide at salamtokyo.com!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "-10% · salamtokyo.com",
+     "duree": 4.0,
+     "pause": 0.4,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "See you in Japan!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "salue",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 2.4,
+     "pause": 0.8,
+     "prise": 0
+    }
+   ],
+   "particules": "",
+   "ambiance": ""
+  }
+ ]
+}
