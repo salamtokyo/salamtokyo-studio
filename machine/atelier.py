@@ -37,10 +37,12 @@ def finir():
     s = json.loads(SEM.read_text())
     for v in s['videos']:
         if v.get('statut') == 'en_fabrication' and (ROOT / f"out/{v['id']}.mp4").exists():
+            fin_studio = json.loads((ROOT / f"projets/{v['id']}/film.json").read_text()).get('fin') == 'halal'
+            if not fin_studio: v['incruste'] = v['outro_faite'] = True   # depuis le 27/12 : capture et outro animée sont dans le film lui-même
             if v.get('page') and not v.get('incruste'):          # vraie page du guide ou vraie Halal Card avant la fin
                 r = subprocess.run([sys.executable, str(ROOT / 'machine/incruster.py'), v['id'], v['page']])
                 v['incruste'] = r.returncode == 0
-            if not v.get('outro_faite') and v['id'][0] in 'xyz':     # outro complète du Day 9 sur toutes les vidéos (règle du 26/12)
+            if not v.get('outro_faite') and v['id'][0] in 'xyz':     # ancien montage (films avec le carton du studio)
                 r = subprocess.run([sys.executable, str(ROOT / 'machine/outro.py'), v['id']])
                 v['outro_faite'] = r.returncode == 0
             SEM.write_text(json.dumps(s, ensure_ascii=False, indent=1))
