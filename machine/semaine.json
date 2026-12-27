@@ -692,7 +692,7 @@
    "id": "v2612281",
    "date": "2026-12-28",
    "heure": "19:00",
-   "statut": "en_rendu",
+   "statut": "a_valider",
    "concept_ok": true,
    "scenario": "preparation",
    "offre": "guide",
@@ -704,7 +704,14 @@
    "incruste": true,
    "outro_faite": true,
    "lance_le": "2026-12-28",
-   "idee": "À l'aéroport, l'agent de quarantaine confisque les 20 kg de saucisses halal de Yusuf (la viande est interdite à l'entrée au Japon) ; Amira montre la page 24 du guide (restos halal) ; ils mangent au ramen-ya halal."
+   "idee": "À l'aéroport, l'agent de quarantaine confisque les 20 kg de saucisses halal de Yusuf (la viande est interdite à l'entrée au Japon) ; Amira montre la page 24 du guide (restos halal) ; ils mangent au ramen-ya halal.",
+   "controle": {
+    "ok": true,
+    "problemes": [
+     "Yusuf un peu coupé au bord gauche à l'aéroport et au ramen-ya"
+    ],
+    "note": "Vérifiée image par image par Claude."
+   }
   }
  ],
  "maj": "2026-12-24T21:50:47Z"
