@@ -43,7 +43,7 @@
  ],
  "ecrit_par": "gemini-3-flash-preview",
  "a_construire": [],
- "intro": "polaroid",
+ "intro": "carte_postale",
  "camera": "classique",
  "personnages": [
   {
@@ -80,14 +80,17 @@
    "nom": "Halal Chef",
    "modele": "humain",
    "voix": "homme_energique",
-   "taille": 1.76,
-   "coupe": "pics",
-   "cheveux": "#1A1A1A",
-   "peau": "#C9905F",
-   "haut": "#2B2B30",
+   "taille": 1.74,
+   "coupe": "court",
+   "cheveux": "#2A2A2A",
+   "peau": "#EFC6A0",
+   "haut": "#FFFFFF",
    "bas": "#1E293B",
    "tablier": "#3B2A20",
-   "change": true
+   "change": true,
+   "couvre": "bonnet",
+   "couvre_couleur": "#FFFFFF",
+   "lunettes": true
   }
  ],
  "scenes": [
@@ -132,11 +135,11 @@
      "place": "gauche"
     },
     {
-     "id": "amira",
+     "id": "agent",
      "place": "centre"
     },
     {
-     "id": "agent",
+     "id": "amira",
      "place": "droite"
     }
    ],

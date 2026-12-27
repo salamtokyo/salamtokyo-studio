@@ -132,15 +132,15 @@
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "yusuf"
+     "place": "gauche"
     },
     {
      "id": "agent",
-     "place": "amira"
+     "place": "centre"
     },
     {
      "id": "amira",
-     "place": "client1"
+     "place": "droite"
     }
    ],
    "plans": [
