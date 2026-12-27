@@ -52,8 +52,8 @@ def main(eid, decision):
     tz = ZoneInfo(CFG['fuseau']); h, m = map(int, (v.get('heure') or CFG['heure_publication']).split(':'))   # 12:30 ou 19:00 (2 vidéos par jour depuis le 27/12)
     when = dt.datetime.combine(dt.date.fromisoformat(v['date']), dt.time(h, m), tz)
     now = dt.datetime.now(tz)
-    if when < now + dt.timedelta(minutes=30):  # date passée : le prochain 19 h libre
-        when = dt.datetime.combine(now.date() + dt.timedelta(days=1 if now.time() > dt.time(h - 1, m) else 0), dt.time(h, m), tz)
+    if when < now + dt.timedelta(minutes=15):  # heure passée le jour même : dès que possible (15 min), sinon le lendemain à la même heure
+        when = now + dt.timedelta(minutes=15) if when.date() == now.date() and now.hour < 23 else dt.datetime.combine(now.date() + dt.timedelta(days=1), dt.time(h, m), tz)
     due = when.astimezone(dt.timezone.utc).isoformat().replace('+00:00', 'Z')
     aid = asset(eid)
     posts = {}
