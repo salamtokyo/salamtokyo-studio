@@ -118,7 +118,9 @@
      "pause": 0.45,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "ruenuit",
@@ -194,7 +196,9 @@
      "pause": 0.45,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "ruenuit",
@@ -270,7 +274,9 @@
      "pause": 0.45,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "ruenuit",
@@ -358,7 +364,9 @@
      "pause": 0.45,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   },
   {
    "lieu": "studio",
@@ -460,7 +468,9 @@
      "pause": 0.8,
      "prise": 0
     }
-   ]
+   ],
+   "particules": "",
+   "ambiance": ""
   }
  ],
  "carte": {
@@ -496,5 +506,6 @@
  ],
  "ecrit_par": "gemini-3-flash-preview",
  "a_construire": [],
- "intro": "tampon"
+ "intro": "tampon",
+ "camera": "classique"
 }
