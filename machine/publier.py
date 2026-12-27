@@ -61,8 +61,13 @@ def main(eid, decision):
             ('instagram', {"instagram": {"type": "reel", "shouldShareToFeed": True}}, leg['instagram']),
             ('tiktok', {"tiktok": {"title": leg['tiktok_titre']}}, leg['instagram']),
             ('youtube', {"youtube": {"title": leg['youtube_titre'], "categoryId": "19"}}, leg['instagram'])):
-        r = gql(CREATE, {"input": {"channelId": B[net], "text": text, "schedulingType": "automatic", "mode": "customScheduled",
-                                   "dueAt": due, "assets": [{"video": {"id": aid}}], "metadata": meta}})['createPost']
+        quand = due
+        for essai in range(4):                     # YouTube : 1 vidéo par jour sur Buffer gratuit → on décale au lendemain, même heure
+            r = gql(CREATE, {"input": {"channelId": B[net], "text": text, "schedulingType": "automatic", "mode": "customScheduled",
+                                       "dueAt": quand, "assets": [{"video": {"id": aid}}], "metadata": meta}})['createPost']
+            if 'post' in r or 'in a day' not in (r.get('message') or ''): break
+            quand = (dt.datetime.fromisoformat(quand.replace('Z', '+00:00')) + dt.timedelta(days=1)).isoformat().replace('+00:00', 'Z')
+        if quand != due: print(f'{net} décalé au {quand} (limite par jour)')
         if 'post' not in r:
             raise RuntimeError(f"{net} : {r.get('message')}")
         posts[net] = r['post']['id']
