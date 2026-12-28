@@ -121,8 +121,12 @@ def _grab(svg, gid):
         else:
             depth -= 1; i = c + 4
             if depth == 0: return svg[:a] + svg[i:], svg[a:i]
-def pose(svg, p, kind, e, up=0, head=0, armL=(8, 0), armR=(-8, 0), holdL='', holdR='', browc=None, front=None, armR_front=False, armL_front=False, turn=0.0):
+def pose(svg, p, kind, e, up=0, head=0, armL=(8, 0), armR=(-8, 0), holdL='', holdR='', browc=None, front=None, armR_front=False, armL_front=False, turn=0.0, legs=(0, 0)):
     pv = PIV['a' if kind == 'a' else 'y']
+    if abs(legs[0]) > .2 or abs(legs[1]) > .2:     # jambes : chaque jambe (avec sa chaussure) tourne autour de la hanche
+        i = svg.index(f'<g id="{p}Up"'); low = svg[:i]; m = re.match(r'<ellipse[^>]*/>', low); sh = m.group(0) if m else ''; low = low[len(sh):]
+        cl = f'<clipPath id="{p}jl"><rect x="-60" y="180" width="160" height="300"/></clipPath><clipPath id="{p}jr"><rect x="100" y="180" width="160" height="300"/></clipPath>'
+        svg = sh + cl + f'<g transform="rotate({legs[0]:.1f} 84 256)"><g clip-path="url(#{p}jl)">{low}</g></g><g transform="rotate({legs[1]:.1f} 116 256)"><g clip-path="url(#{p}jr)">{low}</g></g>' + svg[i:]
     rot = lambda gid, a, c: svg.replace(f'<g id="{p}{gid}">', f'<g id="{p}{gid}" transform="rotate({a:.2f} {c[0]} {c[1]})">', 1)
     for gid, a, c in (('Up', up, pv['up']), ('Head', head, pv['head']), ('ArmL', armL[0], pv['armL']), ('ForeL', armL[1], pv['foreL']), ('ArmR', armR[0], pv['armR']), ('ForeR', armR[1], pv['foreR'])):
         svg = rot(gid, a, c)

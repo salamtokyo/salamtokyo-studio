@@ -51,7 +51,7 @@ def repare(f):
             p['langue'] = 'ja' if re.search(JA, t) and p.get('langue') != 'zh' else p.get('langue') if p.get('langue') in LANGUES and p.get('langue') != 'ja' else 'en'
             tr = p.get('trad') or {}; p['trad'] = {k: v for k, v in ((x.get('langue'), x.get('texte')) for x in tr) if k and v} if isinstance(tr, list) else {k: v for k, v in tr.items() if v}
             p['geste'] = proche(p.get('geste'), M.GESTES, 'parle' if t else ''); p['cadrage'] = proche(p.get('cadrage'), M.CADRAGES, ''); p['effet'] = proche(p.get('effet'), M.EFFETS, ''); p['son'] = proche(p.get('son'), M.SONS, ''); p['jeu'] = proche(p.get('jeu'), M.EX, 'friendly')
-            o = str(p.get('objet') or '').strip(); p['objet'] = o if o in PLATS or o == 'carte' else o[:8] if o and not re.search(r'[A-Za-z0-9]', o) else ''
+            o = str(p.get('objet') or '').strip(); p['objet'] = o if o in PLATS or o == 'carte' else M.objets.nom(o)
             if t or p['qui'] or p.get('ecran') or p.get('duree') or p.get('action'): Q.append(p)
         s['plans'] = Q
         if Q: S.append(s)

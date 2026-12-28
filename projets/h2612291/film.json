@@ -12,7 +12,7 @@
   "en"
  ],
  "original": true,
- "couleur_fond": "#000000",
+ "couleur_fond": "#F3E9DA",
  "voix_narration": "narratrice",
  "personnages": [
   {
@@ -51,7 +51,7 @@
     },
     {
      "id": "amira",
-     "place": "droite",
+     "place": "centre",
      "jeu": "neutral",
      "assis": false
     }
@@ -81,8 +81,8 @@
      "langue": "en",
      "trad": {},
      "jeu": "friendly",
-     "geste": "telephone",
-     "objet": "📱",
+     "geste": "consulte",
+     "objet": "telephone",
      "vers": "yusuf",
      "autres": "skeptic",
      "cadrage": "moyen",
@@ -99,8 +99,8 @@
      "langue": "en",
      "trad": {},
      "jeu": "friendly",
-     "geste": "telephone",
-     "objet": "📱",
+     "geste": "consulte",
+     "objet": "telephone",
      "vers": "yusuf",
      "autres": "surprised",
      "cadrage": "moyen",
@@ -117,8 +117,8 @@
      "langue": "en",
      "trad": {},
      "jeu": "delight",
-     "geste": "telephone",
-     "objet": "📱",
+     "geste": "consulte",
+     "objet": "telephone",
      "vers": "yusuf",
      "autres": "surprised",
      "cadrage": "moyen",
@@ -143,9 +143,25 @@
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 2.2,
+     "duree": 2.6,
      "pause": 0.25,
-     "prise": 0
+     "prise": 0,
+     "mouvements": [
+      {
+       "qui": "yusuf",
+       "aller": "hors_droite",
+       "allure": "court",
+       "retard": 0.5,
+       "duree": 1.3
+      },
+      {
+       "qui": "amira",
+       "aller": "hors_droite",
+       "allure": "marche",
+       "retard": 0.9,
+       "duree": 1.6
+      }
+     ]
     }
    ]
   },
@@ -184,7 +200,7 @@
      },
      "jeu": "happy",
      "geste": "montre",
-     "objet": "",
+     "objet": "hijab",
      "vers": "amira",
      "autres": "happy",
      "cadrage": "moyen",
@@ -202,7 +218,7 @@
      "trad": {},
      "jeu": "delight",
      "geste": "montre",
-     "objet": "🧕",
+     "objet": "hijab",
      "vers": "yusuf",
      "autres": "happy",
      "cadrage": "moyen",
@@ -274,7 +290,7 @@
      "trad": {},
      "jeu": "smug",
      "geste": "montre",
-     "objet": "📱",
+     "objet": "telephone",
      "vers": "",
      "autres": "neutral",
      "cadrage": "gros",

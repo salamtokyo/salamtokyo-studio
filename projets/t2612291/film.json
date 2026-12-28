@@ -8,7 +8,7 @@
   "en"
  ],
  "original": true,
- "couleur_fond": "#000000",
+ "couleur_fond": "#F3E9DA",
  "voix_narration": "",
  "carte": {
   "type": "halal",
@@ -102,7 +102,7 @@
      "trad": {},
      "jeu": "smug",
      "geste": "donne",
-     "objet": "💴",
+     "objet": "billet",
      "vers": "serveur",
      "autres": "surprised",
      "cadrage": "moyen",
@@ -143,11 +143,18 @@
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "gauche"
+     "place": "gauche",
+     "depart": -0.9
+    },
+    {
+     "id": "amira",
+     "place": "centre",
+     "depart": -0.9
     },
     {
      "id": "serveur",
-     "place": "centre"
+     "place": "fond1",
+     "depart": "hors_gauche"
     }
    ],
    "plans": [
@@ -160,16 +167,49 @@
      },
      "jeu": "surprised",
      "geste": "court",
-     "objet": "💴",
+     "objet": "billet",
      "vers": "yusuf",
      "autres": "surprised",
-     "cadrage": "moyen",
-     "effet": "secousse",
+     "cadrage": "large",
+     "effet": "",
      "son": "pas",
      "ecran": "",
      "duree": 2.8,
      "pause": 0.25,
-     "prise": 0
+     "prise": 0,
+     "mouvements": [
+      {
+       "qui": "yusuf",
+       "aller": [
+        0.05,
+        0,
+        0
+       ],
+       "allure": "marche",
+       "duree": 1.5
+      },
+      {
+       "qui": "amira",
+       "aller": [
+        0.75,
+        0,
+        -0.12
+       ],
+       "allure": "marche",
+       "duree": 1.5
+      },
+      {
+       "qui": "serveur",
+       "aller": [
+        -0.6,
+        0,
+        -0.35
+       ],
+       "allure": "court",
+       "duree": 1.4,
+       "retard": 0.1
+      }
+     ]
     },
     {
      "qui": "yusuf",
@@ -198,7 +238,7 @@
      },
      "jeu": "worried",
      "geste": "donne",
-     "objet": "💴",
+     "objet": "billet",
      "vers": "yusuf",
      "autres": "surprised",
      "cadrage": "moyen",
@@ -208,25 +248,7 @@
      "duree": 3.0,
      "pause": 0.25,
      "prise": 0
-    }
-   ],
-   "particules": "",
-   "ambiance": ""
-  },
-  {
-   "lieu": "shibuya",
-   "moment": "jour",
-   "acteurs": [
-    {
-     "id": "yusuf",
-     "place": "gauche"
     },
-    {
-     "id": "amira",
-     "place": "centre"
-    }
-   ],
-   "plans": [
     {
      "qui": "yusuf",
      "texte": "He ran after me to give my money back?!",
@@ -243,7 +265,16 @@
      "ecran": "",
      "duree": 3.0,
      "pause": 0.25,
-     "prise": 0
+     "prise": 0,
+     "mouvements": [
+      {
+       "qui": "serveur",
+       "aller": "hors_gauche",
+       "allure": "marche",
+       "retard": 0.3,
+       "duree": 1.6
+      }
+     ]
     },
     {
      "qui": "amira",
@@ -251,8 +282,8 @@
      "langue": "en",
      "trad": {},
      "jeu": "friendly",
-     "geste": "telephone",
-     "objet": "📱",
+     "geste": "consulte",
+     "objet": "telephone",
      "vers": "yusuf",
      "autres": "skeptic",
      "cadrage": "moyen",
@@ -269,8 +300,8 @@
      "langue": "en",
      "trad": {},
      "jeu": "friendly",
-     "geste": "telephone",
-     "objet": "📱",
+     "geste": "consulte",
+     "objet": "telephone",
      "vers": "yusuf",
      "autres": "surprised",
      "cadrage": "moyen",
@@ -418,7 +449,7 @@
      "trad": {},
      "jeu": "smug",
      "geste": "montre",
-     "objet": "📱",
+     "objet": "telephone",
      "vers": "",
      "autres": "neutral",
      "cadrage": "gros",

@@ -43,7 +43,7 @@ Pour tout autre lieu : identifiant court en minuscules, et une entrée "decor" d
 - langue : code de la réplique ({', '.join(LANGUES)}). trad : traductions dans chaque langue de sous_titres différente de la réplique.
 - jeu : {', '.join(M.JEUX)}. autres : jeu de ceux qui écoutent.
 - geste : {', '.join(g for g in M.GESTES if g)}. "entre" et "sort" font entrer ou sortir le personnage.
-- objet : un emoji (📱 🎁 ☂️ 🧳 …), un plat dessiné ({', '.join(PLATS)}), ou "carte" pour la carte à montrer. Visible avec montre, donne, tient, mange, boit, telephone, photo. vers : à qui il parle ou donne.
+- objet : un objet dessiné (billet, billets, telephone, hijab, valise, sac, cadeau, ticket, gobelet, parapluie, eventail ; jamais d'emoji), un plat dessiné ({', '.join(PLATS)}), ou "carte" pour la carte à montrer. Visible avec montre, donne, tient, mange, boit, telephone, photo. vers : à qui il parle ou donne.
 - cadrage : {', '.join(c for c in M.CADRAGES if c)} ; vide = automatique. effet : secousse, flash, souvenir (sépia), noir. son : {', '.join(x for x in M.SONS if x)}.
 - ecran : gros texte à l'image (« 3 HOURS LATER »), rare et court.
 - prise : 0 ; ajoute 1 pour faire réenregistrer la voix d'une réplique.

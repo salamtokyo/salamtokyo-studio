@@ -5,12 +5,12 @@ ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI);
 import numpy as np
 from persos import PERSOS; from rigx import generic, amira as rig_amira, pose, ex, mix, lerp, ik, place, EX, CARD
 from rig import amira_rig; from plats import PLATS, defs; from senbei import PCARD
-import intros
+import intros, objets
 FPS = 30
 FORMATS = {'vertical': (1080, 1920), 'portrait': (1080, 1350), 'carre': (1080, 1080), 'horizontal': (1920, 1080)}
 STYLES = {'semi3d': 'Semi 3D : personnages dessinés dans un décor 3D (le style de la série)', '3d': '3D : personnages et décor en volume', 'anime': 'Animé : 3D dessinée, contours et grands yeux', 'argile': 'Pâte à modeler image par image', 'manga': 'Manga noir et blanc', 'pixel': 'Pixel art', 'papier': 'Papier découpé', 'aquarelle': 'Aquarelle', 'magazine': 'Magazine : page de revue, personnages découpés, grand titre'}
 EN3D = ('3d', 'anime', 'argile', 'aquarelle', 'pixel')
-GESTES = ['', 'parle', 'salue', 'pointe', 'montre', 'donne', 'tient', 'mange', 'boit', 'telephone', 'photo', 'pense', 'priere', 'bras_croises', 'victoire', 'facepalm', 'danse', 'saute', 'court', 'marche', 'entre', 'sort', 'pleure', 'rit', 'effraye', 'hausse', 'refuse', 'applaudit', 'salue_bas']
+GESTES = ['', 'parle', 'salue', 'pointe', 'montre', 'donne', 'tient', 'mange', 'boit', 'telephone', 'consulte', 'photo', 'pense', 'priere', 'bras_croises', 'victoire', 'facepalm', 'danse', 'saute', 'court', 'marche', 'entre', 'sort', 'pleure', 'rit', 'effraye', 'hausse', 'refuse', 'applaudit', 'salue_bas']
 CADRAGES = ['', 'large', 'moyen', 'gros', 'tres_gros', 'plongee', 'contre_plongee', 'tour', 'zoom']
 EFFETS = ['', 'secousse', 'flash', 'souvenir', 'noir']; PARTICULES = ['', 'pluie', 'neige', 'petales', 'confettis', 'coeurs']; MOMENTS = ['', 'jour', 'matin', 'soir', 'nuit', 'gris']
 PLACES = ['gauche', 'centre', 'droite', 'comptoir', 'fond1', 'fond2']; JEUX = [k for k in EX if k not in ('reading', 'eating')]
@@ -63,7 +63,7 @@ MAINS = {'g': ((149, 150), (149, 252), 48, 54, (51, 150)), 'y': ((149, 150), (14
 def bras2d(g, t):
     """Cible des mains (droite, gauche) en dessin 2D pour chaque geste."""
     s = math.sin
-    return {'salue': ((176 + 10 * s(t * 11), 84), None), 'pointe': ((206, 168), None), 'montre': ((166, 150), None), 'donne': ((58, 186), None), 'tient': ((128, 204), None), 'mange': ((108, 120 + 3 * s(t * 10)), None), 'boit': ((108, 118), None), 'telephone': ((141, 100), None), 'photo': ((124, 112), (76, 112)), 'pense': ((116, 132), None),
+    return {'salue': ((176 + 10 * s(t * 11), 84), None), 'pointe': ((206, 168), None), 'montre': ((166, 150), None), 'donne': ((58, 186), None), 'tient': ((128, 204), None), 'mange': ((108, 120 + 3 * s(t * 10)), None), 'boit': ((108, 118), None), 'telephone': ((141, 100), None), 'consulte': ((126, 214), None), 'photo': ((124, 112), (76, 112)), 'pense': ((116, 132), None),
             'priere': ((104, 182), (96, 182)), 'bras_croises': ((82, 206), (118, 212)), 'victoire': ((178, 62), (22, 62)), 'facepalm': ((104, 88), None), 'danse': ((178, 150 - 50 * s(t * 6)), (22, 150 + 50 * s(t * 6))), 'pleure': ((114, 104), (86, 104)), 'effraye': ((142, 118), (58, 118)), 'hausse': ((196, 178), (4, 178)), 'applaudit': ((106 + 12 * abs(s(t * 12)), 184), (94 - 12 * abs(s(t * 12)), 184))}.get(g, (None, None))
 class Film:
     def __init__(s, film, tl):
@@ -87,6 +87,32 @@ class Film:
         x, y, z = base
         if s.large and pl != 'comptoir': m = (P['yusuf'][0] + P['amira'][0]) / 2; x = m + (x - m) * 1.45
         return x, y, z
+    def lieu_place(s, i, pl, x0=None):
+        D = s.D[s.scene(i)['lieu']]; P = D['places']; d = 2.6 if not s.large else 4.2
+        if isinstance(pl, list) and len(pl) == 3: return tuple(float(v) for v in pl)
+        if isinstance(pl, (int, float)): return (x0[0] + pl, x0[1], x0[2])
+        if pl in ('hors_gauche', 'hors_droite'): return (x0[0] + (-1 if pl == 'hors_gauche' else 1) * d * 1.3, x0[1], x0[2])
+        base = {'gauche': P['yusuf'], 'centre': P['amira'], 'comptoir': P['marchand'], 'fond1': P['client1'], 'fond2': P['client2'], 'droite': [P['amira'][0] + .62, 0, P['amira'][2] + .1]}.get(pl, x0)
+        x, y, z = base
+        if s.large and pl != 'comptoir': m = (P['yusuf'][0] + P['amira'][0]) / 2; x = m + (x - m) * 1.45
+        return x, y, z
+    def mouvs(s, p):
+        M = [dict(m) for m in (p.get('mouvements') or []) if m.get('qui') and m.get('aller') is not None]
+        if p['geste'] in ('marche', 'court') and p.get('aller') is not None and p['qui']: M.append(dict(qui=p['qui'], aller=p['aller'], allure=p['geste']))
+        return M
+    def trajet(s, i, q, t):
+        """Où est q dans la scène i au temps t, en tenant compte de ses déplacements : (x, y, z, allure, sens)."""
+        x, y, z = s.pos(i, q); A = s.acteurs(i).get(q) or {}
+        if A.get('depart') is not None: x, y, z = s.lieu_place(i, A['depart'], (x, y, z))
+        for p in s.P:
+            if p['scene'] != i: continue
+            for m in s.mouvs(p):
+                if m['qui'] != q: continue
+                a = p['pre'] + float(m.get('retard') or 0); b = a + float(m.get('duree') or max(.6, p['fin'] + .25 - a)); c = s.lieu_place(i, m['aller'], (x, y, z))
+                if t <= a: return x, y, z, '', 0
+                if t < b: u = (t - a) / (b - a); u = u * u * (3 - 2 * u) * .25 + u * .75; return lerp(x, c[0], u), lerp(y, c[1], u), lerp(z, c[2], u), m.get('allure') or 'marche', (1 if c[0] > x else -1)
+                x, y, z = c
+        return x, y, z, '', 0
     def plan(s, t): return max((k for k, p in enumerate(s.P) if t >= p['pre'] - 1e-6), default=0)
     def cam(s, t, k):
         c = s.cam0(t, k); i = s.P[k]['scene']; m = s.D[s.scene(i)['lieu']].get('mur')
@@ -95,22 +121,23 @@ class Film:
         return c
     def gros_objet(s):
         o = next((p['objet'] for p in s.P if p['objet'] and p['objet'] != 'carte'), '') or s.D[s.scene(0)['lieu']].get('emoji', '🗼')
-        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 120 120" width="100%" height="100%"><defs>{defs()}</defs>{PLATS[o][1](False)}</svg>' if o in PLATS else f'<div style="font:250px/340px Noto Color Emoji;text-align:center">{html.escape(o)}</div>'
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 120 120" width="100%" height="100%"><defs>{defs()}</defs>{PLATS[o][1](False)}</svg>' if o in PLATS else f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -70 120 120" width="100%" height="100%">{objets.svg(o)}</svg>'
     def cam0(s, t, k):
         p = s.P[k]; i = p['scene']; D = s.D[s.scene(i)['lieu']]; a, b = D['large']; u = min(1.2, (t - p['pre']) / max(.5, p['fin'] - p['pre'])); A = s.acteurs(i); q = p['qui'] if p['qui'] in A else next(iter(A), None); c = p['cadrage']
+        if q: x0 = s.trajet(i, q, t)[0]; A = {n: v for n, v in A.items() if abs(s.trajet(i, n, t)[0] - x0) < 2.2}      # ceux qui sont partis ne comptent plus pour le cadre
         rang = k - next(n for n, x in enumerate(s.P) if x['scene'] == i)
         if not c:
             ouv, cyc, _ = intros.CAMERAS.get(s.f.get('camera') or 'classique', intros.CAMERAS['classique'])
             c = ouv if rang == 0 else 'large' if not p['texte'] or not p['qui'] or p['geste'] in ('entre', 'sort', 'danse', 'saute', 'court', 'marche') else cyc[(rang - 1) % len(cyc)] if ouv != 'large' else ('gros' if (rang % 3) else 'moyen')
         if not q: return [lerp(x, y, u) for x, y in zip(a, b)]
-        x, y, z = s.pos(i, q)
-        if z < -1 and c in ('moyen', 'zoom', 'plongee', 'contre_plongee', 'tour') and any(s.pos(i, n)[2] > -1 for n in A): c = 'gros'      # celui qui parle est derrière : on va à lui, sans les autres dans le champ
-        h = s.persos[q]['taille'] * .84; bas = 0 if s.large else .1; o = [n for n in A if s.pos(i, n)[2] > z - .8]; H1 = max(s.persos[n]['taille'] for n in o); petit = H1 < 1.15; e1 = max(.5, min(1, s.persos[q]['taille'] / 1.5))
+        x, y, z = s.trajet(i, q, t)[:3]
+        if z < -1 and c in ('moyen', 'zoom', 'plongee', 'contre_plongee', 'tour') and any(s.trajet(i, n, t)[:3][2] > -1 for n in A): c = 'gros'      # celui qui parle est derrière : on va à lui, sans les autres dans le champ
+        h = s.persos[q]['taille'] * .84; bas = 0 if s.large else .1; o = [n for n in A if s.trajet(i, n, t)[:3][2] > z - .8]; H1 = max(s.persos[n]['taille'] for n in o); petit = H1 < 1.15; e1 = max(.5, min(1, s.persos[q]['taille'] / 1.5))
         if petit:                                    # animaux, objets, enfants : la caméra descend et s'approche
-            X1 = [s.pos(i, n)[0] for n in o]; mx = sum(X1) / len(X1); bas *= e1; d1 = max((3.7 if not s.large else 3.1) * max(.42, H1 / 1.6), min(3.7, (max(X1) - min(X1) + .75) / (2 * math.tan(math.radians(20)) * s.W / s.H))); y1 = H1 * .84 + (.05 if not s.large else -.3 * d1 / 3.1) * 1.
+            X1 = [s.trajet(i, n, t)[:3][0] for n in o]; mx = sum(X1) / len(X1); bas *= e1; d1 = max((3.7 if not s.large else 3.1) * max(.42, H1 / 1.6), min(3.7, (max(X1) - min(X1) + .75) / (2 * math.tan(math.radians(20)) * s.W / s.H))); y1 = H1 * .84 + (.05 if not s.large else -.3 * d1 / 3.1) * 1.
             if c in ('moyen', 'large'): d1 *= 1 if c == 'moyen' else 1.35 - .1 * u; return [lerp(mx, a[0], .2) + .06 * u, y1 + .22, z + d1, mx, y1, z]
         if c in ('gros', 'tres_gros', 'zoom'): d = {'gros': 2.75, 'tres_gros': 1.75, 'zoom': 3.4}[c] * e1 - (.2 * u if c != 'zoom' else 1.5 * E(u)); return [lerp(x, a[0], .18), h + bas, z + d, x, h + bas + (.03 if not s.large else -.2), z]
-        if c == 'moyen': o = [s.pos(i, n) for n in A if s.pos(i, n)[2] > z - .8]; mx = sum(n[0] for n in o) / len(o); return [lerp(mx, a[0], .3) + .1 * u, 1.45, z + (3.7 if not s.large else 3.1), mx, 1.42 if not s.large else 1.08, z]
+        if c == 'moyen': o = [s.trajet(i, n, t)[:3] for n in A if s.trajet(i, n, t)[:3][2] > z - .8]; mx = sum(n[0] for n in o) / len(o); return [lerp(mx, a[0], .3) + .1 * u, 1.45, z + (3.7 if not s.large else 3.1), mx, 1.42 if not s.large else 1.08, z]
         if c == 'plongee': return [a[0], 3.1, a[2] - .6 * u, a[3], .75 if not s.large else .55, a[5] + .6]
         if c == 'contre_plongee': return [lerp(x, a[0], .3), .35, z + 2.9 - .2 * u, x, h * .98, z]
         if c == 'tour': an = -.42 + .84 * E(min(1, u)); d = a[2] - z; return [x + math.sin(an) * d * .92, 1.6, z + math.cos(an) * d * .92, x, a[4], z - .3]
@@ -119,7 +146,7 @@ class Film:
         return o
     def bouche(s, q, t): m = s.tl['bouches'].get(q); n = int(t * FPS); return m[n] if m and 0 <= n < len(m) else 0.
     def acteur(s, q, t, k, c):
-        p = s.P[k]; i = p['scene']; a = s.acteurs(i)[q]; f = s.persos[q]; x, y, z = s.pos(i, q); moi = p['qui'] == q; parle = moi and p['texte'] and p['deb'] - .05 <= t <= p['fin'] + .08; g = p['geste'] if moi else ''; marche = False
+        p = s.P[k]; i = p['scene']; a = s.acteurs(i)[q]; f = s.persos[q]; x, y, z, allure, sens = s.trajet(i, q, t); moi = p['qui'] == q; parle = moi and p['texte'] and p['deb'] - .05 <= t <= p['fin'] + .08; g = p['geste'] if moi else ''; marche = bool(allure)
         w = s.fen.get((i, q), {}); cote = -1 if x < (s.pos(i, 'x')[0] + .35) else 1
         if 'entre' in w:
             v = seg(t, w['entre']['pre'], w['entre']['pre'] + 1.2); x += (1 - v) * cote * (2.6 if not s.large else 4.2); marche = v < .97 and t > w['entre']['pre']
@@ -134,7 +161,7 @@ class Film:
         if (t + ph) % 3.3 < .1 and e['wide'] < .5: e['open'] *= .05
         if g in ('rit',): e = mix(e, ex('laugh'), .9)
         if g == 'pleure': e = mix(e, ex('worried'), 1); e['happy'] = 1
-        cible = p['vers'] if moi and p.get('vers') in s.acteurs(i) else p['qui']; sx = s.pos(i, cible)[0] if cible in s.acteurs(i) and cible != q else 0
+        cible = p['vers'] if moi and p.get('vers') in s.acteurs(i) else p['qui']; sx = s.trajet(i, cible, t)[0] if cible in s.acteurs(i) and cible != q else 0
         e['lookx'] = max(-1, min(1, (sx - x) * 1.8)) if cible != q else 0
         e['mouth'] = max(.02, m * .9) if parle else e['mouth'] if g in ('rit',) else 0
         obj = p['objet'] if moi and p['objet'] else ''; tenu = False
@@ -146,34 +173,43 @@ class Film:
                 if o['qui'] == q and n < k:
                     if o['geste'] in ('tient', 'mange', 'boit') and o['objet']: obj, tenu = o['objet'], True
                     if o['geste']: break
-        elif g not in ('montre', 'donne', 'mange', 'boit', 'tient', 'telephone', 'photo'): tenu = True
+        elif g not in ('montre', 'donne', 'mange', 'boit', 'tient', 'telephone', 'consulte', 'photo'): tenu = True
         deb = p['pre']; fin = p['fin'] + .25
+        if moi and g and k > 0 and s.P[k - 1]['qui'] == q and s.P[k - 1]['geste'] == g and s.P[k - 1]['scene'] == i: deb -= 5      # même geste qu'au plan d'avant : le bras ne redescend pas
+        if moi and g and k + 1 < len(s.P) and s.P[k + 1]['qui'] == q and s.P[k + 1]['geste'] == g and s.P[k + 1]['scene'] == i: fin += 5
         if q in s.en3d:
             ty = max(-.6, min(.6, (sx - x) * .5)) if cible != q else 0; ry = (.18 if x < 0 else -.18) + ty * .5
             if marche: ry = -cote * 1.1 * (1 if 'entre' in w and t < w['entre']['fin'] + 1.2 and not ('sort' in w and t > w['sort']['fin'] - .9) else -1)
             tt = math.floor(t * 12) / 12 if s.style == 'argile' else t
             return dict(id=q, etat=dict(x=x, y=y, z=z, ry=ry, ty=ty * .7, t=tt, ph=ph, geste=g if g not in ('entre', 'sort') else '', u=t - deb, v=fin - t, parle=bool(parle), bouche=m, e=e, objet=obj, tenu=tenu, marche=marche, assis=bool(a.get('assis')), chaussettes=bool(s.D[s.scene(i)['lieu']].get('sans_chaussures'))))
         fn, kind, bc = s.dess[q]; S = (Y - s.proj(c, (x, y + f['taille'], z))[1]) / 352; sh, mn, l1, l2, shL = MAINS[kind]; tour = .3 if x < .5 else -.3
-        repos = (152 + 2 * nz(t, ph), mn[1]); L = lambda A, B, v: (lerp(A[0], B[0], v), lerp(A[1], B[1], v)); v = E(min((t - deb) * 3.5, (fin - t) * 3.5)); cd, cg = bras2d(g, t); R = repos; aL = (8 + 3 * nz(t, ph + 2), 10); devant = bool(obj); gd = False
+        if allure: tour = .38 * sens
+        repos = (152 + 2 * nz(t, ph), mn[1]); L = lambda A, B, v: (lerp(A[0], B[0], v), lerp(A[1], B[1], v)); v = E(min((t - deb) * (1.5 if g == 'consulte' else 3.5), (fin - t) * 3.5)); cd, cg = bras2d(g, t); R = repos; aL = (8 + 3 * nz(t, ph + 2), 10); devant = bool(obj); gd = False
         if parle and g in ('', 'parle'): R = L(repos, (168 + 8 * math.sin(t * 5 + ph), 186 + 12 * math.sin(t * 6.3 + ph)), v); aL = (lerp(aL[0], 24 - 6 * math.sin(t * 5.6), v), lerp(10, 62 + 16 * math.sin(t * 6.1 + ph), v)); devant = gd = True
         if cd: R = L(repos, cd, v); devant = True
         if cg: aL = ik(shL, L((49, mn[1]), cg, v), l1, l2, True); aL = tuple(aL); gd = True
         if tenu and not cd: R = (128, 204 + 3 * nz(t, ph)); devant = True
+        if g == 'consulte' and v > .6: e['looky'] = .7; e['lookx'] = .15
         if g in ('mange', 'boit') and v > .5: e = mix(e, ex('eating'), .8 if not parle else .2); e['mouth'] = max(m * .9, .12 + .15 * abs(math.sin(t * 10)))
-        aR = ik(sh, R, l1, l2); tot = aR[0] + aR[1]; tn = s.tenu2d(obj, tot, mn) if obj and (tenu or g in ('montre', 'donne', 'mange', 'boit', 'tient', 'telephone', 'photo')) else ''
+        aR = ik(sh, R, l1, l2); jb = (0, 0)
+        if marche or g in ('court', 'marche'):        # marche et course : les jambes et les bras bougent
+            vite = allure == 'court' or g == 'court'; w = t * (13 if vite else 8.5) + ph; A = 34 if vite else 20; jb = (A * math.sin(w), -A * math.sin(w))
+            if not cd and not (tenu and obj): aR = (aR[0] + A * .8 * math.sin(w), aR[1] - (40 if vite else 10))
+            if not cg: aL = (aL[0] - A * .8 * math.sin(w), aL[1] + (40 if vite else 10))
+        tot = aR[0] + aR[1]; tn = s.tenu2d(obj, tot, mn) if obj and (tenu or g in ('montre', 'donne', 'mange', 'boit', 'tient', 'telephone', 'consulte', 'photo')) else ''
         kw = {}; D = s.D[s.scene(i)['lieu']]
         if a.get('place') == 'comptoir' and D.get('tenue') and kind == 'g' and f['modele'] in ('vendeur', 'obaachan'): kw = dict(apron=D['tenue'].get('tablier'), apron_txt=D['tenue'].get('texte', ''), headband=D['tenue'].get('bandeau'))
         pen = 0; saut = 0
         if g == 'danse': pen = 9 * math.sin(t * 6); saut = abs(math.sin(t * 6)) * 10
         if g == 'saute': saut = abs(math.sin((t - deb) * 7)) * 48
-        if g in ('court', 'marche') or marche: saut = abs(math.sin(t * 9)) * 9; pen = 3 * math.sin(t * 9)
+        if g in ('court', 'marche') or marche: vite = allure == 'court' or g == 'court'; w = t * (13 if vite else 8.5) + ph; saut = abs(math.cos(w)) * (16 if vite else 7); pen = (9 if vite else 3) * (sens or 0) + 2 * math.sin(w)
         if g == 'salue_bas': pen = 16 * v
         pid = f'p{list(s.persos).index(q)}z'
-        o = pose(fn(**kw), pid, kind, e, armR=aR, armL=aL, holdR=tn, browc=bc, armR_front=devant, armL_front=gd, head=2 * nz(t, ph) + 3 * m * math.sin(t * 8) + (14 * math.sin(t * 9) * v if g == 'refuse' else 0), up=1.2 * nz(t, ph, .6) + pen, turn=tour)
+        o = pose(fn(**kw), pid, kind, e, armR=aR, armL=aL, holdR=tn, browc=bc, armR_front=devant, armL_front=gd, head=2 * nz(t, ph) + 3 * m * math.sin(t * 8) + (14 * math.sin(t * 9) * v if g == 'refuse' else 0), up=1.2 * nz(t, ph, .6) + pen, turn=tour, legs=jb)
         if D.get('sans_chaussures'): o = re.sub(r'<rect x="(58|98|59|97|60|96)" y="36\d" width="4\d"([^>]*?)fill="#[0-9A-Fa-f]{6}"', lambda m: f'<rect x="{67 if int(m[1]) < 80 else 101}" y="362" width="32"{m[2]}fill="#DDD6C8"', o)
         o = place(o, X, Y - saut * S - 3 * abs(math.sin(t * 7)) * m * S, S, turn=tour); return dict(svg=f'<g filter="url(#colle)">{o}</g>' if s.style in ('papier', 'magazine') else o)
     def tenu2d(s, obj, tot, mn):
-        o = s.carte if obj == 'carte' else f'<g transform="translate(0 -6) scale(.72)">{PLATS[obj][1](False)}</g>' if obj in PLATS else f'<text text-anchor="middle" y="4" font-size="52" font-family="Noto Color Emoji">{html.escape(obj)}</text>'
+        o = s.carte if obj == 'carte' else f'<g transform="translate(0 -6) scale(.72)">{PLATS[obj][1](False)}</g>' if obj in PLATS else objets.svg(obj)
         return f'<g transform="translate({mn[0]} {mn[1]}) rotate({-tot:.1f})">{o}</g>'
     # ------------------------------------------------ textes
     def boite(s, b, haut, o=1., bas=None):
@@ -266,7 +302,7 @@ class Film:
         """Tout ce que la page doit charger."""
         objs = {o for p in s.P for o in [p['objet']] if o}; vb = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 120 120" width="256" height="256"><defs>' + defs() + '</defs>'
         car = s.carte.replace('translate(-6 -62)', 'translate(-32 -50) scale(1.55)')
-        O = {o: vb + (car if o == 'carte' else PLATS[o][1](False)) + '</svg>' if o == 'carte' or o in PLATS else o for o in objs}; m = f'projets/{s.id}/effets.js'
+        O = {o: vb + (car if o == 'carte' else PLATS[o][1](False)) + '</svg>' if o == 'carte' or o in PLATS else vb + f'<g transform="translate(0 20)">{objets.svg(o)}</g></svg>' for o in objs}; m = f'projets/{s.id}/effets.js'
         lx = {sc['lieu'] for sc in s.f['scenes']}
         return dict(W=s.W, H=s.H, style=s.style, lieux={l: s.D[l]['js'] for l in lx}, persos3d={k: s.persos[k] for k in s.en3d}, objets=O, ecran=s.f.get('couleur_fond') or '', plat=next((o for o in objs if o in PLATS), ''), carte=os.path.relpath(os.path.abspath(d + '/carte.png'), RACINE) if os.path.exists(d + '/carte.png') else '', effets_module=m if os.path.exists(os.path.join(RACINE, m)) else '')
 async def rendre(film, tl, d, out, images):

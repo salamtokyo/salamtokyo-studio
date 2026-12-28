@@ -1,6 +1,6 @@
-{"telephone":{"plans":[1,3],"debut":0.35,"pages":["p13","p26","p30"],"cible":"p34","titre":"SALAM TOKYO GUIDE · PAGE 34"},
- "mini":[{"plan":2,"pose":"pointe_gauche","de":[1.05,0.97],"a":[0.9,0.95],"taille":0.17},
-         {"plan":9,"pose":"pointe_gauche","de":[1.05,0.62],"a":[0.9,0.6],"taille":0.15},
-         {"plan":10,"pose":"pointe_droite","de":[-0.05,0.97],"a":[0.14,0.95],"taille":0.15},
-         {"plan":11,"pose":"salue","de":[0.88,1.05],"a":[0.88,0.97],"taille":0.15}],
+{"telephone":{"plans":[1,3],"debut":0.9,"pages":["p13","p26","p30"],"cible":"p34","titre":"SALAM TOKYO GUIDE · PAGE 34"},
+ "mini":[{"plan":2,"pose":"pointe_haut","miroir":true,"de":[1.12,1.0],"a":[0.85,1.0],"taille":0.18,"depuis":0.3},
+         {"plan":3,"pose":"pointe_haut","miroir":true,"de":[0.85,1.0],"a":[0.85,1.0],"taille":0.18},
+         {"plan":9,"pose":"pointe_haut","de":[-0.12,0.8],"a":[0.17,0.8],"taille":0.15},
+         {"plan":10,"pose":"pointe_droite","de":[-0.12,0.45],"a":[0.2,0.45],"taille":0.15,"depuis":0.5}],
  "fleche":[10],"carte":[10]}

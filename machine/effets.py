@@ -61,15 +61,16 @@ function telephone(g, W, H, k, u) {
     g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = W * 0.03; g.drawImage(im, x, y, w, h); g.restore();
   }
 }
-// mini Amira qui se déplace et montre
+// mini Amira façon animé : tête, buste et petite main, sans fond ; elle parle (bouche) et montre ce qu'elle explique
 function mini(g, W, H, k, u, t) {
   for (const M of SPEC.mini || []) {
     if (M.plan !== k) continue;
-    const a = E(u / 0.25), mv = E((u - (M.depuis || 0.2)) / 0.6), im = IMG['mini_' + M.pose];
-    const x = W * (M.de[0] + (M.a[0] - M.de[0]) * mv), y = H * (M.de[1] + (M.a[1] - M.de[1]) * mv) + Math.sin(t * 6) * H * 0.004;
-    const h = H * (M.taille || 0.2), w = h * im.width / im.height;
-    g.save(); g.globalAlpha = a; g.translate(x, y); if (M.miroir) g.scale(-1, 1);
-    g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.ellipse(0, -h * 0.5, w * 0.42, h * 0.56, 0, 0, Math.PI * 2); g.fill();
+    const a = E(u / 0.25) * (M.jusqu ? 1 - E((u - M.jusqu) / 0.25) : 1), mv = E((u - (M.depuis || 0.15)) / 0.5);
+    const parle = M.parle !== false && Math.floor(t * 8.5) % 2 === 0, im = IMG['mini_' + M.pose + (parle ? '_b' : '')] || IMG['mini_' + M.pose];
+    const x = W * (M.de[0] + (M.a[0] - M.de[0]) * mv), y = H * (M.de[1] + (M.a[1] - M.de[1]) * mv) + Math.sin(t * 5) * H * 0.003;
+    const h = H * (M.taille || 0.16), w = h * im.width / im.height, pop = 0.8 + 0.2 * E(u / 0.3);
+    g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(pop * (M.miroir ? -1 : 1), pop);
+    g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = W * 0.02; g.shadowOffsetY = W * 0.006;
     g.drawImage(im, -w / 2, -h, w, h); g.restore();
   }
 }
@@ -77,7 +78,11 @@ function fleche(g, W, H, t, a) {
   const y = H * 0.83 + Math.sin(t * 7) * H * 0.012, x = W * 0.5;
   g.save(); g.globalAlpha = a;
   g.fillStyle = '#2F6B4F'; rond(g, x - W * 0.33, y - H * 0.075, W * 0.66, H * 0.05, H * 0.025); g.fill();
-  g.fillStyle = '#FFFFFF'; g.font = `900 ${W * 0.045}px Nunito, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('💬 Comment HALAL', x, y - H * 0.05);
+  g.fillStyle = '#FFFFFF'; g.font = `900 ${W * 0.045}px Nunito, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Comment HALAL', x + W * 0.035, y - H * 0.05);
+  const bx = x - W * 0.25, by = y - H * 0.05;              // petite bulle dessinée (pas d'emoji)
+  g.fillStyle = '#FFFFFF'; rond(g, bx - W * 0.035, by - W * 0.026, W * 0.07, W * 0.048, W * 0.014); g.fill();
+  g.beginPath(); g.moveTo(bx - W * 0.016, by + W * 0.02); g.lineTo(bx - W * 0.026, by + W * 0.038); g.lineTo(bx + W * 0.002, by + W * 0.02); g.fill();
+  g.fillStyle = '#2F6B4F'; for (const d of [-1, 0, 1]) { g.beginPath(); g.arc(bx + d * W * 0.017, by - W * 0.002, W * 0.006, 0, 7); g.fill(); }
   g.fillStyle = '#F2C94C'; g.strokeStyle = '#1F2A24'; g.lineWidth = W * 0.008;
   g.beginPath(); g.moveTo(x - W * 0.07, y); g.lineTo(x + W * 0.07, y); g.lineTo(x, y + H * 0.06); g.closePath(); g.fill(); g.stroke();
   g.restore();
@@ -102,7 +107,9 @@ def main(eid, spec_path):
     if T:
         for n in ['cover', *T['pages'], T['cible']]: img[n] = data(ROOT / f'machine/guide/{n}.png', 720)
     if spec.get('carte'): img['carte'] = data(ROOT / 'machine/guide/halalcard.png', 540)
-    for M in spec.get('mini', []): img['mini_' + M['pose']] = data(ROOT / f"machine/mini/{M['pose']}.png", 320, 'PNG')
+    for M in spec.get('mini', []):
+        img['mini_' + M['pose']] = data(ROOT / f"machine/mini/{M['pose']}.png", 360, 'PNG')
+        if (ROOT / f"machine/mini/{M['pose']}_b.png").exists(): img['mini_' + M['pose'] + '_b'] = data(ROOT / f"machine/mini/{M['pose']}_b.png", 360, 'PNG')
     js = f"// {eid} : effets générés par machine/effets.py (téléphone, mini Amira, bulle, Halal Card).\n" + \
          JS.replace('__SPEC__', json.dumps(spec)).replace('__IMG__', json.dumps(img))
     (ROOT / f'projets/{eid}/effets.js').write_text(js)
