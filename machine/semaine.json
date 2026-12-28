@@ -717,7 +717,7 @@
    "id": "t2612291",
    "date": "2026-12-29",
    "heure": "12:30",
-   "statut": "en_rendu",
+   "statut": "a_valider",
    "concept_ok": true,
    "scenario": "etiquette",
    "offre": "guide",
@@ -728,7 +728,12 @@
    "page": null,
    "incruste": true,
    "outro_faite": true,
-   "lance_le": "2026-12-28"
+   "lance_le": "2026-12-28",
+   "controle": {
+    "ok": true,
+    "problemes": [],
+    "note": "Vérifiée image par image par Claude."
+   }
   },
   {
    "id": "h2612291",
