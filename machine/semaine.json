@@ -712,6 +712,40 @@
     ],
     "note": "Vérifiée image par image par Claude."
    }
+  },
+  {
+   "id": "t2612291",
+   "date": "2026-12-29",
+   "heure": "12:30",
+   "statut": "en_rendu",
+   "concept_ok": true,
+   "scenario": "etiquette",
+   "offre": "guide",
+   "decor": "terrasse",
+   "intro": "carte_postale",
+   "titre": "HE TIPPED ¥1,000 IN TOKYO.",
+   "accroche": "HE TIPPED ¥1,000.",
+   "page": null,
+   "incruste": true,
+   "outro_faite": true,
+   "lance_le": "2026-12-28"
+  },
+  {
+   "id": "h2612291",
+   "date": "2026-12-29",
+   "heure": "19:00",
+   "statut": "en_rendu",
+   "concept_ok": true,
+   "scenario": "femmes",
+   "offre": "guide",
+   "decor": "donki",
+   "intro": "tampon",
+   "titre": "WILL PEOPLE STARE AT YOUR HIJAB?",
+   "accroche": "HIJAB IN TOKYO?",
+   "page": null,
+   "incruste": true,
+   "outro_faite": true,
+   "lance_le": "2026-12-28"
   }
  ],
  "maj": "2026-12-24T21:50:47Z"

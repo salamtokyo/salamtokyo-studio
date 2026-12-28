@@ -1,0 +1,52 @@
+{
+ "nom": "Terrasse de nuit",
+ "description": "Terrasse de café nocturne à Tokyo en bordure de la rue animée : deux petites tables rondes en métal, chaises assorties, lanterne chaude sur la table, auvent rayé, guirlande, néons et passants dans la rue.",
+ "plats": [],
+ "ambiance": "rue",
+ "interieur": false,
+ "places": {
+  "yusuf": [
+   -0.52,
+   0,
+   0.0
+  ],
+  "amira": [
+   0.26,
+   0,
+   -0.2
+  ],
+  "marchand": [
+   1.02,
+   0,
+   -1.9
+  ],
+  "client1": [
+   0.15,
+   0,
+   -2.3
+  ],
+  "client2": [
+   -1.1,
+   0,
+   -2.7
+  ]
+ },
+ "large": [
+  [
+   0.12,
+   1.5,
+   5.0,
+   0.12,
+   1.3,
+   -1.0
+  ],
+  [
+   0.08,
+   1.5,
+   4.6,
+   0.12,
+   1.3,
+   -1.0
+  ]
+ ]
+}
