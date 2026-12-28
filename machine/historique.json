@@ -267,7 +267,16 @@
     "tiktok": "6b2fd7c773b72b98a4299686",
     "youtube": "6b2fd7c7b240e18b87fcae7b"
    },
-   "mesures": {}
+   "mesures": {
+    "vues": 1781,
+    "duree_moyenne_s": 21.26,
+    "duree_s": 66.193,
+    "retention": 0.32,
+    "partages": 6,
+    "enregistrements": 31,
+    "commentaires": 4,
+    "releve": "2026-12-28 (Buffer)"
+   }
   },
   {
    "id": "x2612303",
@@ -286,7 +295,16 @@
     "tiktok": "6b30d278eecc05c0d3e2b0fd",
     "youtube": "6b30d278099bea9d03ee6b73"
    },
-   "mesures": {}
+   "mesures": {
+    "vues": 1288,
+    "duree_moyenne_s": 15.01,
+    "duree_s": 45.6,
+    "retention": 0.33,
+    "partages": 3,
+    "enregistrements": 15,
+    "commentaires": 2,
+    "releve": "2026-12-28 (Buffer)"
+   }
   },
   {
    "id": "w2612281",
@@ -305,7 +323,16 @@
     "tiktok": "6b3106f7099bea9d03025297",
     "youtube": "6b3106f77b4f623d926b03c7"
    },
-   "mesures": {}
+   "mesures": {
+    "vues": 309,
+    "duree_moyenne_s": 7.11,
+    "duree_s": 70.8,
+    "retention": 0.1,
+    "partages": 1,
+    "enregistrements": 1,
+    "commentaires": 0,
+    "releve": "2026-12-28 (Buffer)"
+   }
   },
   {
    "id": "x2612292",
@@ -324,7 +351,16 @@
     "tiktok": "6b3137270bfafb393b91bf70",
     "youtube": "6b313727cd21efd262a01770"
    },
-   "mesures": {}
+   "mesures": {
+    "vues": 162,
+    "duree_moyenne_s": 10.9,
+    "duree_s": 56.7,
+    "retention": 0.19,
+    "partages": 0,
+    "enregistrements": 2,
+    "commentaires": 0,
+    "releve": "2026-12-28 (Buffer)"
+   }
   },
   {
    "id": "v2612281",
