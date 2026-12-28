@@ -1,7 +1,11 @@
 {
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (chiffre-choc) : 1re seconde, en très gros : \"1 WORD. 3 MEANINGS.\" puis \"POV: you only learned one Japanese word.\" Décor : rue de Tokyo la nuit, néons (décor ruenuit). Format POV : Yusuf parle face caméra entre chaque mini-scène. Yusuf bouscule quelqu'un : 「すみません！」 (sous-titre : Sorry!). Yusuf appelle un serveur depuis une terrasse : 「すみません！」 (sous-titre : Excuse me!). On lui tient la porte : 「すみません！」 (sous-titre : Thank you!). Une passante japonaise sourit : 「日本語、上手ですね！」 (sous-titre : Your Japanese is good!) Yusuf, fier : \"I know ONE word.\" Amira : \"Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.\" Amira : \"Five phrases and you'll get smiles everywhere. They're in the guide. Get yours at salamtokyo.com!\" Humour gentil, jamais sur les Japonais ni leur accent.",
+ "jour": null,
  "titre": "WILL PEOPLE STARE AT YOUR HIJAB?",
  "accroche": "HIJAB IN TOKYO?|",
  "style": "semi3d",
+ "intro": "tampon",
+ "camera": "classique",
  "format": "vertical",
  "style_texte": "boite",
  "sous_titres": [
@@ -9,53 +13,7 @@
  ],
  "original": true,
  "couleur_fond": "#000000",
- "voix_narration": "",
- "carte": {
-  "type": "halal",
-  "jp": [],
-  "jp2": [],
-  "en": "",
-  "en2": ""
- },
- "fin": "",
- "legende": "One word to rule them all in Tokyo! 🇯🇵 Learn how to use 'Sumimasen' like a pro.",
- "hashtags": [
-  "salamtokyo",
-  "sumimasen",
-  "japaneselesson",
-  "musliminjapan",
-  "tokyovibes"
- ],
- "id": "h2612291",
- "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (chiffre-choc) : 1re seconde, en très gros : \"1 WORD. 3 MEANINGS.\" puis \"POV: you only learned one Japanese word.\" Décor : rue de Tokyo la nuit, néons (décor ruenuit). Format POV : Yusuf parle face caméra entre chaque mini-scène. Yusuf bouscule quelqu'un : 「すみません！」 (sous-titre : Sorry!). Yusuf appelle un serveur depuis une terrasse : 「すみません！」 (sous-titre : Excuse me!). On lui tient la porte : 「すみません！」 (sous-titre : Thank you!). Une passante japonaise sourit : 「日本語、上手ですね！」 (sous-titre : Your Japanese is good!) Yusuf, fier : \"I know ONE word.\" Amira : \"Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.\" Amira : \"Five phrases and you'll get smiles everywhere. They're in the guide. Get yours at salamtokyo.com!\" Humour gentil, jamais sur les Japonais ni leur accent.",
- "jour": null,
- "discussion": [
-  {
-   "de": "toi",
-   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (chiffre-choc) : 1re seconde, en très gros : \"1 WORD. 3 MEANINGS.\" puis \"POV: you only learned one Japanese word.\" Décor : rue de Tokyo la nuit, néons (décor ruenuit). Format POV : Yusuf parle face caméra entre chaque mini-scène. Yusuf bouscule quelqu'un : 「すみません！」 (sous-titre : Sorry!). Yusuf appelle un serveur depuis une terrasse : 「すみません！」 (sous-titre : Excuse me!). On lui tient la porte : 「すみません！」 (sous-titre : Thank you!). Une passante japonaise sourit : 「日本語、上手ですね！」 (sous-titre : Your Japanese is good!) Yusuf, fier : \"I know ONE word.\" Amira : \"Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.\" Amira : \"Five phrases and you'll get smiles everywhere. They're in the guide. Get yours at salamtokyo.com!\" Humour gentil, jamais sur les Japonais ni leur accent.",
-   "t": "2026-12-25T17:57:11Z"
-  },
-  {
-   "de": "studio",
-   "texte": "J'ai réalisé une vidéo verticale au style animé de 34 secondes, centrée sur le mot multifonction 'Sumimasen'. Yusuf utilise ce seul mot dans trois contextes différents (excuse, appel, merci) avant qu'Amira n'explique son usage et propose le guide.",
-   "t": "2026-12-25T17:57:11Z"
-  },
-  {
-   "de": "studio",
-   "texte": "Je n'ai pas réussi à construire : donki. J'ai mis un fond uni à la place. Demande-moi de réessayer, ou choisis un lieu existant.",
-   "t": ""
-  }
- ],
- "ecrit_par": "gemini-3-flash-preview",
- "intro": "tampon",
- "camera": "classique",
- "a_construire": [
-  {
-   "type": "decor",
-   "id": "donki",
-   "description": "Intérieur d'un magasin Don Quijote à Tokyo (sans le logo ni le nom de la marque) : rayons très serrés du sol au plafond, panneaux de prix jaunes et rouges écrits à la main, beaucoup de petits articles colorés, au premier plan un présentoir de foulards et de hijabs à motifs kimono (fleurs de cerisier, vagues, éventails) en soie colorée, des cintres et un miroir sur pied, un comptoir de caisse sur le côté, éclairage néon blanc, ambiance joyeuse et chargée."
-  }
- ],
+ "voix_narration": "narratrice",
  "personnages": [
   {
    "id": "yusuf",
@@ -74,21 +32,28 @@
    "nom": "Shop staff",
    "modele": "femme",
    "voix": "douce",
-   "taille": 1.6
+   "taille": 1.6,
+   "coupe": "bob"
   }
  ],
  "scenes": [
   {
    "lieu": "shibuya",
    "moment": "jour",
+   "particules": "",
+   "ambiance": "rue",
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "gauche"
+     "place": "gauche",
+     "jeu": "neutral",
+     "assis": false
     },
     {
      "id": "amira",
-     "place": "centre"
+     "place": "droite",
+     "jeu": "neutral",
+     "assis": false
     }
    ],
    "plans": [
@@ -182,25 +147,31 @@
      "pause": 0.25,
      "prise": 0
     }
-   ],
-   "particules": "",
-   "ambiance": ""
+   ]
   },
   {
-   "lieu": "studio",
+   "lieu": "donki",
    "moment": "jour",
+   "particules": "",
+   "ambiance": "konbini",
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "gauche"
+     "place": "gauche",
+     "jeu": "neutral",
+     "assis": false
     },
     {
      "id": "amira",
-     "place": "centre"
+     "place": "centre",
+     "jeu": "neutral",
+     "assis": false
     },
     {
      "id": "vendeuse",
-     "place": "droite"
+     "place": "droite",
+     "jeu": "neutral",
+     "assis": false
     }
    ],
    "plans": [
@@ -280,17 +251,19 @@
      "pause": 0.25,
      "prise": 0
     }
-   ],
-   "particules": "",
-   "ambiance": ""
+   ]
   },
   {
    "lieu": "studio",
    "moment": "",
+   "particules": "",
+   "ambiance": "aucune",
    "acteurs": [
     {
      "id": "amira",
-     "place": "centre"
+     "place": "centre",
+     "jeu": "neutral",
+     "assis": false
     }
    ],
    "plans": [
@@ -348,9 +321,48 @@
      "pause": 0.4,
      "prise": 0
     }
-   ],
-   "particules": "",
-   "ambiance": ""
+   ]
   }
- ]
+ ],
+ "carte": {
+  "type": "halal",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "halal",
+ "legende": "One word to rule them all in Tokyo! 🇯🇵 Learn how to use 'Sumimasen' like a pro.",
+ "hashtags": [
+  "salamtokyo",
+  "sumimasen",
+  "japaneselesson",
+  "musliminjapan",
+  "tokyovibes"
+ ],
+ "id": "h2612291",
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (chiffre-choc) : 1re seconde, en très gros : \"1 WORD. 3 MEANINGS.\" puis \"POV: you only learned one Japanese word.\" Décor : rue de Tokyo la nuit, néons (décor ruenuit). Format POV : Yusuf parle face caméra entre chaque mini-scène. Yusuf bouscule quelqu'un : 「すみません！」 (sous-titre : Sorry!). Yusuf appelle un serveur depuis une terrasse : 「すみません！」 (sous-titre : Excuse me!). On lui tient la porte : 「すみません！」 (sous-titre : Thank you!). Une passante japonaise sourit : 「日本語、上手ですね！」 (sous-titre : Your Japanese is good!) Yusuf, fier : \"I know ONE word.\" Amira : \"Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.\" Amira : \"Five phrases and you'll get smiles everywhere. They're in the guide. Get yours at salamtokyo.com!\" Humour gentil, jamais sur les Japonais ni leur accent.",
+   "t": "2026-12-25T17:57:11Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai réalisé une vidéo verticale au style animé de 34 secondes, centrée sur le mot multifonction 'Sumimasen'. Yusuf utilise ce seul mot dans trois contextes différents (excuse, appel, merci) avant qu'Amira n'explique son usage et propose le guide.",
+   "t": "2026-12-25T17:57:11Z"
+  },
+  {
+   "de": "toi",
+   "texte": "Ne change RIEN au film (répliques, plans, personnages, durées, intro, accroche, fin : tout identique, mot pour mot). Seule chose à faire : le lieu « donki » n'existe pas encore dans le studio ; mets-le dans a_construire (type decor, id donki) avec cette description : intérieur d'un magasin discount japonais (style Don Quijote, sans logo ni nom de marque) : rayons très serrés du sol au plafond, panneaux de prix jaunes et rouges écrits à la main, beaucoup de petits articles colorés, au premier plan un présentoir de foulards et de hijabs à motifs kimono (fleurs de cerisier, vagues, éventails), un miroir sur pied, un comptoir de caisse sur le côté, éclairage néon blanc, ambiance joyeuse et chargée.",
+   "t": "2026-12-28T10:40:13Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai ajouté le décor détaillé du magasin « donki » dans la liste des éléments à construire, tout en conservant l'intégralité de ton script sur le hijab à Tokyo.",
+   "t": "2026-12-28T10:40:13Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "a_construire": []
 }

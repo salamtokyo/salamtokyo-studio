@@ -1,0 +1,22 @@
+{
+  "nom": "Magasin discount",
+  "description": "Intérieur d'un magasin discount japonais débordant d'articles : rayons serrés du sol au plafond, panneaux de prix jaunes et rouges écrits à la main, petits articles colorés partout, présentoir de foulards et hijabs à motifs kimono, miroir sur pied, comptoir de caisse sur le côté, éclairage néon blanc.",
+  "plats": [],
+  "ambiance": "konbini",
+  "interieur": true,
+  "places": {
+    "yusuf": [-0.42, 0, 0.0],
+    "amira": [0.3, 0, -0.15],
+    "marchand": [1.95, 0, -1.35],
+    "client1": [-1.05, 0, -2.5],
+    "client2": [0.0, 0, -2.8]
+  },
+  "large": [
+    [0.08, 1.5, 5.0, 0.05, 1.3, -1.0],
+    [0.05, 1.5, 4.6, 0.08, 1.3, -1.0]
+  ],
+  "emoji": "🛍️",
+  "stand": true,
+  "idees": "shopping, foulards, hijabs, petits prix, bazar joyeux",
+  "nom_en": "Discount Store"
+}
