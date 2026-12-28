@@ -1,0 +1,473 @@
+{
+ "titre": "HE TIPPED ¥1,000 IN TOKYO.",
+ "accroche": "HE TIPPED ¥1,000.|",
+ "style": "semi3d",
+ "format": "vertical",
+ "style_texte": "boite",
+ "sous_titres": [
+  "en"
+ ],
+ "original": true,
+ "couleur_fond": "#000000",
+ "voix_narration": "",
+ "carte": {
+  "type": "halal",
+  "jp": [],
+  "jp2": [],
+  "en": "",
+  "en2": ""
+ },
+ "fin": "",
+ "legende": "One word to rule them all in Tokyo! 🇯🇵 Learn how to use 'Sumimasen' like a pro.",
+ "hashtags": [
+  "salamtokyo",
+  "sumimasen",
+  "japaneselesson",
+  "musliminjapan",
+  "tokyovibes"
+ ],
+ "id": "t2612291",
+ "prompt": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (chiffre-choc) : 1re seconde, en très gros : \"1 WORD. 3 MEANINGS.\" puis \"POV: you only learned one Japanese word.\" Décor : rue de Tokyo la nuit, néons (décor ruenuit). Format POV : Yusuf parle face caméra entre chaque mini-scène. Yusuf bouscule quelqu'un : 「すみません！」 (sous-titre : Sorry!). Yusuf appelle un serveur depuis une terrasse : 「すみません！」 (sous-titre : Excuse me!). On lui tient la porte : 「すみません！」 (sous-titre : Thank you!). Une passante japonaise sourit : 「日本語、上手ですね！」 (sous-titre : Your Japanese is good!) Yusuf, fier : \"I know ONE word.\" Amira : \"Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.\" Amira : \"Five phrases and you'll get smiles everywhere. They're in the guide. Get yours at salamtokyo.com!\" Humour gentil, jamais sur les Japonais ni leur accent.",
+ "jour": null,
+ "discussion": [
+  {
+   "de": "toi",
+   "texte": "Série Salam Tokyo : Yusuf (garçon, veste verte, un peu trop sûr de lui) et Amira (fille, hijab rose, rapide, taquine, toujours une solution d'avance), deux touristes musulmans à Tokyo. Vidéo verticale de 30 à 35 secondes, rythme rapide, pas de musique (sons d'ambiance seulement). Dialogues en anglais avec sous-titres ; les Japonais parlent en japonais, sous-titrés en anglais. Garde mot pour mot les répliques écrites ci-dessous. Pas de vraie marque, pas de vraie personne, pas de prix du guide ni de code promo. Fin : carton de la série « Comment HALAL » (fin = halal), dernière réplique d'Amira « Get yours at salamtokyo.com! ». INTRO (chiffre-choc) : 1re seconde, en très gros : \"1 WORD. 3 MEANINGS.\" puis \"POV: you only learned one Japanese word.\" Décor : rue de Tokyo la nuit, néons (décor ruenuit). Format POV : Yusuf parle face caméra entre chaque mini-scène. Yusuf bouscule quelqu'un : 「すみません！」 (sous-titre : Sorry!). Yusuf appelle un serveur depuis une terrasse : 「すみません！」 (sous-titre : Excuse me!). On lui tient la porte : 「すみません！」 (sous-titre : Thank you!). Une passante japonaise sourit : 「日本語、上手ですね！」 (sous-titre : Your Japanese is good!) Yusuf, fier : \"I know ONE word.\" Amira : \"Sumimasen means sorry, excuse me AND thank you. Honestly, you're doing fine.\" Amira : \"Five phrases and you'll get smiles everywhere. They're in the guide. Get yours at salamtokyo.com!\" Humour gentil, jamais sur les Japonais ni leur accent.",
+   "t": "2026-12-25T17:57:11Z"
+  },
+  {
+   "de": "studio",
+   "texte": "J'ai réalisé une vidéo verticale au style animé de 34 secondes, centrée sur le mot multifonction 'Sumimasen'. Yusuf utilise ce seul mot dans trois contextes différents (excuse, appel, merci) avant qu'Amira n'explique son usage et propose le guide.",
+   "t": "2026-12-25T17:57:11Z"
+  }
+ ],
+ "ecrit_par": "gemini-3-flash-preview",
+ "intro": "carte_postale",
+ "camera": "classique",
+ "a_construire": [],
+ "personnages": [
+  {
+   "id": "yusuf",
+   "nom": "Yusuf",
+   "modele": "yusuf",
+   "voix": "jeune_homme"
+  },
+  {
+   "id": "amira",
+   "nom": "Amira",
+   "modele": "amira",
+   "voix": "jeune_femme"
+  },
+  {
+   "id": "serveur",
+   "nom": "Waiter",
+   "modele": "humain",
+   "change": true,
+   "voix": "homme_energique",
+   "taille": 1.7,
+   "peau": "#EBC29C",
+   "cheveux": "#1E1E1E",
+   "coupe": "court",
+   "haut": "#FFFFFF",
+   "interieur": "#FFFFFF",
+   "bas": "#1E1E1E",
+   "tablier": "#1F2A24"
+  },
+  {
+   "id": "obaachan",
+   "nom": "Shop owner",
+   "modele": "obaachan",
+   "voix": "douce"
+  }
+ ],
+ "scenes": [
+  {
+   "lieu": "terrasse",
+   "moment": "jour",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche"
+    },
+    {
+     "id": "serveur",
+     "place": "centre"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "Great service! Keep the change.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "donne",
+     "objet": "💴",
+     "vers": "serveur",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 3.0,
+     "pause": 0.25,
+     "prise": 0
+    },
+    {
+     "qui": "serveur",
+     "texte": "ありがとうございました！",
+     "langue": "ja",
+     "trad": {
+      "en": "Thank you very much!"
+     },
+     "jeu": "happy",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2.2,
+     "pause": 0.25,
+     "prise": 0
+    }
+   ],
+   "particules": "",
+   "ambiance": ""
+  },
+  {
+   "lieu": "shibuya",
+   "moment": "jour",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche"
+    },
+    {
+     "id": "serveur",
+     "place": "centre"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "serveur",
+     "texte": "お客様！お忘れ物です！",
+     "langue": "ja",
+     "trad": {
+      "en": "Sir! You forgot this!"
+     },
+     "jeu": "surprised",
+     "geste": "court",
+     "objet": "💴",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "secousse",
+     "son": "pas",
+     "ecran": "",
+     "duree": 2.8,
+     "pause": 0.25,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "No, no, it's for you! A tip!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "parle",
+     "objet": "",
+     "vers": "serveur",
+     "autres": "worried",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2.6,
+     "pause": 0.25,
+     "prise": 0
+    },
+    {
+     "qui": "serveur",
+     "texte": "いえいえ、受け取れません！",
+     "langue": "ja",
+     "trad": {
+      "en": "No, no, I can't accept it!"
+     },
+     "jeu": "worried",
+     "geste": "donne",
+     "objet": "💴",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.0,
+     "pause": 0.25,
+     "prise": 0
+    }
+   ],
+   "particules": "",
+   "ambiance": ""
+  },
+  {
+   "lieu": "shibuya",
+   "moment": "jour",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche"
+    },
+    {
+     "id": "amira",
+     "place": "centre"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "He ran after me to give my money back?!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "surprised",
+     "geste": "hausse",
+     "objet": "",
+     "vers": "amira",
+     "autres": "smug",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.0,
+     "pause": 0.25,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Wait, let me check the guide.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "telephone",
+     "objet": "📱",
+     "vers": "yusuf",
+     "autres": "skeptic",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "",
+     "duree": 2.6,
+     "pause": 0.25,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Page 30: no tipping in Japan. It can even embarrass the staff.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "telephone",
+     "objet": "📱",
+     "vers": "yusuf",
+     "autres": "surprised",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 4.4,
+     "pause": 0.25,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "So I just say thank you?",
+     "langue": "en",
+     "trad": {},
+     "jeu": "worried",
+     "geste": "parle",
+     "objet": "",
+     "vers": "amira",
+     "autres": "smug",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2.2,
+     "pause": 0.25,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "And bow a little. Try it!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2.2,
+     "pause": 0.25,
+     "prise": 0
+    }
+   ],
+   "particules": "",
+   "ambiance": ""
+  },
+  {
+   "lieu": "konbini",
+   "moment": "jour",
+   "acteurs": [
+    {
+     "id": "yusuf",
+     "place": "gauche"
+    },
+    {
+     "id": "amira",
+     "place": "centre"
+    },
+    {
+     "id": "obaachan",
+     "place": "droite"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "yusuf",
+     "texte": "ありがとうございます！",
+     "langue": "ja",
+     "trad": {
+      "en": "Thank you!"
+     },
+     "jeu": "happy",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "obaachan",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "NO TIP. JUST A BOW.",
+     "duree": 2.6,
+     "pause": 0.25,
+     "prise": 0
+    },
+    {
+     "qui": "obaachan",
+     "texte": "まあ、ご丁寧に！ありがとうございました！",
+     "langue": "ja",
+     "trad": {
+      "en": "Oh, how polite! Thank you!"
+     },
+     "jeu": "delight",
+     "geste": "salue_bas",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 3.2,
+     "pause": 0.25,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "See? Perfect.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "laugh",
+     "geste": "victoire",
+     "objet": "",
+     "vers": "",
+     "autres": "happy",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 1.8,
+     "pause": 0.25,
+     "prise": 0
+    }
+   ],
+   "particules": "",
+   "ambiance": ""
+  },
+  {
+   "lieu": "studio",
+   "moment": "",
+   "acteurs": [
+    {
+     "id": "amira",
+     "place": "centre"
+    }
+   ],
+   "plans": [
+    {
+     "qui": "amira",
+     "texte": "No tipping in Japan, page 30 of the guide. Get it at salamtokyo.com, and comment HALAL for 10% off!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "smug",
+     "geste": "montre",
+     "objet": "📱",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "gros",
+     "effet": "",
+     "son": "ding",
+     "ecran": "-10% · salamtokyo.com",
+     "duree": 5.0,
+     "pause": 0.25,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "Comment HALAL and I'll send you the free Halal Card: show it to the staff and they'll check for pork and alcohol.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "happy",
+     "geste": "pointe",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "ding",
+     "ecran": "-10% · salamtokyo.com",
+     "duree": 5.5,
+     "pause": 0.25,
+     "prise": 0
+    },
+    {
+     "qui": "amira",
+     "texte": "See you in Japan!",
+     "langue": "en",
+     "trad": {},
+     "jeu": "delight",
+     "geste": "salue",
+     "objet": "",
+     "vers": "",
+     "autres": "neutral",
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "pop",
+     "ecran": "",
+     "duree": 2.0,
+     "pause": 0.4,
+     "prise": 0
+    }
+   ],
+   "particules": "",
+   "ambiance": ""
+  }
+ ]
+}
