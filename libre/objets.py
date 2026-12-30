@@ -80,11 +80,30 @@ def the():
             '<rect x="1" y="-37" width="8" height="8" rx="1.5" fill="#F7FBFC" fill-opacity=".8" stroke="#C9D8DC" stroke-width=".8" transform="rotate(12 5 -33)"/>'
             '<path d="M-10 -46 V-4" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>')
 
+def soba():
+    # bol de soba chaud (年越しそば) : bol laqué rouge et noir, bouillon, nouilles, ciboule, kamaboko, vapeur
+    return ('<path d="M-30 -30 H30 Q28 2 0 6 Q-28 2 -30 -30 Z" fill="#2A1A14" stroke="#14100C" stroke-width="1.5"/>'
+            '<path d="M-27 -27 H27 Q25 -2 0 2 Q-25 -2 -27 -27 Z" fill="#B3262A"/>'
+            '<ellipse cx="0" cy="-30" rx="30" ry="6" fill="#7A4A26"/>'
+            + ''.join(f'<path d="M{x} -31 q4 -3 8 0" stroke="#C9B48A" stroke-width="2.2" fill="none"/>' for x in range(-22, 18, 7))
+            + '<circle cx="-12" cy="-32" r="2.4" fill="#5FA84A"/><circle cx="-6" cy="-29" r="2" fill="#5FA84A"/>'
+              '<ellipse cx="11" cy="-31" rx="6" ry="3" fill="#F6F0EA" stroke="#E07A8A" stroke-width="1.6"/>'
+              '<path d="M-10 -42 q-5 -7 0 -14 M2 -44 q-5 -7 0 -14 M14 -42 q-5 -7 0 -14" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2.4" fill="none" stroke-linecap="round"/>')
+
+def zaru():
+    # soba froides sur plateau de bambou (zaru) + petite coupelle de sel
+    return ('<rect x="-34" y="-14" width="68" height="16" rx="3" fill="#C9A46A" stroke="#8C6A38" stroke-width="1.5"/>'
+            + ''.join(f'<path d="M{x} -13 V1" stroke="#A9864E" stroke-width="1"/>' for x in range(-30, 34, 6))
+            + '<path d="M-26 -14 Q-20 -30 -8 -26 Q0 -34 10 -26 Q22 -30 26 -14 Z" fill="#8E7A5A"/>'
+            + ''.join(f'<path d="M{x} -16 q3 -8 6 0" stroke="#6E5C40" stroke-width="1.4" fill="none"/>' for x in range(-22, 22, 6))
+            + '<path d="M-8 -30 l3 -3 l3 3 l3 -3" stroke="#2E4A2E" stroke-width="1.6" fill="none"/>'
+              '<ellipse cx="28" cy="-20" rx="9" ry="4" fill="#F4F1EA" stroke="#B9B2A4" stroke-width="1.2"/><ellipse cx="28" cy="-21" rx="5" ry="1.8" fill="#FFFFFF"/>')
+
 OBJETS = {'billet': lambda: billet(1), 'billets': lambda: billet(3), 'telephone': telephone, 'hijab': hijab, 'valise': valise, 'sac': sac,
-          'cadeau': cadeau, 'ticket': ticket, 'gobelet': gobelet, 'parapluie': parapluie, 'eventail': eventail, 'umeshu': umeshu, 'the': the}
+          'cadeau': cadeau, 'ticket': ticket, 'gobelet': gobelet, 'parapluie': parapluie, 'eventail': eventail, 'umeshu': umeshu, 'the': the, 'soba': soba, 'zaru': zaru}
 EMOJIS = {'💴': 'billet', '💵': 'billet', '💶': 'billet', '💷': 'billet', '💸': 'billets', '💰': 'billets', '📱': 'telephone', '📲': 'telephone',
           '🧕': 'hijab', '🧣': 'hijab', '🧳': 'valise', '🛍': 'sac', '🛍️': 'sac', '🎁': 'cadeau', '🎫': 'ticket', '🎟': 'ticket', '🎟️': 'ticket',
-          '☕': 'gobelet', '🥤': 'gobelet', '🧋': 'gobelet', '☂': 'parapluie', '☂️': 'parapluie', '🌂': 'parapluie', '🪭': 'eventail', '🍹': 'umeshu', '🍸': 'umeshu', '🍷': 'umeshu', '🥃': 'umeshu', '🍵': 'the'}
+          '☕': 'gobelet', '🥤': 'gobelet', '🧋': 'gobelet', '☂': 'parapluie', '☂️': 'parapluie', '🌂': 'parapluie', '🪭': 'eventail', '🍹': 'umeshu', '🍸': 'umeshu', '🍷': 'umeshu', '🥃': 'umeshu', '🍵': 'the', '🍜': 'soba', '🥢': 'zaru'}
 
 def nom(o):
     """Nom de l'objet dessiné (ou '' s'il n'existe pas)."""

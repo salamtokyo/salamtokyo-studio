@@ -1,0 +1,83 @@
+{
+ "nom": "Stand de soba du Nouvel An",
+ "description": "Stand de soba ouvert sur la rue le 31 décembre à 23 h : noren 年越しそば, enseigne そば処, calendrier 31 DEC 大晦日, horloge à 23 h, kadomatsu, shimekazari, marmites fumantes, lanternes rouges.",
+ "ambiance": "rue",
+ "interieur": false,
+ "emoji": "🍜",
+ "stand": true,
+ "idees": "toshikoshi soba, 31 décembre, Nouvel An",
+ "nom_en": "New Year's Eve soba stand",
+ "plats": [],
+ "places": {
+  "yusuf": [
+   -0.45,
+   0,
+   -0.55
+  ],
+  "amira": [
+   0.35,
+   0,
+   -0.45
+  ],
+  "marchand": [
+   0.05,
+   0,
+   -1.95
+  ],
+  "client1": [
+   -1.25,
+   0,
+   -1.05
+  ],
+  "client2": [
+   1.35,
+   0,
+   -1.0
+  ]
+ },
+ "comptoir": [
+  [
+   -2.8,
+   0.9,
+   -1.2
+  ],
+  [
+   2.8,
+   0.9,
+   -1.2
+  ],
+  [
+   2.8,
+   0,
+   -1.2
+  ],
+  [
+   -2.8,
+   0,
+   -1.2
+  ]
+ ],
+ "tenue": {
+  "tablier": "#1f2a3a",
+  "texte": "そば",
+  "bandeau": "#f2e6cf"
+ },
+ "large": [
+  [
+   0.0,
+   1.6,
+   6.4,
+   0.0,
+   1.45,
+   -1.4
+  ],
+  [
+   0.0,
+   1.6,
+   6.1,
+   0.0,
+   1.45,
+   -1.4
+  ]
+ ]
+}
