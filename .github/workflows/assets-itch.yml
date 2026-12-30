@@ -1,0 +1,22 @@
+name: "Assets · pack gratuit itch.io"
+on:
+  workflow_dispatch:
+    inputs:
+      page: {description: "Page du pack itch.io (gratuit)", required: true}
+      dossier: {description: "Dossier dans assets/", required: true}
+permissions: {contents: write}
+jobs:
+  telecharger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: python machine/itch_telecharger.py "${{ inputs.page }}" /tmp/zip
+      - name: Garder les modèles et animations (glb / gltf / fbx), sous 90 Mo par fichier
+        run: |
+          mkdir -p "assets/${{ inputs.dossier }}"; cd /tmp/zip; for z in *.zip; do unzip -q -o "$z" -d /tmp/x; done
+          find /tmp/x -type f \( -iname '*.glb' -o -iname '*.gltf' -o -iname '*.bin' -o -iname '*.png' -o -iname '*.fbx' -o -iname '*.txt' -o -iname '*.md' \) -size -90M | while read f; do r="${f#/tmp/x/}"; mkdir -p "$GITHUB_WORKSPACE/assets/${{ inputs.dossier }}/$(dirname "$r")"; cp "$f" "$GITHUB_WORKSPACE/assets/${{ inputs.dossier }}/$r"; done
+          cd "$GITHUB_WORKSPACE"; find "assets/${{ inputs.dossier }}" -type f | head -200; du -sh "assets/${{ inputs.dossier }}"
+      - run: |
+          git config user.name salamtokyo; git config user.email salamtokyo1@gmail.com
+          git add assets; git commit -qm "Assets : ${{ inputs.dossier }} (CC0, itch.io)"; git pull -q --rebase; git push -q

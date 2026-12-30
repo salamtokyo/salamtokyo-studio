@@ -1,0 +1,18 @@
+"""Télécharge un pack GRATUIT (prix libre, 0 €) depuis itch.io, comme le bouton « No thanks, just take me to the downloads ».
+Usage : python machine/itch_telecharger.py <page du pack> <dossier de sortie>
+Aucun paiement, aucun compte : seulement les fichiers gratuits."""
+import sys, re, json, os, requests
+page, out = sys.argv[1].rstrip('/'), sys.argv[2]; os.makedirs(out, exist_ok=True)
+S = requests.Session(); S.headers['User-Agent'] = 'Mozilla/5.0 (X11; Linux x86_64) salamtokyo-studio'
+def csrf(html): return re.search(r'name="csrf_token" value="([^"]+)"', html).group(1)
+h = S.get(page + '/purchase').text
+r = S.post(page + '/download_url', data={'csrf_token': csrf(h)}).json(); dl = r['url']; print('page de téléchargement obtenue')
+h = S.get(dl).text; tok = csrf(h)
+for uid, nom in re.findall(r'data-upload_id="(\d+)".*?class="name"[^>]*>([^<]+)<', h, re.S):
+    if 'Source' in nom: print('ignoré (payant) :', nom); continue
+    key = re.search(r'/download/([^/?"]+)', dl).group(1)
+    j = S.post(f'{page}/file/{uid}', params={'key': key, 'source': 'game_download'}, data={'csrf_token': tok}).json()
+    f = os.path.join(out, nom.strip().replace(' ', '_').replace('[', '').replace(']', ''))
+    with S.get(j['url'], stream=True) as z, open(f, 'wb') as o:
+        for b in z.iter_content(1 << 20): o.write(b)
+    print('téléchargé :', f, os.path.getsize(f) // 1048576, 'Mo')
