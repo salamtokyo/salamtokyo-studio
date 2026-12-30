@@ -63,7 +63,7 @@
    "plans": [
     {
      "qui": "yusuf",
-     "texte": "Tonight I order alone. Tea? No alcohol? Halal?",
+     "texte": "Tonight I order alone. Tea? No alcohol? Is it halal?",
      "langue": "en",
      "trad": {},
      "jeu": "smug",
@@ -77,7 +77,7 @@
      "ecran": "",
      "duree": 3.6,
      "pause": 0.25,
-     "prise": 0
+     "prise": 1
     },
     {
      "qui": "serveur",
@@ -97,7 +97,7 @@
      "ecran": "",
      "duree": 2.4,
      "pause": 0.25,
-     "prise": 0
+     "prise": 1
     },
     {
      "qui": "yusuf",
@@ -115,7 +115,7 @@
      "ecran": "",
      "duree": 1.6,
      "pause": 0.25,
-     "prise": 0
+     "prise": 1
     },
     {
      "qui": "serveur",
@@ -135,7 +135,7 @@
      "ecran": "",
      "duree": 1.6,
      "pause": 0.25,
-     "prise": 0
+     "prise": 1
     },
     {
      "qui": "yusuf",
@@ -173,7 +173,7 @@
      "ecran": "",
      "duree": 2.6,
      "pause": 0.25,
-     "prise": 0
+     "prise": 1
     },
     {
      "qui": "yusuf",
@@ -238,7 +238,7 @@
      "ecran": "",
      "duree": 3.2,
      "pause": 0.25,
-     "prise": 0,
+     "prise": 1,
      "mouvements": [
       {
        "qui": "amira",
@@ -304,7 +304,7 @@
      "ecran": "",
      "duree": 3.2,
      "pause": 0.25,
-     "prise": 0
+     "prise": 1
     },
     {
      "qui": "yusuf",
