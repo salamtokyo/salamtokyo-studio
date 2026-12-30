@@ -304,14 +304,42 @@
      "ecran": "",
      "duree": 2.8,
      "pause": 0.25,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "surprised",
+     "geste": "",
+     "objet": "",
+     "vers": "",
+     "autres": {
+      "amira": "laugh",
+      "serveur": "worried"
+     },
+     "cadrage": "large",
+     "effet": "",
+     "son": "pas",
+     "ecran": "",
+     "duree": 2.6,
+     "pause": 0.1,
      "prise": 0,
      "mouvements": [
       {
        "qui": "serveur",
        "aller": "hors_droite",
        "allure": "court",
-       "retard": 2.2,
-       "duree": 1.0
+       "retard": 0.1,
+       "duree": 0.9
+      },
+      {
+       "qui": "serveur",
+       "aller": "comptoir",
+       "allure": "court",
+       "retard": 1.4,
+       "duree": 0.9
       }
      ]
     },
@@ -336,15 +364,7 @@
      "ecran": "",
      "duree": 3.4,
      "pause": 0.25,
-     "prise": 0,
-     "mouvements": [
-      {
-       "qui": "serveur",
-       "aller": "comptoir",
-       "allure": "court",
-       "duree": 0.9
-      }
-     ]
+     "prise": 0
     },
     {
      "qui": "yusuf",
