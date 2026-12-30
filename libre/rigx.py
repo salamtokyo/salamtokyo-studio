@@ -14,6 +14,7 @@ EX = {
  'reading': dict(open=.75, looky=.9, brow=.3, tilt=.3, smile=0), 'delight': dict(happy=1, smile=1, mouth=.6, brow=.6, blush=1),
  'eating': dict(happy=1, smile=.7, chew=1, brow=.3, blush=1), 'friendly': dict(smile=1, mouth=.4, brow=.35, blush=.5),
  'stern': dict(brow=-.2, tilt=-.8, smile=-.1, blush=0),
+ 'sniff': dict(open=.12, brow=.45, tilt=.5, smile=-.35, mouth=0, blush=0),
 }
 def ex(name, **kw): e = dict(BASE); e.update(EX[name]); e.update(kw); return e
 def mix(a, b, t): return {k: lerp(a[k], b[k], t) for k in a}
@@ -153,10 +154,8 @@ def ik(sh, tgt, L1=48, L2=54, prefer_low=True):
         cand = (ey, t1, t12 - t1, ex)
         if best is None: best = cand; continue
         # coude humain : toujours vers l'extérieur du corps (jamais plié vers le ventre) ; à égalité, le plus bas
-        side = 1 if sh[0] >= 100 else -1
-        if abs(cand[3] - best[3]) > 4:
-            if side * cand[3] > side * best[3]: best = cand
-        elif (cand[0] > best[0]) == prefer_low: best = cand
+        # 30/12 : le coude pend toujours vers le bas (gravité) ; l'ancienne règle « vers l'extérieur » faisait basculer le coude d'une image à l'autre
+        if (cand[0] > best[0]) == prefer_low: best = cand
     return best[1], best[2]
 def arm_to(kind, side, world_target, X, Y, S, up=0):
     """Target given in screen coords for a character whose feet-centre is at (X,Y) scale S (rig units 200x400, feet at y=388)."""
