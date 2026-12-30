@@ -11,7 +11,7 @@ try:
 except Exception: pass
 try:
     h = S.get(page + '/purchase').text
-    q = S.post(page + '/download_url', data={'csrf_token': csrf(h)}); print('download_url', q.status_code, q.text[:200]); r = q.json(); dl = r['url']; print('page de téléchargement obtenue')
+    q = S.post(page + '/download_url', data={'csrf_token': csrf(h)}); print(f'::warning::download_url {q.status_code} ' + q.text[:300].replace(chr(10), ' ')); r = q.json(); dl = r['url']; print('page de téléchargement obtenue')
     h = S.get(dl).text; tok = csrf(h)
     for uid, nom in re.findall(r'data-upload_id="(\d+)".*?class="name"[^>]*>([^<]+)<', h, re.S):
         if 'Source' in nom: print('ignoré (payant) :', nom); continue
