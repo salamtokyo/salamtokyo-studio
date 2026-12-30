@@ -156,7 +156,8 @@ class Film:
             if v >= .99: return None
         X, Y, dist = s.proj(c, (x, y, z))
         if dist < 1.35 and not moi or not -.35 * s.W < X < 1.35 * s.W: return None
-        jeu = p['jeu'] if moi and p['jeu'] in EX else (p.get('autres') if not moi and p.get('autres') in EX else a.get('jeu') if a.get('jeu') in EX else 'friendly')
+        au = p.get('autres'); au = au.get(q, au.get('*')) if isinstance(au, dict) else au     # « autres » : une expression pour tous, ou une par personnage
+        jeu = p['jeu'] if moi and p['jeu'] in EX else (au if not moi and au in EX else a.get('jeu') if a.get('jeu') in EX else 'friendly')
         e = ex(jeu); ph = sum(map(ord, q)) * .13; m = s.bouche(q, t) if parle else 0
         if (t + ph) % 3.3 < .1 and e['wide'] < .5: e['open'] *= .05
         if g in ('rit',): e = mix(e, ex('laugh'), .9)

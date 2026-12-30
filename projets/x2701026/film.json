@@ -49,8 +49,14 @@
    "acteurs": [
     {
      "id": "yusuf",
-     "place": "centre",
+     "place": "gauche",
      "jeu": "smug",
+     "assis": false
+    },
+    {
+     "id": "amira",
+     "place": "centre",
+     "jeu": "friendly",
      "assis": false
     },
     {
@@ -63,21 +69,24 @@
    "plans": [
     {
      "qui": "yusuf",
-     "texte": "Tonight I order alone. Tea? No alcohol? Is it halal?",
+     "texte": "Tea? No alcohol? Halal?",
      "langue": "en",
      "trad": {},
      "jeu": "smug",
      "geste": "pointe",
      "objet": "",
      "vers": "serveur",
-     "autres": "happy",
+     "autres": {
+      "serveur": "happy",
+      "amira": "worried"
+     },
      "cadrage": "moyen",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 3.6,
+     "duree": 2.8,
      "pause": 0.25,
-     "prise": 1
+     "prise": 0
     },
     {
      "qui": "serveur",
@@ -90,12 +99,15 @@
      "geste": "parle",
      "objet": "",
      "vers": "yusuf",
-     "autres": "happy",
+     "autres": {
+      "yusuf": "smug",
+      "amira": "worried"
+     },
      "cadrage": "gros",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 2.4,
+     "duree": 2.2,
      "pause": 0.25,
      "prise": 1
     },
@@ -108,7 +120,10 @@
      "geste": "parle",
      "objet": "",
      "vers": "serveur",
-     "autres": "happy",
+     "autres": {
+      "serveur": "happy",
+      "amira": "worried"
+     },
      "cadrage": "gros",
      "effet": "",
      "son": "",
@@ -128,12 +143,15 @@
      "geste": "parle",
      "objet": "",
      "vers": "yusuf",
-     "autres": "surprised",
+     "autres": {
+      "yusuf": "surprised",
+      "amira": "worried"
+     },
      "cadrage": "gros",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 1.6,
+     "duree": 1.5,
      "pause": 0.25,
      "prise": 1
     },
@@ -146,7 +164,10 @@
      "geste": "pense",
      "objet": "",
      "vers": "",
-     "autres": "happy",
+     "autres": {
+      "serveur": "happy",
+      "amira": "worried"
+     },
      "cadrage": "tres_gros",
      "effet": "",
      "son": "",
@@ -166,98 +187,94 @@
      "geste": "donne",
      "objet": "umeshu",
      "vers": "yusuf",
-     "autres": "worried",
+     "autres": {
+      "yusuf": "skeptic",
+      "amira": "worried"
+     },
      "cadrage": "moyen",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 2.6,
+     "duree": 2.4,
      "pause": 0.25,
      "prise": 1
     },
     {
      "qui": "yusuf",
-     "texte": "Plum wine?! That's alcohol!",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "skeptic",
+     "geste": "tient",
+     "objet": "umeshu",
+     "vers": "",
+     "autres": {
+      "serveur": "happy",
+      "amira": "worried"
+     },
+     "cadrage": "gros",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 1.4,
+     "pause": 0.25,
+     "prise": 0
+    },
+    {
+     "qui": "yusuf",
+     "texte": "Wait... that's alcohol! No, no, no!",
      "langue": "en",
      "trad": {},
      "jeu": "surprised",
      "geste": "refuse",
      "objet": "umeshu",
      "vers": "serveur",
-     "autres": "surprised",
+     "autres": {
+      "serveur": "surprised",
+      "amira": "worried"
+     },
      "cadrage": "moyen",
      "effet": "secousse",
      "son": "",
      "ecran": "",
-     "duree": 2.4,
+     "duree": 2.6,
      "pause": 0.25,
      "prise": 0
-    }
-   ]
-  },
-  {
-   "lieu": "izakaya",
-   "moment": "soir",
-   "particules": "",
-   "ambiance": "rue",
-   "acteurs": [
-    {
-     "id": "yusuf",
-     "place": "centre",
-     "jeu": "worried",
-     "assis": false
     },
-    {
-     "id": "amira",
-     "place": "droite",
-     "jeu": "friendly",
-     "assis": false,
-     "depart": "hors_droite"
-    },
-    {
-     "id": "serveur",
-     "place": "comptoir",
-     "jeu": "worried",
-     "assis": false
-    }
-   ],
-   "plans": [
     {
      "qui": "amira",
-     "texte": "He's just being polite. Let me show him the Halal Card.",
+     "texte": "Yusuf, he doesn't speak English. Stop insisting. Show him the Halal Card.",
      "langue": "en",
      "trad": {},
      "jeu": "friendly",
-     "geste": "parle",
-     "objet": "",
+     "geste": "donne",
+     "objet": "carte",
      "vers": "yusuf",
-     "autres": "worried",
+     "autres": {
+      "yusuf": "worried",
+      "serveur": "neutral"
+     },
      "cadrage": "moyen",
      "effet": "",
-     "son": "pas",
+     "son": "",
      "ecran": "",
-     "duree": 3.2,
+     "duree": 4.2,
      "pause": 0.25,
-     "prise": 1,
-     "mouvements": [
-      {
-       "qui": "amira",
-       "aller": "droite",
-       "allure": "marche",
-       "duree": 1.4
-      }
-     ]
+     "prise": 0
     },
     {
-     "qui": "amira",
+     "qui": "yusuf",
      "texte": "",
      "langue": "en",
      "trad": {},
-     "jeu": "friendly",
+     "jeu": "worried",
      "geste": "montre",
      "objet": "carte",
      "vers": "serveur",
-     "autres": "neutral",
+     "autres": {
+      "serveur": "neutral",
+      "amira": "friendly"
+     },
      "cadrage": "moyen",
      "effet": "",
      "son": "ding",
@@ -268,95 +285,85 @@
     },
     {
      "qui": "serveur",
-     "texte": "あ、これはお酒です！すみません。",
+     "texte": "あっ、お酒です！申し訳ありません！",
      "langue": "ja",
      "trad": {
-      "en": "Oh, this is alcohol! Sorry."
+      "en": "Oh, it's alcohol! I'm so sorry!"
      },
      "jeu": "worried",
      "geste": "salue_bas",
      "objet": "",
      "vers": "yusuf",
-     "autres": "neutral",
+     "autres": {
+      "yusuf": "surprised",
+      "amira": "friendly"
+     },
      "cadrage": "gros",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 3.0,
+     "duree": 2.8,
      "pause": 0.25,
-     "prise": 0
+     "prise": 0,
+     "mouvements": [
+      {
+       "qui": "serveur",
+       "aller": "hors_droite",
+       "allure": "court",
+       "retard": 2.2,
+       "duree": 1.0
+      }
+     ]
     },
     {
      "qui": "serveur",
-     "texte": "こちらはウーロン茶、お酒なしです。",
+     "texte": "ウーロン茶です！お酒なしです！どうぞ！",
      "langue": "ja",
      "trad": {
-      "en": "This is oolong tea, no alcohol."
+      "en": "Oolong tea! No alcohol! Here you go!"
      },
      "jeu": "happy",
      "geste": "donne",
      "objet": "the",
      "vers": "yusuf",
-     "autres": "happy",
+     "autres": {
+      "yusuf": "happy",
+      "amira": "happy"
+     },
      "cadrage": "moyen",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 3.2,
+     "duree": 3.4,
      "pause": 0.25,
-     "prise": 1
+     "prise": 0,
+     "mouvements": [
+      {
+       "qui": "serveur",
+       "aller": "comptoir",
+       "allure": "court",
+       "duree": 0.9
+      }
+     ]
     },
     {
      "qui": "yusuf",
-     "texte": "Oolong tea. No alcohol. Perfect!",
-     "langue": "en",
-     "trad": {},
-     "jeu": "delight",
-     "geste": "boit",
-     "objet": "the",
-     "vers": "",
-     "autres": "happy",
-     "cadrage": "moyen",
-     "effet": "",
-     "son": "",
-     "ecran": "",
-     "duree": 2.6,
-     "pause": 0.25,
-     "prise": 0
-    },
-    {
-     "qui": "amira",
-     "texte": "See? One card, no guessing.",
+     "texte": "Okay... I won't make that mistake again.",
      "langue": "en",
      "trad": {},
      "jeu": "happy",
-     "geste": "victoire",
-     "objet": "",
-     "vers": "yusuf",
-     "autres": "happy",
-     "cadrage": "moyen",
-     "effet": "",
-     "son": "",
-     "ecran": "",
-     "duree": 2.2,
-     "pause": 0.25,
-     "prise": 0
-    },
-    {
-     "qui": "yusuf",
-     "texte": "Next time, I show it first!",
-     "langue": "en",
-     "trad": {},
-     "jeu": "laugh",
-     "geste": "parle",
-     "objet": "",
+     "geste": "boit",
+     "objet": "the",
      "vers": "amira",
-     "autres": "laugh",
+     "autres": {
+      "amira": "laugh",
+      "serveur": "happy"
+     },
      "cadrage": "moyen",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 2.2,
+     "duree": 3.0,
      "pause": 0.25,
      "prise": 0
     }
@@ -376,25 +383,7 @@
    "plans": [
     {
      "qui": "amira",
-     "texte": "Ordering with no alcohol is in the guide. Get it at salamtokyo.com, and comment HALAL for 10% off!",
-     "langue": "en",
-     "trad": {},
-     "jeu": "smug",
-     "geste": "montre",
-     "objet": "telephone",
-     "vers": "",
-     "autres": "neutral",
-     "cadrage": "gros",
-     "effet": "",
-     "son": "ding",
-     "ecran": "-10% · salamtokyo.com",
-     "duree": 5.4,
-     "pause": 0.25,
-     "prise": 0
-    },
-    {
-     "qui": "amira",
-     "texte": "Comment HALAL and I'll send you the free Halal Card: show it to the staff and they'll check for pork and alcohol.",
+     "texte": "Comment HALAL: I'll send you the free Halal Card to show the staff, plus 10% off the guide at salamtokyo.com!",
      "langue": "en",
      "trad": {},
      "jeu": "happy",
@@ -406,7 +395,7 @@
      "effet": "",
      "son": "ding",
      "ecran": "-10% · salamtokyo.com",
-     "duree": 5.5,
+     "duree": 6.0,
      "pause": 0.25,
      "prise": 0
     },
