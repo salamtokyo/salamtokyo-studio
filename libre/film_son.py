@@ -15,11 +15,11 @@ def main(f, d):
     P = plans(f); D = decors(f['id']); t = .2; V = []; L = []; sc = 0
     for n, p in enumerate(P):
         if p['scene'] != sc: t += .25; sc = p['scene']
-        a = {'mange': .5, 'boit': .4, 'entre': .7, 'montre': .3, 'donne': .3}.get(p['geste'], 0); pre = t; deb = t + a
+        a = {'mange': .5, 'boit': .4, 'entre': .7, 'montre': .3, 'donne': .3, 'tend': .3}.get(p['geste'], 0); pre = t; deb = t + a
         if p['texte']: y, _ = sf.read(f'{d}/voix/{n}.wav'); fin = deb + len(y) / SR; V.append((deb, y, p['qui'] or '_'))
         else: fin = pre + min(12, max(.8, float(p.get('duree') or 2)))
         if p['geste'] == 'sort': fin = max(fin, pre + 1.1)
-        L.append(dict(p, pre=round(pre, 3), deb=round(deb, 3), fin=round(fin, 3))); t = fin + (2.1 if p['objet'] == 'carte' and p['geste'] in ('montre', 'donne') else float(p.get('pause') or .18))
+        L.append(dict(p, pre=round(pre, 3), deb=round(deb, 3), fin=round(fin, 3))); t = fin + (2.1 if p['objet'] == 'carte' and p['geste'] in ('montre', 'donne', 'tend') else float(p.get('pause') or .18))
     fi = f.get('fin') or ''; out = sf.read(son.ICI + '/voix_ref/fin.wav')[0] if fi == 'halal' else np.zeros(1)
     carte = t + .35 if fi else t + .5; duree = carte + (.15 + len(out) / SR + .9 if fi == 'halal' else 2.4 if fi else 0); carte = carte if fi else 1e9   # rien n'est jamais coupé : la fin attend la dernière phrase
     n = int(duree * SR) + SR; vx = np.zeros(n); fx = np.zeros(n); Q = {}

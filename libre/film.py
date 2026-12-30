@@ -10,7 +10,7 @@ FPS = 30
 FORMATS = {'vertical': (1080, 1920), 'portrait': (1080, 1350), 'carre': (1080, 1080), 'horizontal': (1920, 1080)}
 STYLES = {'semi3d': 'Semi 3D : personnages dessinés dans un décor 3D (le style de la série)', '3d': '3D : personnages et décor en volume', 'anime': 'Animé : 3D dessinée, contours et grands yeux', 'argile': 'Pâte à modeler image par image', 'manga': 'Manga noir et blanc', 'pixel': 'Pixel art', 'papier': 'Papier découpé', 'aquarelle': 'Aquarelle', 'magazine': 'Magazine : page de revue, personnages découpés, grand titre'}
 EN3D = ('3d', 'anime', 'argile', 'aquarelle', 'pixel')
-GESTES = ['', 'parle', 'salue', 'pointe', 'montre', 'donne', 'tient', 'mange', 'boit', 'telephone', 'consulte', 'photo', 'pense', 'priere', 'bras_croises', 'victoire', 'facepalm', 'danse', 'saute', 'court', 'marche', 'entre', 'sort', 'pleure', 'rit', 'effraye', 'hausse', 'refuse', 'applaudit', 'salue_bas', 'sent']
+GESTES = ['', 'parle', 'salue', 'pointe', 'montre', 'donne', 'tient', 'mange', 'boit', 'telephone', 'consulte', 'photo', 'pense', 'priere', 'bras_croises', 'victoire', 'facepalm', 'danse', 'saute', 'court', 'marche', 'entre', 'sort', 'pleure', 'rit', 'effraye', 'hausse', 'refuse', 'applaudit', 'salue_bas', 'sent', 'tend']
 CADRAGES = ['', 'large', 'moyen', 'gros', 'tres_gros', 'plongee', 'contre_plongee', 'tour', 'zoom']
 EFFETS = ['', 'secousse', 'flash', 'souvenir', 'noir']; PARTICULES = ['', 'pluie', 'neige', 'petales', 'confettis', 'coeurs']; MOMENTS = ['', 'jour', 'matin', 'soir', 'nuit', 'gris']
 PLACES = ['gauche', 'centre', 'droite', 'comptoir', 'fond1', 'fond2']; JEUX = [k for k in EX if k not in ('reading', 'eating')]
@@ -63,7 +63,7 @@ MAINS = {'g': ((149, 150), (149, 252), 48, 54, (51, 150)), 'y': ((149, 150), (14
 def bras2d(g, t):
     """Cible des mains (droite, gauche) en dessin 2D pour chaque geste."""
     s = math.sin
-    return {'salue': ((176 + 10 * s(t * 11), 84), None), 'pointe': ((206, 168), None), 'montre': ((166, 150), None), 'donne': ((58, 186), None), 'tient': ((128, 204), None), 'mange': ((108, 120 + 3 * s(t * 10)), None), 'boit': ((108, 118), None), 'telephone': ((141, 100), None), 'consulte': ((126, 214), None), 'photo': ((124, 112), (76, 112)), 'pense': ((116, 132), None), 'sent': ((126, 150), None),
+    return {'salue': ((176 + 10 * s(t * 11), 84), None), 'pointe': ((206, 168), None), 'montre': ((166, 150), None), 'donne': ((58, 186), None), 'tient': ((128, 204), None), 'mange': ((108, 120 + 3 * s(t * 10)), None), 'boit': ((108, 118), None), 'telephone': ((141, 100), None), 'consulte': ((126, 214), None), 'photo': ((124, 112), (76, 112)), 'pense': ((116, 132), None), 'sent': ((126, 150), None), 'tend': ((214, 132), None),
             'priere': ((104, 182), (96, 182)), 'bras_croises': ((82, 206), (118, 212)), 'victoire': ((178, 62), (22, 62)), 'facepalm': ((104, 88), None), 'danse': ((178, 150 - 50 * s(t * 6)), (22, 150 + 50 * s(t * 6))), 'pleure': ((114, 104), (86, 104)), 'effraye': ((142, 118), (58, 118)), 'hausse': ((196, 178), (4, 178)), 'applaudit': ((106 + 12 * abs(s(t * 12)), 184), (94 - 12 * abs(s(t * 12)), 184))}.get(g, (None, None))
 class Film:
     def __init__(s, film, tl):
@@ -174,7 +174,7 @@ class Film:
                 if o['qui'] == q and n < k:
                     if o['geste'] in ('tient', 'mange', 'boit') and o['objet']: obj, tenu = o['objet'], True
                     if o['geste']: break
-        elif g not in ('montre', 'donne', 'mange', 'boit', 'tient', 'telephone', 'consulte', 'photo', 'sent'): tenu = True
+        elif g not in ('montre', 'donne', 'mange', 'boit', 'tient', 'telephone', 'consulte', 'photo', 'sent', 'tend'): tenu = True
         deb = p['pre']; fin = p['fin'] + .25
         if moi and g and k > 0 and s.P[k - 1]['qui'] == q and s.P[k - 1]['geste'] == g and s.P[k - 1]['scene'] == i: deb -= 5      # même geste qu'au plan d'avant : le bras ne redescend pas
         if moi and g and k + 1 < len(s.P) and s.P[k + 1]['qui'] == q and s.P[k + 1]['geste'] == g and s.P[k + 1]['scene'] == i: fin += 5
@@ -198,7 +198,7 @@ class Film:
             vite = allure == 'court' or g == 'court'; w = t * (13 if vite else 8.5) + ph; A = 34 if vite else 20; jb = (A * math.sin(w), -A * math.sin(w))
             if not cd and not (tenu and obj): aR = (aR[0] + A * .8 * math.sin(w), aR[1] - (40 if vite else 10))
             if not cg: aL = (aL[0] - A * .8 * math.sin(w), aL[1] + (40 if vite else 10))
-        tot = aR[0] + aR[1]; tn = s.tenu2d(obj, tot, mn) if obj and (tenu or g in ('montre', 'donne', 'mange', 'boit', 'tient', 'telephone', 'consulte', 'photo', 'sent')) else ''
+        tot = aR[0] + aR[1]; tn = s.tenu2d(obj, tot, mn) if obj and (tenu or g in ('montre', 'donne', 'mange', 'boit', 'tient', 'telephone', 'consulte', 'photo', 'sent', 'tend')) else ''
         kw = {}; D = s.D[s.scene(i)['lieu']]
         if a.get('place') == 'comptoir' and D.get('tenue') and kind == 'g' and f['modele'] in ('vendeur', 'obaachan'): kw = dict(apron=D['tenue'].get('tablier'), apron_txt=D['tenue'].get('texte', ''), headband=D['tenue'].get('bandeau'))
         pen = 0; saut = 0
@@ -276,7 +276,7 @@ class Film:
         debut = min((x['pre'] for x in s.P if x['scene'] == i)); q['noir'] = max(0, 1 - (t - debut) / .25) * .9 if i else 0
         if ef == 'noir': q['noir'] = 1
         o = ''
-        if p['objet'] == 'carte' and p['geste'] in ('montre', 'donne'):
+        if p['objet'] == 'carte' and p['geste'] in ('montre', 'donne', 'tend'):
             z = min(seg(t, p['fin'] + .1, p['fin'] + .35), 1 - seg(t, p['fin'] + 1.75, p['fin'] + 2)); hc = s.H * .5; wc = hc * .5625
             if z > .01: o += f'<rect width="{s.W}" height="{s.H}" opacity="{.35*z:.2f}"/><image href="@CARTE@" x="{(s.W-wc*(.8+.2*z))/2:.0f}" y="{s.H*.31+60*(1-z):.0f}" width="{wc*(.8+.2*z):.0f}" height="{hc*(.8+.2*z):.0f}" opacity="{z:.2f}"/>'
         if s.f.get('signature', True) and not s.mag: o += f'<text x="{s.W-40}" y="{s.H-(80 if not s.large else 28)}" text-anchor="end" font-family="Fredoka" font-weight="700" font-size="34" fill="#fff" stroke="#1F2A24" stroke-width="5" paint-order="stroke" opacity=".9">Salam Tokyo</text>'
@@ -337,7 +337,7 @@ def apercu(i):
         if p['texte']: k = int(24000 * secondes(p['texte'], p['langue'])); sf.write(f'{d}/voix/{n}.wav', rng.standard_normal(k) * .08 * np.abs(np.sin(np.arange(k) / 2600)), 24000)
     carte.fais(f, d + '/carte.png'); tl = film_son.main(f, d); P = tl['plans']
     C = [(p['deb'] + min(.8, (p['fin'] - p['deb']) * .5) if p['texte'] else (p['pre'] + p['fin']) / 2, p) for p in P]
-    C[0] = (max(.5, min(C[0][0], .9)), C[0][1]); C += [(p['fin'] + 1, p) for p in P if p['objet'] == 'carte' and p['geste'] in ('montre', 'donne')]; C.sort(key=lambda c: c[0])
+    C[0] = (max(.5, min(C[0][0], .9)), C[0][1]); C += [(p['fin'] + 1, p) for p in P if p['objet'] == 'carte' and p['geste'] in ('montre', 'donne', 'tend')]; C.sort(key=lambda c: c[0])
     if len(C) > 14: C = [C[int(x)] for x in np.linspace(0, len(C) - 1, 14)]
     for x in glob.glob(d + '/test/*'): os.remove(x)
     n = [int(t * FPS) for t, _ in C]; asyncio.run(rendre(f, tl, d, d + '/test', n)); a = dossier(i) + '/apercu'; os.makedirs(a, exist_ok=True)
