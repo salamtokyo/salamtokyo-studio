@@ -351,9 +351,9 @@
       {
        "qui": "yusuf",
        "aller": [
-        -0.2,
+        0.3,
         0,
-        -0.75
+        0.3
        ],
        "allure": "marche",
        "duree": 0.9
@@ -381,7 +381,20 @@
      "ecran": "",
      "duree": 2.8,
      "pause": 0.25,
-     "prise": 0
+     "prise": 0,
+     "mouvements": [
+      {
+       "qui": "yusuf",
+       "aller": [
+        -0.35,
+        0,
+        0.0
+       ],
+       "allure": "marche",
+       "retard": 0.2,
+       "duree": 0.9
+      }
+     ]
     },
     {
      "qui": "yusuf",
