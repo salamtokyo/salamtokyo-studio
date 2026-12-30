@@ -64,11 +64,27 @@ def eventail():
     return ('<path d="M0 0 L-34 -44 Q0 -64 34 -44 Z" fill="#F4E9DA" stroke="#B9953F" stroke-width="1.5"/>'
             + ''.join(f'<path d="M0 0 L{x} {-44 - (16 - abs(x) / 3) * .9:.0f}" stroke="#B9953F" stroke-width=".8"/>' for x in range(-28, 30, 8)) + '<circle r="3" fill="#7A5A1E"/>')
 
+def umeshu():
+    # verre de umeshu (vin de prune) : verre bas, liquide ambré, glaçons, une prune
+    return ('<path d="M-15 -44 H15 L12 2 Q0 6 -12 2 Z" fill="#EAF2F4" fill-opacity=".55" stroke="#9FB3B8" stroke-width="1.5"/>'
+            '<path d="M-13.6 -26 H13.6 L12 2 Q0 6 -12 2 Z" fill="#D9892B" fill-opacity=".85"/>'
+            '<rect x="-9" y="-30" width="9" height="9" rx="1.5" fill="#F7FBFC" fill-opacity=".8" stroke="#C9D8DC" stroke-width=".8" transform="rotate(-12 -4 -25)"/>'
+            '<rect x="1" y="-27" width="8" height="8" rx="1.5" fill="#F7FBFC" fill-opacity=".8" stroke="#C9D8DC" stroke-width=".8" transform="rotate(10 5 -23)"/>'
+            '<circle cx="2" cy="-8" r="5" fill="#B5652A"/><path d="M-11 -40 V-4" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>')
+
+def the():
+    # verre de thé oolong glacé : liquide brun clair, glaçons
+    return ('<path d="M-13 -50 H13 L11 2 Q0 6 -11 2 Z" fill="#EAF2F4" fill-opacity=".55" stroke="#9FB3B8" stroke-width="1.5"/>'
+            '<path d="M-12.4 -36 H12.4 L11 2 Q0 6 -11 2 Z" fill="#B07A3E" fill-opacity=".8"/>'
+            '<rect x="-8" y="-40" width="8" height="8" rx="1.5" fill="#F7FBFC" fill-opacity=".8" stroke="#C9D8DC" stroke-width=".8" transform="rotate(-10 -4 -36)"/>'
+            '<rect x="1" y="-37" width="8" height="8" rx="1.5" fill="#F7FBFC" fill-opacity=".8" stroke="#C9D8DC" stroke-width=".8" transform="rotate(12 5 -33)"/>'
+            '<path d="M-10 -46 V-4" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>')
+
 OBJETS = {'billet': lambda: billet(1), 'billets': lambda: billet(3), 'telephone': telephone, 'hijab': hijab, 'valise': valise, 'sac': sac,
-          'cadeau': cadeau, 'ticket': ticket, 'gobelet': gobelet, 'parapluie': parapluie, 'eventail': eventail}
+          'cadeau': cadeau, 'ticket': ticket, 'gobelet': gobelet, 'parapluie': parapluie, 'eventail': eventail, 'umeshu': umeshu, 'the': the}
 EMOJIS = {'💴': 'billet', '💵': 'billet', '💶': 'billet', '💷': 'billet', '💸': 'billets', '💰': 'billets', '📱': 'telephone', '📲': 'telephone',
           '🧕': 'hijab', '🧣': 'hijab', '🧳': 'valise', '🛍': 'sac', '🛍️': 'sac', '🎁': 'cadeau', '🎫': 'ticket', '🎟': 'ticket', '🎟️': 'ticket',
-          '☕': 'gobelet', '🥤': 'gobelet', '🧋': 'gobelet', '☂': 'parapluie', '☂️': 'parapluie', '🌂': 'parapluie', '🪭': 'eventail'}
+          '☕': 'gobelet', '🥤': 'gobelet', '🧋': 'gobelet', '☂': 'parapluie', '☂️': 'parapluie', '🌂': 'parapluie', '🪭': 'eventail', '🍹': 'umeshu', '🍸': 'umeshu', '🍷': 'umeshu', '🥃': 'umeshu', '🍵': 'the'}
 
 def nom(o):
     """Nom de l'objet dessiné (ou '' s'il n'existe pas)."""
