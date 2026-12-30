@@ -15,6 +15,16 @@ CADRAGES = ['', 'large', 'moyen', 'gros', 'tres_gros', 'plongee', 'contre_plonge
 EFFETS = ['', 'secousse', 'flash', 'souvenir', 'noir']; PARTICULES = ['', 'pluie', 'neige', 'petales', 'confettis', 'coeurs']; MOMENTS = ['', 'jour', 'matin', 'soir', 'nuit', 'gris']
 PLACES = ['gauche', 'centre', 'droite', 'comptoir', 'fond1', 'fond2']; JEUX = [k for k in EX if k not in ('reading', 'eating')]
 SONS = ['', 'souffle', 'croc', 'ding', 'boum', 'pop', 'rebond', 'pluie', 'pas', 'train', 'telephone']
+# attitude du corps par émotion : lean = buste penché vers l'avant (degrés), tete = tête baissée, bas = s'affaisse (px),
+# pop = étirement au moment où l'émotion arrive, saut = petit bond de réaction (px)
+ATT0 = dict(lean=0, tete=0, bas=0, pop=0, saut=0)
+ATT = {'surprised': dict(lean=-7, tete=-7, bas=0, pop=.09, saut=16), 'worried': dict(lean=5, tete=9, bas=5, pop=.04, saut=0),
+       'laugh': dict(lean=-4, tete=-6, bas=0, pop=.06, saut=6), 'delight': dict(lean=2, tete=-4, bas=0, pop=.07, saut=10),
+       'happy': dict(lean=1, tete=-2, bas=0, pop=.04, saut=4), 'grin': dict(lean=1, tete=-3, bas=0, pop=.05, saut=5),
+       'skeptic': dict(lean=-4, tete=-2, bas=0, pop=.03, saut=0), 'stern': dict(lean=3, tete=3, bas=0, pop=.03, saut=0),
+       'sniff': dict(lean=7, tete=7, bas=2, pop=.02, saut=0), 'reading': dict(lean=4, tete=8, bas=0, pop=0, saut=0),
+       'longing': dict(lean=3, tete=-3, bas=0, pop=.03, saut=0), 'jealous': dict(lean=-2, tete=4, bas=0, pop=.03, saut=0),
+       'eating': dict(lean=3, tete=4, bas=0, pop=.03, saut=0), 'smug': dict(lean=-3, tete=-3, bas=0, pop=.03, saut=0)}
 def E(u): u = max(0., min(1., u)); return u * u * (3 - 2 * u)
 def seg(t, a, b): return E((t - a) / (b - a)) if b > a else float(t >= b)
 def rebond(t, a, b): u = max(0., min(1., (t - a) / (b - a))); return 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2
@@ -144,6 +154,13 @@ class Film:
         o = [lerp(x_, y_, u) for x_, y_ in zip(a, b)]
         if s.large: o[2] -= .7; o[4] -= .22      # en horizontal, on se rapproche et on laisse la place aux sous-titres
         return o
+    def jeu_de(s, q, k):
+        p = s.P[k]; a = s.acteurs(p['scene']).get(q)
+        if a is None: return None
+        au = p.get('autres'); au = au.get(q, au.get('*')) if isinstance(au, dict) else au
+        if p['qui'] == q and p.get('geste') == 'sent': return 'sniff'
+        if p['qui'] == q and p.get('geste') == 'rit': return 'laugh'
+        return p['jeu'] if p['qui'] == q and p['jeu'] in EX else (au if p['qui'] != q and au in EX else a.get('jeu') if a.get('jeu') in EX else 'friendly')
     def bouche(s, q, t): m = s.tl['bouches'].get(q); n = int(t * FPS); return m[n] if m and 0 <= n < len(m) else 0.
     def acteur(s, q, t, k, c):
         p = s.P[k]; i = p['scene']; a = s.acteurs(i)[q]; f = s.persos[q]; x, y, z, allure, sens = s.trajet(i, q, t); moi = p['qui'] == q; parle = moi and p['texte'] and p['deb'] - .05 <= t <= p['fin'] + .08; g = p['geste'] if moi else ''; marche = bool(allure)
@@ -159,7 +176,9 @@ class Film:
         au = p.get('autres'); au = au.get(q, au.get('*')) if isinstance(au, dict) else au     # « autres » : une expression pour tous, ou une par personnage
         jeu = p['jeu'] if moi and p['jeu'] in EX else (au if not moi and au in EX else a.get('jeu') if a.get('jeu') in EX else 'friendly')
         e = ex(jeu); ph = sum(map(ord, q)) * .13; m = s.bouche(q, t) if parle else 0
-        if (t + ph) % 3.3 < .1 and e['wide'] < .5: e['open'] *= .05
+        nb = math.floor((t + ph) / 2.7); dec = ((nb * 7919 + int(ph * 100)) % 97) / 97 * 2.0; u_ = (t + ph) - nb * 2.7 - dec      # clignements à intervalles irréguliers, parfois doubles
+        r_ = t - p['pre']; chg = k > 0 and s.P[k - 1]['scene'] == i and s.jeu_de(q, k - 1) != s.jeu_de(q, k)
+        if (0 <= u_ < .11 or (nb % 3 == 0 and .22 <= u_ < .32) or (chg and 0 <= r_ < .1)) and e['wide'] < .5: e['open'] *= .05
         if g in ('rit',): e = mix(e, ex('laugh'), .9)
         if g == 'pleure': e = mix(e, ex('worried'), 1); e['happy'] = 1
         cible = p['vers'] if moi and p.get('vers') in s.acteurs(i) else p['qui']; sx = s.trajet(i, cible, t)[0] if cible in s.acteurs(i) and cible != q else 0
@@ -183,10 +202,10 @@ class Film:
             if marche: ry = -cote * 1.1 * (1 if 'entre' in w and t < w['entre']['fin'] + 1.2 and not ('sort' in w and t > w['sort']['fin'] - .9) else -1)
             tt = math.floor(t * 12) / 12 if s.style == 'argile' else t
             return dict(id=q, etat=dict(x=x, y=y, z=z, ry=ry, ty=ty * .7, t=tt, ph=ph, geste=g if g not in ('entre', 'sort') else '', u=t - deb, v=fin - t, parle=bool(parle), bouche=m, e=e, objet=obj, tenu=tenu, marche=marche, assis=bool(a.get('assis')), chaussettes=bool(s.D[s.scene(i)['lieu']].get('sans_chaussures'))))
-        fn, kind, bc = s.dess[q]; S = (Y - s.proj(c, (x, y + f['taille'], z))[1]) / 352; sh, mn, l1, l2, shL = MAINS[kind]; tour = .3 if x < .5 else -.3
+        fn, kind, bc = s.dess[q]; S = (Y - s.proj(c, (x, y + f['taille'], z))[1]) / 352; sh, mn, l1, l2, shL = MAINS[kind]; tour = (.3 if sx > x else -.3) if cible != q and cible in s.acteurs(i) else (.3 if x < .5 else -.3)      # 31/12 : on se tourne vers la personne à qui on parle / qu'on écoute
         if allure: tour = .38 * sens
         repos = (152 + 2 * nz(t, ph), mn[1]); L = lambda A, B, v: (lerp(A[0], B[0], v), lerp(A[1], B[1], v)); v = E(min((t - deb) * (1.5 if g == 'consulte' else 3.5), (fin - t) * 3.5)); cd, cg = bras2d(g, t); R = repos; aL = (8 + 3 * nz(t, ph + 2), 10); devant = bool(obj); gd = False
-        if parle and g in ('', 'parle'): R = L(repos, (168 + 8 * math.sin(t * 5 + ph), 186 + 12 * math.sin(t * 6.3 + ph)), v); aL = (lerp(aL[0], 24 - 6 * math.sin(t * 5.6), v), lerp(10, 62 + 16 * math.sin(t * 6.1 + ph), v)); devant = gd = True
+        if parle and g in ('', 'parle'): R = L(repos, (168 + 8 * math.sin(t * 5 + ph), 186 + 12 * math.sin(t * 6.3 + ph)), v); aL = ik(shL, L((49, mn[1]), (80 + 7 * math.sin(t * 5.6), 214 + 9 * math.sin(t * 6.1 + ph)), v), l1, l2, True); devant = gd = True
         if cd: R = L(repos, cd, v); devant = True
         if cg: aL = ik(shL, L((49, mn[1]), cg, v), l1, l2, True); aL = tuple(aL); gd = True
         if tenu and not cd: R = (128, 204 + 3 * nz(t, ph)); devant = True
@@ -205,13 +224,35 @@ class Film:
         if g == 'danse': pen = 9 * math.sin(t * 6); saut = abs(math.sin(t * 6)) * 10
         if g == 'saute': saut = abs(math.sin((t - deb) * 7)) * 48
         if g in ('court', 'marche') or marche: vite = allure == 'court' or g == 'court'; w = t * (13 if vite else 8.5) + ph; saut = abs(math.cos(w)) * (16 if vite else 7); pen = (9 if vite else 3) * (sens or 0) + 2 * math.sin(w)
-        if g == 'salue_bas': pen = 16 * v
+        if g == 'salue_bas': pen = 16 * v * (1 if tour > 0 else -1)      # 31/12 : on s'incline VERS l'autre (avant : toujours vers la droite, donc parfois en arrière et hors cadre)
         pid = f'p{list(s.persos).index(q)}z'
-        o = pose(fn(**kw), pid, kind, e, armR=aR, armL=aL, holdR=tn, browc=bc, armR_front=devant, armL_front=gd, head=2 * nz(t, ph) + 3 * m * math.sin(t * 8) + (14 * math.sin(t * 9) * v if g == 'refuse' else 0), up=1.2 * nz(t, ph, .6) + pen, turn=tour, legs=jb)
+        hd = 2 * nz(t, ph) + 3 * m * math.sin(t * 8) + (14 * math.sin(t * 9) * v if g == 'refuse' else 0); upv = 1.2 * nz(t, ph, .6) + pen; sq = 0; dX = 0
+        # ---- VIE (30/12) : attitude du corps selon l'émotion, réaction à ressort, écoute active, respiration, poids qui bascule
+        fw = 1 if tour > 0 else -1; j1 = s.jeu_de(q, k) or jeu; j0 = s.jeu_de(q, k - 1) if k > 0 and s.P[k - 1]['scene'] == i else j1; j0 = j0 or j1
+        A1, A0 = ATT.get(j1, ATT0), ATT.get(j0, ATT0)
+        if j0 != j1 and r_ >= 0: spg = 1 - math.exp(-r_ * 6) * math.cos(r_ * 11); pop = math.exp(-r_ * 5.5) * math.sin(r_ * 16)
+        else: spg, pop = 1, 0
+        lean = lerp(A0['lean'], A1['lean'], spg); tete = lerp(A0['tete'], A1['tete'], spg); bas = lerp(A0['bas'], A1['bas'], spg)
+        if parle: lean += 2.5; tete += 4 * m          # on se penche vers celui à qui on parle, la tête accompagne les syllabes
+        elif any(o_['qui'] != q and o_['texte'] and o_['deb'] <= t <= o_['fin'] for o_ in [p]) and j1 in ('friendly', 'neutral', 'happy', 'talk'):
+            tete += 3 * max(0, math.sin(t * 2.3 + ph)) ** 4      # celui qui écoute hoche la tête de temps en temps
+        if j1 == 'laugh': tete -= 3 * abs(math.sin(t * 9)); sq += .02 * abs(math.sin(t * 9))
+        if not (marche or g in ('court', 'marche', 'danse', 'saute')):
+            upv += 1.6 * math.sin(t * .7 + ph); dX = 2.2 * math.sin(t * .7 + ph + .6)      # le poids passe d'une jambe à l'autre
+        if g == 'salue_bas': dX -= fw * 34 * v      # en s'inclinant, on recule les hanches (vrai salut japonais) : la tête reste dans le cadre
+        upv += fw * max(-3.5, min(3.5, lean * .5)); hd += fw * (tete + lean * .5); sq += A1['pop'] * pop; saut += A1['saut'] * max(0, pop) + bas * -1
+        if g == 'sent' and v > .4:                   # 31/12 : « sniff sniff » — deux petits coups de nez, une pause, et on recommence
+            ps = (t - deb) % 1.15; pul = abs(math.sin(ps / .5 * math.pi * 2)) ** 2 if ps < .5 else 0
+            hd += fw * 5 * pul; upv += fw * 1.5 * pul; sq += .018 * pul; e['open'] = min(e['open'], .12 + .1 * (1 - pul))
+        else: pul = 0
+        souf = (.012 + .01 * (j1 in ('worried', 'surprised'))) * math.sin(t * (2.1 + 1.2 * (j1 in ('worried', 'surprised'))) + ph)
+        o = pose(fn(**kw), pid, kind, e, armR=aR, armL=aL, holdR=tn, browc=bc, armR_front=devant, armL_front=gd, head=hd, up=upv, turn=tour, legs=jb, souffle=souf)
+        if g == 'sent' and v > .4 and pul > .15:       # petit « sniff! » dessiné près du nez à chaque coup
+            fwx = 1 if tour > 0 else -1; o += f'<text x="{100 + fwx * 72}" y="{84 - 8 * pul:.0f}" text-anchor="middle" transform="rotate({-12 * fwx} {100 + fwx * 72} 84)" font-family="Fredoka, sans-serif" font-weight="700" font-size="{17 + 5 * pul:.0f}" fill="#FFFFFF" stroke="#2A1E18" stroke-width="4" paint-order="stroke" opacity="{min(1, pul * 1.6):.2f}">sniff!</text>' + ''.join(f'<path d="M{100 + fwx * (44 + 9 * n)} {104 + 7 * n} l{-fwx * 10 * pul:.1f} {-2 + 2 * n}" stroke="#2A1E18" stroke-width="3" stroke-linecap="round" opacity="{pul:.2f}"/>' for n in range(2))
         if g == 'sent' and v > .4:                     # filets d'odeur qui montent du verre jusqu'au nez
             ph2 = (t * 1.6) % 1; o = o.replace('</svg>', ''.join(f'<path d="M{R[0] - 4 + k*6:.0f} {R[1] - 44 - ph2*6:.0f} q-6 -6 0 -12 t-2 -12" fill="none" stroke="#E0A93A" stroke-width="3" stroke-linecap="round" opacity="{.9 - ph2*.5:.2f}"/>' for k in range(3)) + '</svg>', 1) if '</svg>' in o else o + ''.join(f'<path d="M{R[0] - 4 + k*6:.0f} {R[1] - 44 - ph2*6:.0f} q-6 -6 0 -12 t-2 -12" fill="none" stroke="#E0A93A" stroke-width="3" stroke-linecap="round" opacity="{.9 - ph2*.5:.2f}"/>' for k in range(3))
         if D.get('sans_chaussures'): o = re.sub(r'<rect x="(58|98|59|97|60|96)" y="36\d" width="4\d"([^>]*?)fill="#[0-9A-Fa-f]{6}"', lambda m: f'<rect x="{67 if int(m[1]) < 80 else 101}" y="362" width="32"{m[2]}fill="#DDD6C8"', o)
-        o = place(o, X, Y - saut * S - 3 * abs(math.sin(t * 7)) * m * S, S, turn=tour); return dict(svg=f'<g filter="url(#colle)">{o}</g>' if s.style in ('papier', 'magazine') else o)
+        o = place(o, X + dX * S, Y - saut * S - 3 * abs(math.sin(t * 7)) * m * S, S, turn=tour, sq=sq); return dict(svg=f'<g filter="url(#colle)">{o}</g>' if s.style in ('papier', 'magazine') else o)
     def tenu2d(s, obj, tot, mn):
         o = s.carte if obj == 'carte' else f'<g transform="translate(0 -6) scale(.72)">{PLATS[obj][1](False)}</g>' if obj in PLATS else objets.svg(obj)
         return f'<g transform="translate({mn[0]} {mn[1]}) rotate({-tot:.1f})">{o}</g>'

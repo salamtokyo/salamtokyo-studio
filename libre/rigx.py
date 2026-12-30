@@ -122,7 +122,7 @@ def _grab(svg, gid):
         else:
             depth -= 1; i = c + 4
             if depth == 0: return svg[:a] + svg[i:], svg[a:i]
-def pose(svg, p, kind, e, up=0, head=0, armL=(8, 0), armR=(-8, 0), holdL='', holdR='', browc=None, front=None, armR_front=False, armL_front=False, turn=0.0, legs=(0, 0)):
+def pose(svg, p, kind, e, up=0, head=0, armL=(8, 0), armR=(-8, 0), holdL='', holdR='', browc=None, front=None, armR_front=False, armL_front=False, turn=0.0, legs=(0, 0), souffle=0.0):
     pv = PIV['a' if kind == 'a' else 'y']
     if abs(legs[0]) > .2 or abs(legs[1]) > .2:     # jambes : chaque jambe (avec sa chaussure) tourne autour de la hanche
         i = svg.index(f'<g id="{p}Up"'); low = svg[:i]; m = re.match(r'<ellipse[^>]*/>', low); sh = m.group(0) if m else ''; low = low[len(sh):]
@@ -131,6 +131,22 @@ def pose(svg, p, kind, e, up=0, head=0, armL=(8, 0), armR=(-8, 0), holdL='', hol
     rot = lambda gid, a, c: svg.replace(f'<g id="{p}{gid}">', f'<g id="{p}{gid}" transform="rotate({a:.2f} {c[0]} {c[1]})">', 1)
     for gid, a, c in (('Up', up, pv['up']), ('Head', head, pv['head']), ('ArmL', armL[0], pv['armL']), ('ForeL', armL[1], pv['foreL']), ('ArmR', armR[0], pv['armR']), ('ForeR', armR[1], pv['foreR'])):
         svg = rot(gid, a, c)
+    for side, arm in (('L', armL), ('R', armR)):         # raccourci : l'avant-bras vient vers la caméra
+        k = arm[2] if len(arm) > 2 else 1.0
+        if k < .995:
+            c = pv['fore' + side]; h = pv['hand' + side]
+            svg = svg.replace(f'<g id="{p}Fore{side}" transform="rotate(', f'<g id="{p}Fore{side}" transform="translate({c[0]} {c[1]}) rotate(', 1)
+            i = svg.index(f'<g id="{p}Fore{side}" transform="'); j = svg.index('"', i + len(f'<g id="{p}Fore{side}" transform="'))
+            t0 = svg[i + len(f'<g id="{p}Fore{side}" transform="'):j]   # translate(c) rotate(a cx cy)
+            ang = float(re.search(r'rotate\(([-\d.]+)', t0).group(1))
+            svg = svg[:i] + f'<g id="{p}Fore{side}" transform="rotate({ang:.2f} {c[0]} {c[1]}) translate({c[0]} {c[1]}) scale(1 {k:.3f}) translate({-c[0]} {-c[1]})"' + svg[j + 1:]
+            inv = f'translate({h[0]} {h[1]}) scale(1 {1 / k:.3f}) translate({-h[0]} {-h[1]})'
+            hold = holdL if side == 'L' else holdR
+            if side == 'L': holdL = f'<g transform="{inv}">{hold}</g>' if hold else ''
+            else: holdR = f'<g transform="{inv}">{hold}</g>' if hold else ''
+            svg = re.sub(rf'<circle cx="{h[0]}" cy="{h[1]}" r="(\d+)"', lambda m_: f'<circle transform="{inv}" cx="{h[0]}" cy="{h[1]}" r="{m_[1]}"', svg, count=1)
+    if abs(souffle) > 1e-4:     # respiration : le haut du corps gonfle un peu depuis les hanches
+        cx, cy = pv['up']; svg = svg.replace(f'<g id="{p}Up" transform="', f'<g id="{p}Up" transform="translate({cx} {cy}) scale({1 + souffle * .5:.4f} {1 + souffle:.4f}) translate({-cx} {-cy}) ', 1)
     svg = svg.replace(f'<g id="{p}HoldL"></g>', holdL).replace(f'<g id="{p}HoldR"></g>', holdR)
     if armL_front:
         svg, g = _grab(svg, f'{p}ArmL'); k = svg.rindex('</g>'); svg = svg[:k] + g + svg[k:]
@@ -141,22 +157,34 @@ def pose(svg, p, kind, e, up=0, head=0, armL=(8, 0), armR=(-8, 0), holdL='', hol
     svg = svg.replace('<g id="FACE"></g>', face('a' if kind == 'a' else ('y' if kind == 'y' else 'g'), e, browc, 0.0 if feat else turn))
     return svg
 def ik(sh, tgt, L1=48, L2=54, prefer_low=True):
-    """2-bone IK in the rig box. Returns (shoulder_rot, elbow_rot) in SVG degrees; elbow always bends outward (human joint), lower one on a tie."""
-    dx, dy = tgt[0] - sh[0], tgt[1] - sh[1]; d = min(math.hypot(dx, dy), L1 + L2 - .01); d = max(d, abs(L1 - L2) + .01)
-    phi = math.degrees(math.atan2(-dx, dy))
-    a = math.degrees(math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)))
+    """Bras humain (30/12, v2). Le coude pend naturellement le long du corps ; quand la main vient devant la poitrine ou le visage,
+    l'avant-bras vient vers la caméra, donc il paraît plus court (raccourci) au lieu de faire sortir le coude en « aile de poulet ».
+    Renvoie (rotation épaule, rotation coude, raccourci de l'avant-bras 0.45..1)."""
+    dehors = 1 if sh[0] > 100 else -1                     # côté extérieur du corps
+    dx, dy = tgt[0] - sh[0], tgt[1] - sh[1]
+    phi = math.degrees(math.atan2(-dx, dy))               # même convention que les rotations SVG du rig
+    pend = max(-28, min(28, phi * .3)) - dehors * 10      # coude qui pend, un peu écarté du corps
+    def coude(t1): return sh[0] - L1 * math.sin(math.radians(t1)), sh[1] + L1 * math.cos(math.radians(t1))
     best = None
-    for sgn in (1, -1):
-        t1 = phi + sgn * a
-        ex = sh[0] - L1 * math.sin(math.radians(t1)); ey = sh[1] + L1 * math.cos(math.radians(t1))
-        # forearm direction to target
-        t12 = math.degrees(math.atan2(-(sh[0] + dx - ex), (sh[1] + dy - ey)))
-        cand = (ey, t1, t12 - t1, ex)
-        if best is None: best = cand; continue
-        # coude humain : toujours vers l'extérieur du corps (jamais plié vers le ventre) ; à égalité, le plus bas
-        # 30/12 : le coude pend toujours vers le bas (gravité) ; l'ancienne règle « vers l'extérieur » faisait basculer le coude d'une image à l'autre
-        if (cand[0] > best[0]) == prefer_low: best = cand
-    return best[1], best[2]
+    for k in range(-1800, 1801, 5):                       # angle d'épaule le plus proche du « coude qui pend » qui permet d'atteindre la main
+        t1 = pend + k / 10
+        ex, ey = coude(t1); dd = math.hypot(tgt[0] - ex, tgt[1] - ey)
+        if .45 * L2 <= dd <= L2 + .01 and ey > sh[1] - L1 * .55:
+            best = t1; break
+        if k > 0: continue
+    if best is None:                                      # cible trop loin : bras tendu vers elle
+        t1 = phi; ex, ey = coude(t1); f = math.degrees(math.atan2(-(tgt[0] - ex), tgt[1] - ey)); return t1, f - t1, 1.0
+    # recherche symétrique (on alterne +/-) pour trouver l'angle faisable le plus proche
+    cands = []
+    for k in range(0, 1801, 5):
+        for sg in ((1,) if k == 0 else (1, -1)):
+            t1 = pend + sg * k / 10; ex, ey = coude(t1); dd = math.hypot(tgt[0] - ex, tgt[1] - ey)
+            if .45 * L2 <= dd <= L2 + .01 and ey > sh[1] - L1 * .55: cands.append(t1)
+        if cands: break
+    t1 = cands[0]; ex, ey = coude(t1); dd = math.hypot(tgt[0] - ex, tgt[1] - ey)
+    f = math.degrees(math.atan2(-(tgt[0] - ex), tgt[1] - ey)); r = f - t1
+    r = (r + 180) % 360 - 180
+    return t1, r, min(1.0, dd / L2)
 def arm_to(kind, side, world_target, X, Y, S, up=0):
     """Target given in screen coords for a character whose feet-centre is at (X,Y) scale S (rig units 200x400, feet at y=388)."""
     pv = PIV['a' if kind == 'a' else 'y']
@@ -164,9 +192,10 @@ def arm_to(kind, side, world_target, X, Y, S, up=0):
     sh = pv['armL'] if side == 'L' else pv['armR']
     L1 = pv['foreL'][1] - pv['armL'][1]; L2 = pv['handL'][1] - pv['foreL'][1]
     return ik(sh, (tx, ty), L1, L2)
-def place(svg, X, Y, S, flip=False, turn=0.0):
-    sx = S * (1 - .1 * abs(turn)) * (-1 if flip else 1)
-    return f'<g transform="translate({X - 100*sx:.1f} {Y - 388*S:.1f}) scale({sx:.3f} {S})">{svg}</g>'
+def place(svg, X, Y, S, flip=False, turn=0.0, sq=0.0):
+    # sq > 0 : le perso s'étire (élan, sursaut) ; sq < 0 : il s'écrase (atterrissage) — les pieds restent au sol
+    sx = S * (1 - .1 * abs(turn)) * (-1 if flip else 1) * (1 - .6 * sq); sy = S * (1 + sq)
+    return f'<g transform="translate({X - 100*sx:.1f} {Y - 388*sy:.1f}) scale({sx:.3f} {sy:.4f})">{svg}</g>'
 # ---------------------------------------------------------------- held items (drawn under the hand circle)
 def held(item_svg, hx, hy, rot=0, s=1.0, dx=0, dy=0):
     return f'<g transform="translate({hx+dx} {hy+dy}) rotate({rot}) scale({s})">{item_svg}</g>'
