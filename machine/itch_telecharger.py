@@ -15,7 +15,7 @@ try:
     h = S.get(dl).text; tok = csrf(h)
     for uid, nom in re.findall(r'data-upload_id="(\d+)".*?class="name"[^>]*>([^<]+)<', h, re.S):
         if 'Source' in nom: print('ignoré (payant) :', nom); continue
-        key = re.search(r'/download/([^/?"]+)', dl).group(1)
+        key = __import__('urllib.parse').parse.unquote(re.search(r'/download/([^/?"]+)', dl).group(1))
         q = S.post(f'{page}/file/{uid}', params={'key': key, 'source': 'game_download'}, data={'csrf_token': tok}, headers={'X-Requested-With': 'XMLHttpRequest', 'Referer': dl}); print(f'::warning::file {q.status_code} ' + q.text[:300].replace(chr(10), ' ')); j = q.json()
         f = os.path.join(out, nom.strip().replace(' ', '_').replace('[', '').replace(']', ''))
         with S.get(j['url'], stream=True) as z, open(f, 'wb') as o:
