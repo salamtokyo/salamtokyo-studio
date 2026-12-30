@@ -15,8 +15,16 @@ try:
     h = S.get(dl).text; tok = csrf(h)
     for uid, nom in re.findall(r'data-upload_id="(\d+)".*?class="name"[^>]*>([^<]+)<', h, re.S):
         if 'Source' in nom: print('ignoré (payant) :', nom); continue
-        key = __import__('urllib.parse').parse.unquote(re.search(r'/download/([^/?"]+)', dl).group(1))
-        q = S.post(f'{page}/file/{uid}', params={'key': key, 'source': 'game_download'}, data={'csrf_token': tok}, headers={'X-Requested-With': 'XMLHttpRequest', 'Referer': dl}); print(f'::warning::file {q.status_code} ' + q.text[:300].replace(chr(10), ' ')); j = q.json()
+        raw = re.search(r'/download/([^/?"]+)', dl).group(1); key = __import__('urllib.parse').parse.unquote(raw); j = {}
+        essais = [(f'{page}/file/{uid}?source=game_download&key={raw}', {}), (f'{page}/file/{uid}', {'source': 'game_download'}),
+                  (f'{page}/file/{uid}', {'source': 'game_download', 'key': key}), (f'{page}/file/{uid}?key={raw}', {}),
+                  (f'https://itch.io/api/1/x/download/{raw}/{uid}', {})]
+        for n, (u, pr) in enumerate(essais):
+            q = S.post(u, params=pr, data={'csrf_token': tok}, headers={'X-Requested-With': 'XMLHttpRequest', 'Referer': dl})
+            print(f'::warning::essai {n} {q.status_code} ' + q.text[:160].replace(chr(10), ' '))
+            try: j = q.json()
+            except Exception: j = {}
+            if j.get('url'): break
         f = os.path.join(out, nom.strip().replace(' ', '_').replace('[', '').replace(']', ''))
         with S.get(j['url'], stream=True) as z, open(f, 'wb') as o:
             for b in z.iter_content(1 << 20): o.write(b)
