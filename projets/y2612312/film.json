@@ -281,11 +281,7 @@
     },
     {
      "id": "amira",
-     "place": [
-      0.45,
-      0,
-      0.0
-     ],
+     "place": "centre",
      "jeu": "happy",
      "assis": false,
      "depart": 2.4

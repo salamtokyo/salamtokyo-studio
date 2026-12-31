@@ -116,7 +116,7 @@
       "amira": "laugh",
       "femme": "happy"
      },
-     "cadrage": "large",
+     "cadrage": "moyen",
      "effet": "",
      "son": "pas",
      "ecran": "",
@@ -149,12 +149,12 @@
      "jeu": "delight",
      "geste": "pointe",
      "objet": "",
-     "vers": "yusuf",
+     "vers": "",
      "autres": {
       "yusuf": "delight",
       "amira": "happy"
      },
-     "cadrage": "moyen",
+     "cadrage": "gros",
      "effet": "",
      "son": "",
      "ecran": "",
@@ -277,14 +277,14 @@
      "place": "gauche",
      "jeu": "worried",
      "assis": false,
-     "depart": 1.6
+     "depart": 2.6
     },
     {
      "id": "amira",
      "place": "centre",
      "jeu": "happy",
      "assis": false,
-     "depart": 1.8
+     "depart": 2.4
     }
    ],
    "plans": [
@@ -304,7 +304,7 @@
      "effet": "",
      "son": "pas",
      "ecran": "",
-     "duree": 1.8,
+     "duree": 1.6,
      "pause": 0.15,
      "prise": 1,
      "mouvements": [
@@ -312,7 +312,7 @@
        "qui": "yusuf",
        "aller": "gauche",
        "allure": "court",
-       "duree": 1.5
+       "duree": 1.1
       },
       {
        "qui": "amira",
@@ -322,8 +322,7 @@
         0.0
        ],
        "allure": "court",
-       "duree": 1.6,
-       "retard": 0.15
+       "duree": 1.1
       }
      ]
     },
@@ -333,7 +332,7 @@
      "langue": "en",
      "trad": {},
      "jeu": "neutral",
-     "geste": "takbir",
+     "geste": "priere",
      "objet": "",
      "vers": "",
      "autres": {
@@ -344,29 +343,7 @@
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 1.4,
-     "pause": 0.15,
-     "prise": 0,
-     "tous": true
-    },
-    {
-     "qui": "",
-     "texte": "",
-     "langue": "en",
-     "trad": {},
-     "jeu": "neutral",
-     "geste": "ruku",
-     "objet": "",
-     "vers": "",
-     "autres": {
-      "yusuf": "neutral",
-      "amira": "neutral"
-     },
-     "cadrage": "moyen",
-     "effet": "",
-     "son": "",
-     "ecran": "",
-     "duree": 1.8,
+     "duree": 2.0,
      "pause": 0.15,
      "prise": 0,
      "tous": true
@@ -429,13 +406,32 @@
      "autres": {
       "amira": "surprised"
      },
-     "cadrage": "large",
-     "effet": "flash",
+     "cadrage": "moyen",
+     "effet": "",
      "son": "boum",
      "ecran": "",
-     "duree": 1.4,
+     "duree": 1.2,
      "pause": 0.15,
      "prise": 0
+    },
+    {
+     "qui": "",
+     "texte": "",
+     "langue": "en",
+     "trad": {},
+     "jeu": "neutral",
+     "geste": "",
+     "objet": "",
+     "vers": "",
+     "autres": "happy",
+     "cadrage": "large",
+     "effet": "",
+     "son": "",
+     "ecran": "",
+     "duree": 2.2,
+     "pause": 0.15,
+     "prise": 0,
+     "cache": true
     },
     {
      "qui": "yusuf",
@@ -459,7 +455,7 @@
     },
     {
      "qui": "amira",
-     "texte": "Isha done… and Happy New Year, Yusuf!",
+     "texte": "Prayer done… and Happy New Year, Yusuf!",
      "langue": "en",
      "trad": {},
      "jeu": "delight",
