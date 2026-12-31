@@ -99,8 +99,13 @@ def zaru():
             + '<path d="M-8 -30 l3 -3 l3 3 l3 -3" stroke="#2E4A2E" stroke-width="1.6" fill="none"/>'
               '<ellipse cx="28" cy="-20" rx="9" ry="4" fill="#F4F1EA" stroke="#B9B2A4" stroke-width="1.2"/><ellipse cx="28" cy="-21" rx="5" ry="1.8" fill="#FFFFFF"/>')
 
+def hashi():
+    # baguettes qui soulèvent des soba (les nouilles pendent), tenues à la main
+    return ('<path d="M-6 4 L30 -44" stroke="#8C5A2E" stroke-width="3.2" stroke-linecap="round"/><path d="M2 6 L36 -40" stroke="#A8703C" stroke-width="3.2" stroke-linecap="round"/>'
+            + ''.join(f'<path d="M{20+k*2} -30 q{-4+k} 14 {-1+k*.5} 30 q{3-k} 10 {-2} 18" stroke="#8E7A5A" stroke-width="2.4" fill="none" stroke-linecap="round"/>' for k in range(5)))
+
 OBJETS = {'billet': lambda: billet(1), 'billets': lambda: billet(3), 'telephone': telephone, 'hijab': hijab, 'valise': valise, 'sac': sac,
-          'cadeau': cadeau, 'ticket': ticket, 'gobelet': gobelet, 'parapluie': parapluie, 'eventail': eventail, 'umeshu': umeshu, 'the': the, 'soba': soba, 'zaru': zaru}
+          'cadeau': cadeau, 'ticket': ticket, 'gobelet': gobelet, 'parapluie': parapluie, 'eventail': eventail, 'umeshu': umeshu, 'the': the, 'soba': soba, 'zaru': zaru, 'hashi': hashi}
 EMOJIS = {'💴': 'billet', '💵': 'billet', '💶': 'billet', '💷': 'billet', '💸': 'billets', '💰': 'billets', '📱': 'telephone', '📲': 'telephone',
           '🧕': 'hijab', '🧣': 'hijab', '🧳': 'valise', '🛍': 'sac', '🛍️': 'sac', '🎁': 'cadeau', '🎫': 'ticket', '🎟': 'ticket', '🎟️': 'ticket',
           '☕': 'gobelet', '🥤': 'gobelet', '🧋': 'gobelet', '☂': 'parapluie', '☂️': 'parapluie', '🌂': 'parapluie', '🪭': 'eventail', '🍹': 'umeshu', '🍸': 'umeshu', '🍷': 'umeshu', '🥃': 'umeshu', '🍵': 'the', '🍜': 'soba', '🥢': 'zaru'}

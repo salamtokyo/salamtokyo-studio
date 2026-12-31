@@ -10,7 +10,7 @@ FPS = 30
 FORMATS = {'vertical': (1080, 1920), 'portrait': (1080, 1350), 'carre': (1080, 1080), 'horizontal': (1920, 1080)}
 STYLES = {'semi3d': 'Semi 3D : personnages dessinés dans un décor 3D (le style de la série)', '3d': '3D : personnages et décor en volume', 'anime': 'Animé : 3D dessinée, contours et grands yeux', 'argile': 'Pâte à modeler image par image', 'manga': 'Manga noir et blanc', 'pixel': 'Pixel art', 'papier': 'Papier découpé', 'aquarelle': 'Aquarelle', 'magazine': 'Magazine : page de revue, personnages découpés, grand titre'}
 EN3D = ('3d', 'anime', 'argile', 'aquarelle', 'pixel')
-GESTES = ['', 'parle', 'salue', 'pointe', 'montre', 'donne', 'tient', 'mange', 'boit', 'telephone', 'consulte', 'photo', 'pense', 'priere', 'bras_croises', 'victoire', 'facepalm', 'danse', 'saute', 'court', 'marche', 'entre', 'sort', 'pleure', 'rit', 'effraye', 'hausse', 'refuse', 'applaudit', 'salue_bas', 'sent', 'tend']
+GESTES = ['', 'parle', 'salue', 'pointe', 'montre', 'donne', 'tient', 'mange', 'boit', 'telephone', 'consulte', 'photo', 'pense', 'priere', 'bras_croises', 'victoire', 'facepalm', 'danse', 'saute', 'court', 'marche', 'entre', 'sort', 'pleure', 'rit', 'effraye', 'hausse', 'refuse', 'applaudit', 'salue_bas', 'sent', 'tend', 'porte', 'arrete']
 CADRAGES = ['', 'large', 'moyen', 'gros', 'tres_gros', 'plongee', 'contre_plongee', 'tour', 'zoom']
 EFFETS = ['', 'secousse', 'flash', 'souvenir', 'noir']; PARTICULES = ['', 'pluie', 'neige', 'petales', 'confettis', 'coeurs']; MOMENTS = ['', 'jour', 'matin', 'soir', 'nuit', 'gris']
 PLACES = ['gauche', 'centre', 'droite', 'comptoir', 'fond1', 'fond2']; JEUX = [k for k in EX if k not in ('reading', 'eating')]
@@ -73,7 +73,7 @@ MAINS = {'g': ((149, 150), (149, 252), 48, 54, (51, 150)), 'y': ((149, 150), (14
 def bras2d(g, t):
     """Cible des mains (droite, gauche) en dessin 2D pour chaque geste."""
     s = math.sin
-    return {'salue': ((176 + 10 * s(t * 11), 84), None), 'pointe': ((206, 168), None), 'montre': ((166, 150), None), 'donne': ((58, 186), None), 'tient': ((128, 204), None), 'mange': ((108, 120 + 3 * s(t * 10)), None), 'boit': ((108, 118), None), 'telephone': ((141, 100), None), 'consulte': ((126, 214), None), 'photo': ((124, 112), (76, 112)), 'pense': ((116, 132), None), 'sent': ((126, 150), None), 'tend': ((214, 132), None),
+    return {'salue': ((176 + 10 * s(t * 11), 84), None), 'pointe': ((206, 168), None), 'montre': ((166, 150), None), 'donne': ((58, 186), None), 'tient': ((128, 204), None), 'mange': ((108, 120 + 3 * s(t * 10)), None), 'boit': ((108, 118), None), 'telephone': ((141, 100), None), 'consulte': ((126, 214), None), 'photo': ((124, 112), (76, 112)), 'pense': ((116, 132), None), 'sent': ((126, 150), None), 'tend': ((214, 132), None), 'porte': ((122, 176), None), 'arrete': ((30, 150), None),
             'priere': ((104, 182), (96, 182)), 'bras_croises': ((82, 206), (118, 212)), 'victoire': ((178, 62), (22, 62)), 'facepalm': ((104, 88), None), 'danse': ((178, 150 - 50 * s(t * 6)), (22, 150 + 50 * s(t * 6))), 'pleure': ((114, 104), (86, 104)), 'effraye': ((142, 118), (58, 118)), 'hausse': ((196, 178), (4, 178)), 'applaudit': ((106 + 12 * abs(s(t * 12)), 184), (94 - 12 * abs(s(t * 12)), 184))}.get(g, (None, None))
 class Film:
     def __init__(s, film, tl):
@@ -191,9 +191,9 @@ class Film:
                 if o['scene'] != i: break
                 if o['geste'] == 'donne' and o.get('vers') == q and o['objet'] and (n < k or t > o['fin'] - .3): obj, tenu = o['objet'], True; break
                 if o['qui'] == q and n < k:
-                    if o['geste'] in ('tient', 'mange', 'boit') and o['objet']: obj, tenu = o['objet'], True
+                    if o['geste'] in ('tient', 'mange', 'boit', 'porte') and o['objet']: obj, tenu = o['objet'], True
                     if o['geste']: break
-        elif g not in ('montre', 'donne', 'mange', 'boit', 'tient', 'telephone', 'consulte', 'photo', 'sent', 'tend'): tenu = True
+        elif g not in ('montre', 'donne', 'mange', 'boit', 'tient', 'telephone', 'consulte', 'photo', 'sent', 'tend', 'porte'): tenu = True
         deb = p['pre']; fin = p['fin'] + .25
         if moi and g and k > 0 and s.P[k - 1]['qui'] == q and s.P[k - 1]['geste'] == g and s.P[k - 1]['scene'] == i: deb -= 5      # même geste qu'au plan d'avant : le bras ne redescend pas
         if moi and g and k + 1 < len(s.P) and s.P[k + 1]['qui'] == q and s.P[k + 1]['geste'] == g and s.P[k + 1]['scene'] == i: fin += 5
@@ -217,7 +217,7 @@ class Film:
             vite = allure == 'court' or g == 'court'; w = t * (13 if vite else 8.5) + ph; A = 34 if vite else 20; jb = (A * math.sin(w), -A * math.sin(w))
             if not cd and not (tenu and obj): aR = (aR[0] + A * .8 * math.sin(w), aR[1] - (40 if vite else 10))
             if not cg: aL = (aL[0] - A * .8 * math.sin(w), aL[1] + (40 if vite else 10))
-        tot = aR[0] + aR[1]; tn = s.tenu2d(obj, tot, mn) if obj and (tenu or g in ('montre', 'donne', 'mange', 'boit', 'tient', 'telephone', 'consulte', 'photo', 'sent', 'tend')) else ''
+        tot = aR[0] + aR[1]; tn = s.tenu2d(obj, tot, mn) if obj and (tenu or g in ('montre', 'donne', 'mange', 'boit', 'tient', 'telephone', 'consulte', 'photo', 'sent', 'tend', 'porte')) else ''
         kw = {}; D = s.D[s.scene(i)['lieu']]
         if a.get('place') == 'comptoir' and D.get('tenue') and kind == 'g' and f['modele'] in ('vendeur', 'obaachan'): kw = dict(apron=D['tenue'].get('tablier'), apron_txt=D['tenue'].get('texte', ''), headband=D['tenue'].get('bandeau'))
         pen = 0; saut = 0
@@ -249,6 +249,8 @@ class Film:
         o = pose(fn(**kw), pid, kind, e, armR=aR, armL=aL, holdR=tn, browc=bc, armR_front=devant, armL_front=gd, head=hd, up=upv, turn=tour, legs=jb, souffle=souf)
         if g == 'sent' and v > .4 and pul > .15:       # petit « sniff! » dessiné près du nez à chaque coup
             fwx = 1 if tour > 0 else -1; o += f'<text x="{100 + fwx * 72}" y="{84 - 8 * pul:.0f}" text-anchor="middle" transform="rotate({-12 * fwx} {100 + fwx * 72} 84)" font-family="Fredoka, sans-serif" font-weight="700" font-size="{17 + 5 * pul:.0f}" fill="#FFFFFF" stroke="#2A1E18" stroke-width="4" paint-order="stroke" opacity="{min(1, pul * 1.6):.2f}">sniff!</text>' + ''.join(f'<path d="M{100 + fwx * (44 + 9 * n)} {104 + 7 * n} l{-fwx * 10 * pul:.1f} {-2 + 2 * n}" stroke="#2A1E18" stroke-width="3" stroke-linecap="round" opacity="{pul:.2f}"/>' for n in range(2))
+        if g == 'mange' and obj == 'hashi' and v > .4:   # 31/12 : on aspire les nouilles — « ズルズル » à côté de la bouche (compris sans le son)
+            fwx = 1 if tour > 0 else -1; bz = abs(math.sin(t * 7)); o += f'<text x="{100 + fwx * 70}" y="{112 - 6 * bz:.0f}" text-anchor="middle" transform="rotate({-10 * fwx} {100 + fwx * 70} 112)" font-family="Noto Sans CJK JP, sans-serif" font-weight="900" font-size="{20 + 4 * bz:.0f}" fill="#FFFFFF" stroke="#2A1E18" stroke-width="4" paint-order="stroke">ズルズル</text>'
         if g == 'sent' and v > .4:                     # filets d'odeur qui montent du verre jusqu'au nez
             ph2 = (t * 1.6) % 1; o = o.replace('</svg>', ''.join(f'<path d="M{R[0] - 4 + k*6:.0f} {R[1] - 44 - ph2*6:.0f} q-6 -6 0 -12 t-2 -12" fill="none" stroke="#E0A93A" stroke-width="3" stroke-linecap="round" opacity="{.9 - ph2*.5:.2f}"/>' for k in range(3)) + '</svg>', 1) if '</svg>' in o else o + ''.join(f'<path d="M{R[0] - 4 + k*6:.0f} {R[1] - 44 - ph2*6:.0f} q-6 -6 0 -12 t-2 -12" fill="none" stroke="#E0A93A" stroke-width="3" stroke-linecap="round" opacity="{.9 - ph2*.5:.2f}"/>' for k in range(3))
         if D.get('sans_chaussures'): o = re.sub(r'<rect x="(58|98|59|97|60|96)" y="36\d" width="4\d"([^>]*?)fill="#[0-9A-Fa-f]{6}"', lambda m: f'<rect x="{67 if int(m[1]) < 80 else 101}" y="362" width="32"{m[2]}fill="#DDD6C8"', o)

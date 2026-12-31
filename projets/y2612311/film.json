@@ -153,29 +153,29 @@
      "texte": "",
      "langue": "en",
      "trad": {},
-     "jeu": "happy",
-     "geste": "boit",
+     "jeu": "delight",
+     "geste": "porte",
      "objet": "soba",
-     "vers": "",
+     "vers": "amira",
      "autres": {
-      "amira": "surprised",
+      "amira": "skeptic",
       "obaachan": "happy"
      },
-     "cadrage": "gros",
+     "cadrage": "moyen",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 1.1,
+     "duree": 1.4,
      "pause": 0.25,
      "prise": 0
     },
     {
      "qui": "amira",
-     "texte": "Wait!",
+     "texte": "Hmm… wait.",
      "langue": "en",
      "trad": {},
-     "jeu": "surprised",
-     "geste": "refuse",
+     "jeu": "skeptic",
+     "geste": "arrete",
      "objet": "",
      "vers": "yusuf",
      "autres": {
@@ -186,7 +186,7 @@
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 1.0,
+     "duree": 1.6,
      "pause": 0.25,
      "prise": 1
     },
@@ -203,11 +203,11 @@
       "yusuf": "skeptic",
       "obaachan": "reading"
      },
-     "cadrage": "moyen",
+     "cadrage": "large",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 2.4,
+     "duree": 2.6,
      "pause": 0.25,
      "prise": 0
     },
@@ -264,7 +264,7 @@
      "trad": {},
      "jeu": "skeptic",
      "geste": "mange",
-     "objet": "zaru",
+     "objet": "hashi",
      "vers": "",
      "autres": {
       "amira": "happy",
@@ -274,7 +274,7 @@
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 1.6,
+     "duree": 1.8,
      "pause": 0.25,
      "prise": 0
     },
@@ -285,7 +285,7 @@
      "trad": {},
      "jeu": "delight",
      "geste": "mange",
-     "objet": "zaru",
+     "objet": "hashi",
      "vers": "amira",
      "autres": {
       "amira": "laugh",
