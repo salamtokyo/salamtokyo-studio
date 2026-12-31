@@ -43,13 +43,15 @@
    "id": "femme",
    "nom": "Cliente",
    "modele": "femme",
-   "taille": 1.6
+   "taille": 1.6,
+   "voix": "femme_vive"
   },
   {
    "id": "homme",
    "nom": "Client",
    "modele": "homme",
-   "taille": 1.72
+   "taille": 1.72,
+   "voix": "homme_pose"
   }
  ],
  "carte": {
