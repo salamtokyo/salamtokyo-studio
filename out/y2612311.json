@@ -1,6 +1,6 @@
 {
- "titre": "EVERYONE EATS SOBA TONIGHT. THE BROTH HAS SAKE.",
- "accroche": "EVERYONE EATS SOBA TONIGHT.|THE BROTH HAS SAKE.",
+ "titre": "SAME NOODLES. ONE BOWL HAS ALCOHOL.",
+ "accroche": "SAME NOODLES.|ONE BOWL HAS ALCOHOL.",
  "style": "semi3d",
  "intro": "travelling",
  "camera": "cinema",
@@ -129,40 +129,22 @@
    "plans": [
     {
      "qui": "yusuf",
-     "texte": "",
+     "texte": "Last day of the year! Let's end it with good soba!",
      "langue": "en",
      "trad": {},
      "jeu": "delight",
      "geste": "tient",
      "objet": "soba",
-     "vers": "",
-     "autres": "happy",
-     "cadrage": "large",
-     "effet": "",
-     "son": "pas",
-     "ecran": "",
-     "duree": 2.6,
-     "pause": 0.25,
-     "prise": 0
-    },
-    {
-     "qui": "yusuf",
-     "texte": "Toshikoshi soba! Finally!",
-     "langue": "en",
-     "trad": {},
-     "jeu": "delight",
-     "geste": "tient",
-     "objet": "soba",
-     "vers": "obaachan",
+     "vers": "amira",
      "autres": {
-      "obaachan": "happy",
-      "amira": "happy"
+      "amira": "happy",
+      "obaachan": "happy"
      },
-     "cadrage": "moyen",
+     "cadrage": "large",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 2.2,
+     "duree": 3.0,
      "pause": 0.25,
      "prise": 1
     },
@@ -231,54 +213,33 @@
     },
     {
      "qui": "obaachan",
-     "texte": "あら…つゆにみりんとお酒が入ってるのよ。",
+     "texte": "つゆはダメ。でも、そばは大丈夫！",
      "langue": "ja",
      "trad": {
-      "en": "Oh… the broth has mirin and sake in it."
+      "en": "Not the soup. But the noodles are fine!"
      },
-     "jeu": "worried",
-     "geste": "parle",
+     "jeu": "friendly",
+     "geste": "refuse",
      "objet": "",
      "vers": "yusuf",
      "autres": {
-      "yusuf": "worried",
-      "amira": "worried"
+      "yusuf": "skeptic",
+      "amira": "happy"
      },
      "cadrage": "gros",
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 2.8,
-     "pause": 0.25,
-     "prise": 1
-    },
-    {
-     "qui": "yusuf",
-     "texte": "So… no soba for me this year?",
-     "langue": "en",
-     "trad": {},
-     "jeu": "worried",
-     "geste": "parle",
-     "objet": "soba",
-     "vers": "obaachan",
-     "autres": {
-      "obaachan": "worried",
-      "amira": "worried"
-     },
-     "cadrage": "gros",
-     "effet": "",
-     "son": "",
-     "ecran": "",
-     "duree": 2.0,
+     "duree": 2.6,
      "pause": 0.25,
      "prise": 1
     },
     {
      "qui": "obaachan",
-     "texte": "大丈夫！塩で食べるのが一番って人もいるのよ。",
+     "texte": "塩でどうぞ！",
      "langue": "ja",
      "trad": {
-      "en": "Don't worry! Some say soba is best with just salt."
+      "en": "Try them with salt!"
      },
      "jeu": "happy",
      "geste": "donne",
@@ -292,7 +253,7 @@
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 3.0,
+     "duree": 2.0,
      "pause": 0.25,
      "prise": 1
     },
@@ -313,7 +274,7 @@
      "effet": "",
      "son": "",
      "ecran": "",
-     "duree": 1.8,
+     "duree": 1.6,
      "pause": 0.25,
      "prise": 0
     },
@@ -335,6 +296,27 @@
      "son": "",
      "ecran": "",
      "duree": 2.4,
+     "pause": 0.25,
+     "prise": 1
+    },
+    {
+     "qui": "amira",
+     "texte": "The noodles are just buckwheat. The soup is made with mirin and sake.",
+     "langue": "en",
+     "trad": {},
+     "jeu": "friendly",
+     "geste": "parle",
+     "objet": "",
+     "vers": "yusuf",
+     "autres": {
+      "yusuf": "surprised",
+      "obaachan": "happy"
+     },
+     "cadrage": "moyen",
+     "effet": "",
+     "son": "",
+     "ecran": "みりん + 酒 = ALCOHOL",
+     "duree": 4.0,
      "pause": 0.25,
      "prise": 1
     },
