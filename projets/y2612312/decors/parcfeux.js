@@ -24,7 +24,7 @@ export default ({T,s,r,M,add,B,RB,tex,spot})=>{
  // feux d'artifice (seulement dans la version « feux »)
  const bouquets=[];const rond=tex(64,64,g=>{const gr=g.createRadialGradient(32,32,0,32,32,30);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.4,'rgba(255,255,255,.8)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)});
  if(FEUX){const cols=['#ff5a7a','#ffd24a','#7cf2ff','#b38bff','#ffffff','#7dff9a'];
-  for(let b=0;b<7;b++){const n=140,pos=new Float32Array(n*3),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));const m=new T.PointsMaterial({color:cols[b%cols.length],size:.5,transparent:true,depthWrite:false,blending:T.AdditiveBlending});const pts=new T.Points(g,m);s.add(pts);
+  for(let b=0;b<7;b++){const n=220,pos=new Float32Array(n*3),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));const m=new T.PointsMaterial({color:cols[b%cols.length],size:.5,transparent:true,depthWrite:false,blending:T.AdditiveBlending});const pts=new T.Points(g,m);s.add(pts);
    const dirs=[];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,c=Math.random()*2-1,sq=Math.sqrt(1-c*c);dirs.push([Math.cos(a)*sq,c,Math.sin(a)*sq*.4])}
    const lum={position:new T.Vector3(),intensity:0};
    bouquets.push({pts,g,m,dirs,lum,cx:-5+((b*3.3)%10),cy:4.6+((b*1.7)%3.2),cz:-16-((b*3)%6),per:2.2+(b%3)*.5,off:b*.55})}}

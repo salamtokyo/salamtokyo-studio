@@ -163,6 +163,7 @@ class Film:
         return p['jeu'] if p['qui'] == q and p['jeu'] in EX else (au if p['qui'] != q and au in EX else a.get('jeu') if a.get('jeu') in EX else 'friendly')
     def bouche(s, q, t): m = s.tl['bouches'].get(q); n = int(t * FPS); return m[n] if m and 0 <= n < len(m) else 0.
     def acteur(s, q, t, k, c):
+        if s.P[k].get('cache'): return ''      # 31/12 : plan sans les personnages (ce qu'ils voient)
         p = s.P[k]; i = p['scene']; a = s.acteurs(i)[q]; f = s.persos[q]; x, y, z, allure, sens = s.trajet(i, q, t); moi = p['qui'] == q; parle = moi and p['texte'] and p['deb'] - .05 <= t <= p['fin'] + .08; g = p['geste'] if (moi or p.get('tous')) else ''; marche = bool(allure)
         w = s.fen.get((i, q), {}); cote = -1 if x < (s.pos(i, 'x')[0] + .35) else 1
         if 'entre' in w:
