@@ -1,0 +1,8 @@
+{
+ "nom": "Odaiba, compte à rebours du Nouvel An",
+ "description": "Promenade d'Odaiba le 31 décembre vers minuit : Rainbow Bridge illuminé, baie et gratte-ciel, foule en silhouettes avec bâtons lumineux, banderole COUNTDOWN 2027, horloge 23:50, drones qui dessinent 2027.",
+ "ambiance": "rue", "interieur": false, "emoji": "🎆", "stand": false,
+ "idees": "Nouvel An, compte à rebours, Odaiba", "nom_en": "Odaiba New Year countdown", "plats": [],
+ "places": {"yusuf": [-0.5, 0, 0.6], "amira": [0.3, 0, 0.5], "marchand": [1.6, 0, -1.2], "client1": [-2.2, 0, -0.8], "client2": [1.35, 0, -0.6]},
+ "large": [[0.0, 1.7, 6.8, 0.0, 1.9, -2.0], [0.0, 1.7, 6.4, 0.0, 1.9, -2.0]]
+}

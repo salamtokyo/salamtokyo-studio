@@ -1,0 +1,56 @@
+{
+ "ambiance": "rue",
+ "interieur": false,
+ "stand": false,
+ "plats": [],
+ "places": {
+  "yusuf": [
+   -0.45,
+   0,
+   0.4
+  ],
+  "amira": [
+   0.35,
+   0,
+   0.55
+  ],
+  "marchand": [
+   1.6,
+   0,
+   -1.6
+  ],
+  "client1": [
+   -2.2,
+   0,
+   -1.0
+  ],
+  "client2": [
+   2.2,
+   0,
+   -1.0
+  ]
+ },
+ "large": [
+  [
+   0.0,
+   1.5,
+   6.0,
+   0.0,
+   2.2,
+   -3.0
+  ],
+  [
+   0.0,
+   1.5,
+   5.6,
+   0.0,
+   2.2,
+   -3.0
+  ]
+ ],
+ "nom": "Parc calme près d'Odaiba",
+ "description": "Petit parc la nuit : pelouse, arbres, réverbères, banc, baie et Rainbow Bridge au loin.",
+ "emoji": "🌳",
+ "idees": "prière, parc",
+ "nom_en": "Quiet park at night"
+}
