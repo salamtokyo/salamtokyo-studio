@@ -1,8 +1,8 @@
 export default ({T,s,r,M,add,B,RB,tex,spot})=>{
  // Odaiba, le 31 décembre vers minuit : promenade au bord de la baie, Rainbow Bridge illuminé, gratte-ciel en face,
  // foule en silhouettes derrière la rambarde, banderole COUNTDOWN 2027, panneau horloge 23:50, drones qui dessinent 2027.
- s.background=new T.Color('#070b1c');s.fog=new T.Fog('#070b1c',14,60);r.toneMappingExposure=1.2;
- s.add(new T.HemisphereLight('#6d82c8','#10121c',.55));
+ s.background=new T.Color('#070b1c');s.fog=new T.Fog('#070b1c',14,60);r.toneMappingExposure=1.55;
+ s.add(new T.HemisphereLight('#8a9ee0','#2a2c3a',1.0));
  const jp=z=>`900 ${z}px "Noto Sans CJK JP",sans-serif`;
  // ciel étoilé (grand plan au fond)
  add(new T.PlaneGeometry(120,50),new T.MeshBasicMaterial({map:tex(1024,512,g=>{const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#050817');gr.addColorStop(1,'#1b2350');g.fillStyle=gr;g.fillRect(0,0,1024,512);for(let i=0;i<260;i++){g.fillStyle=`rgba(255,255,255,${.25+(i%5)*.12})`;g.fillRect((i*197)%1024,(i*71)%330,2,2)}}),fog:false}),0,14,-45,false);
@@ -16,7 +16,7 @@ export default ({T,s,r,M,add,B,RB,tex,spot})=>{
  const pont=new T.Group();pont.position.set(2,0,-24);s.add(pont);
  const blanc=new T.MeshBasicMaterial({color:'#f4f6ff'});
  for(const x of [-6,6]){add(new T.BoxGeometry(.5,9,.5),new T.MeshStandardMaterial({color:'#d9dde8',emissive:'#8aa0ff',emissiveIntensity:.25}),x,4.5,0,false,pont);add(new T.BoxGeometry(1.6,.3,.5),blanc,x,6.5,0,false,pont)}
- add(new T.BoxGeometry(30,.35,1),new T.MeshStandardMaterial({color:'#bcc3d6',emissive:'#ffffff',emissiveIntensity:.15}),0,3.2,0,false,pont);
+ add(new T.BoxGeometry(30,.35,1),new T.MeshStandardMaterial({color:'#bcc3d6',emissive:'#ffffff',emissiveIntensity:.15}),0,3.2,0,false,pont);['#ff5a5a','#ffb35a','#ffe35a','#6aff8a','#5ab8ff','#b35aff'].forEach((c,i)=>add(new T.BoxGeometry(30,.07,1.05),new T.MeshBasicMaterial({color:c}),0,3.0-i*.07,0,false,pont));
  const cable=(x0,x1,y0,yb)=>{const pts=[];for(let k=0;k<=30;k++){const u=k/30,x=x0+(x1-x0)*u,y=y0-(y0-yb)*Math.sin(Math.PI*u)*1.0;pts.push(new T.Vector3(x,y,0))}const g=new T.BufferGeometry().setFromPoints(pts);const l=new T.Line(g,new T.LineBasicMaterial({color:'#ffffff'}));pont.add(l);pts.forEach((p,k)=>{if(k%2==0){const b=new T.Mesh(new T.SphereGeometry(.07,6,6),blanc);b.position.copy(p);pont.add(b)}})};
  cable(-6,6,9,3.6);cable(-15,-6,4,9);cable(6,15,9,4);
  // promenade (sol), rambarde au bord de l'eau

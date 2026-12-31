@@ -10,7 +10,7 @@ FPS = 30
 FORMATS = {'vertical': (1080, 1920), 'portrait': (1080, 1350), 'carre': (1080, 1080), 'horizontal': (1920, 1080)}
 STYLES = {'semi3d': 'Semi 3D : personnages dessinés dans un décor 3D (le style de la série)', '3d': '3D : personnages et décor en volume', 'anime': 'Animé : 3D dessinée, contours et grands yeux', 'argile': 'Pâte à modeler image par image', 'manga': 'Manga noir et blanc', 'pixel': 'Pixel art', 'papier': 'Papier découpé', 'aquarelle': 'Aquarelle', 'magazine': 'Magazine : page de revue, personnages découpés, grand titre'}
 EN3D = ('3d', 'anime', 'argile', 'aquarelle', 'pixel')
-GESTES = ['', 'parle', 'salue', 'pointe', 'montre', 'donne', 'tient', 'mange', 'boit', 'telephone', 'consulte', 'photo', 'pense', 'priere', 'bras_croises', 'victoire', 'facepalm', 'danse', 'saute', 'court', 'marche', 'entre', 'sort', 'pleure', 'rit', 'effraye', 'hausse', 'refuse', 'applaudit', 'salue_bas', 'sent', 'tend', 'porte', 'arrete']
+GESTES = ['', 'parle', 'salue', 'pointe', 'montre', 'donne', 'tient', 'mange', 'boit', 'telephone', 'consulte', 'photo', 'pense', 'priere', 'bras_croises', 'victoire', 'facepalm', 'danse', 'saute', 'court', 'marche', 'entre', 'sort', 'pleure', 'rit', 'effraye', 'hausse', 'refuse', 'applaudit', 'salue_bas', 'sent', 'tend', 'porte', 'arrete', 'takbir', 'ruku']
 CADRAGES = ['', 'large', 'moyen', 'gros', 'tres_gros', 'plongee', 'contre_plongee', 'tour', 'zoom']
 EFFETS = ['', 'secousse', 'flash', 'souvenir', 'noir']; PARTICULES = ['', 'pluie', 'neige', 'petales', 'confettis', 'coeurs']; MOMENTS = ['', 'jour', 'matin', 'soir', 'nuit', 'gris']
 PLACES = ['gauche', 'centre', 'droite', 'comptoir', 'fond1', 'fond2']; JEUX = [k for k in EX if k not in ('reading', 'eating')]
@@ -73,7 +73,7 @@ MAINS = {'g': ((149, 150), (149, 252), 48, 54, (51, 150)), 'y': ((149, 150), (14
 def bras2d(g, t):
     """Cible des mains (droite, gauche) en dessin 2D pour chaque geste."""
     s = math.sin
-    return {'salue': ((176 + 10 * s(t * 11), 84), None), 'pointe': ((206, 168), None), 'montre': ((166, 150), None), 'donne': ((58, 186), None), 'tient': ((128, 204), None), 'mange': ((108, 120 + 3 * s(t * 10)), None), 'boit': ((108, 118), None), 'telephone': ((141, 100), None), 'consulte': ((126, 214), None), 'photo': ((124, 112), (76, 112)), 'pense': ((116, 132), None), 'sent': ((126, 150), None), 'tend': ((214, 132), None), 'porte': ((122, 176), None), 'arrete': ((30, 150), None),
+    return {'salue': ((176 + 10 * s(t * 11), 84), None), 'pointe': ((206, 168), None), 'montre': ((166, 150), None), 'donne': ((58, 186), None), 'tient': ((128, 204), None), 'mange': ((108, 120 + 3 * s(t * 10)), None), 'boit': ((108, 118), None), 'telephone': ((141, 100), None), 'consulte': ((126, 214), None), 'photo': ((124, 112), (76, 112)), 'pense': ((116, 132), None), 'sent': ((126, 150), None), 'tend': ((214, 132), None), 'porte': ((122, 176), None), 'arrete': ((30, 150), None), 'takbir': ((150, 96), (50, 96)), 'ruku': ((128, 262), (72, 262)),
             'priere': ((104, 182), (96, 182)), 'bras_croises': ((82, 206), (118, 212)), 'victoire': ((178, 62), (22, 62)), 'facepalm': ((104, 88), None), 'danse': ((178, 150 - 50 * s(t * 6)), (22, 150 + 50 * s(t * 6))), 'pleure': ((114, 104), (86, 104)), 'effraye': ((142, 118), (58, 118)), 'hausse': ((196, 178), (4, 178)), 'applaudit': ((106 + 12 * abs(s(t * 12)), 184), (94 - 12 * abs(s(t * 12)), 184))}.get(g, (None, None))
 class Film:
     def __init__(s, film, tl):
@@ -163,7 +163,7 @@ class Film:
         return p['jeu'] if p['qui'] == q and p['jeu'] in EX else (au if p['qui'] != q and au in EX else a.get('jeu') if a.get('jeu') in EX else 'friendly')
     def bouche(s, q, t): m = s.tl['bouches'].get(q); n = int(t * FPS); return m[n] if m and 0 <= n < len(m) else 0.
     def acteur(s, q, t, k, c):
-        p = s.P[k]; i = p['scene']; a = s.acteurs(i)[q]; f = s.persos[q]; x, y, z, allure, sens = s.trajet(i, q, t); moi = p['qui'] == q; parle = moi and p['texte'] and p['deb'] - .05 <= t <= p['fin'] + .08; g = p['geste'] if moi else ''; marche = bool(allure)
+        p = s.P[k]; i = p['scene']; a = s.acteurs(i)[q]; f = s.persos[q]; x, y, z, allure, sens = s.trajet(i, q, t); moi = p['qui'] == q; parle = moi and p['texte'] and p['deb'] - .05 <= t <= p['fin'] + .08; g = p['geste'] if (moi or p.get('tous')) else ''; marche = bool(allure)
         w = s.fen.get((i, q), {}); cote = -1 if x < (s.pos(i, 'x')[0] + .35) else 1
         if 'entre' in w:
             v = seg(t, w['entre']['pre'], w['entre']['pre'] + 1.2); x += (1 - v) * cote * (2.6 if not s.large else 4.2); marche = v < .97 and t > w['entre']['pre']
@@ -224,6 +224,7 @@ class Film:
         if g == 'danse': pen = 9 * math.sin(t * 6); saut = abs(math.sin(t * 6)) * 10
         if g == 'saute': saut = abs(math.sin((t - deb) * 7)) * 48
         if g in ('court', 'marche') or marche: vite = allure == 'court' or g == 'court'; w = t * (13 if vite else 8.5) + ph; saut = abs(math.cos(w)) * (16 if vite else 7); pen = (9 if vite else 3) * (sens or 0) + 2 * math.sin(w)
+        if g == 'ruku': pen = 58 * v * (1 if tour > 0 else -1)      # 31/12 : inclinaison de la prière (dos à l'horizontale)
         if g == 'salue_bas': pen = 16 * v * (1 if tour > 0 else -1)      # 31/12 : on s'incline VERS l'autre (avant : toujours vers la droite, donc parfois en arrière et hors cadre)
         pid = f'p{list(s.persos).index(q)}z'
         hd = 2 * nz(t, ph) + 3 * m * math.sin(t * 8) + (14 * math.sin(t * 9) * v if g == 'refuse' else 0); upv = 1.2 * nz(t, ph, .6) + pen; sq = 0; dX = 0
@@ -239,7 +240,8 @@ class Film:
         if j1 == 'laugh': tete -= 3 * abs(math.sin(t * 9)); sq += .02 * abs(math.sin(t * 9))
         if not (marche or g in ('court', 'marche', 'danse', 'saute')):
             upv += 1.6 * math.sin(t * .7 + ph); dX = 2.2 * math.sin(t * .7 + ph + .6)      # le poids passe d'une jambe à l'autre
-        if g == 'salue_bas': dX -= fw * 34 * v      # en s'inclinant, on recule les hanches (vrai salut japonais) : la tête reste dans le cadre
+        if g == 'salue_bas': dX -= fw * 34 * v
+        if g == 'ruku': dX -= fw * 70 * v      # en s'inclinant, on recule les hanches (vrai salut japonais) : la tête reste dans le cadre
         upv += fw * max(-3.5, min(3.5, lean * .5)); hd += fw * (tete + lean * .5); sq += A1['pop'] * pop; saut += A1['saut'] * max(0, pop) + bas * -1
         if g == 'sent' and v > .4:                   # 31/12 : « sniff sniff » — deux petits coups de nez, une pause, et on recommence
             ps = (t - deb) % 1.15; pul = abs(math.sin(ps / .5 * math.pi * 2)) ** 2 if ps < .5 else 0
@@ -249,6 +251,10 @@ class Film:
         o = pose(fn(**kw), pid, kind, e, armR=aR, armL=aL, holdR=tn, browc=bc, armR_front=devant, armL_front=gd, head=hd, up=upv, turn=tour, legs=jb, souffle=souf)
         if g == 'sent' and v > .4 and pul > .15:       # petit « sniff! » dessiné près du nez à chaque coup
             fwx = 1 if tour > 0 else -1; o += f'<text x="{100 + fwx * 72}" y="{84 - 8 * pul:.0f}" text-anchor="middle" transform="rotate({-12 * fwx} {100 + fwx * 72} 84)" font-family="Fredoka, sans-serif" font-weight="700" font-size="{17 + 5 * pul:.0f}" fill="#FFFFFF" stroke="#2A1E18" stroke-width="4" paint-order="stroke" opacity="{min(1, pul * 1.6):.2f}">sniff!</text>' + ''.join(f'<path d="M{100 + fwx * (44 + 9 * n)} {104 + 7 * n} l{-fwx * 10 * pul:.1f} {-2 + 2 * n}" stroke="#2A1E18" stroke-width="3" stroke-linecap="round" opacity="{pul:.2f}"/>' for n in range(2))
+        if g in ('takbir', 'priere', 'ruku'):          # 31/12 : tapis de prière sous les pieds — on reconnaît la prière d'un coup d'œil
+            o = ('<g><path d="M14 396 L186 396 L170 368 L30 368 Z" fill="#2F6B4F" stroke="#1E4434" stroke-width="3"/>'
+                 '<path d="M30 390 L170 390 L158 374 L42 374 Z" fill="none" stroke="#E8C66A" stroke-width="2.5"/>'
+                 '<path d="M88 372 Q100 362 112 372" fill="none" stroke="#E8C66A" stroke-width="2.5"/></g>') + o
         if g == 'mange' and obj == 'hashi' and v > .4:   # 31/12 : on aspire les nouilles — « ズルズル » à côté de la bouche (compris sans le son)
             fwx = 1 if tour > 0 else -1; bz = abs(math.sin(t * 7)); o += f'<text x="{100 + fwx * 70}" y="{112 - 6 * bz:.0f}" text-anchor="middle" transform="rotate({-10 * fwx} {100 + fwx * 70} 112)" font-family="Noto Sans CJK JP, sans-serif" font-weight="900" font-size="{20 + 4 * bz:.0f}" fill="#FFFFFF" stroke="#2A1E18" stroke-width="4" paint-order="stroke">ズルズル</text>'
         if g == 'sent' and v > .4:                     # filets d'odeur qui montent du verre jusqu'au nez
