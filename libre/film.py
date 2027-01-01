@@ -10,7 +10,7 @@ FPS = 30
 FORMATS = {'vertical': (1080, 1920), 'portrait': (1080, 1350), 'carre': (1080, 1080), 'horizontal': (1920, 1080)}
 STYLES = {'semi3d': 'Semi 3D : personnages dessinés dans un décor 3D (le style de la série)', '3d': '3D : personnages et décor en volume', 'anime': 'Animé : 3D dessinée, contours et grands yeux', 'argile': 'Pâte à modeler image par image', 'manga': 'Manga noir et blanc', 'pixel': 'Pixel art', 'papier': 'Papier découpé', 'aquarelle': 'Aquarelle', 'magazine': 'Magazine : page de revue, personnages découpés, grand titre'}
 EN3D = ('3d', 'anime', 'argile', 'aquarelle', 'pixel')
-GESTES = ['', 'parle', 'salue', 'pointe', 'montre', 'donne', 'tient', 'mange', 'boit', 'telephone', 'consulte', 'photo', 'pense', 'priere', 'bras_croises', 'victoire', 'facepalm', 'danse', 'saute', 'court', 'marche', 'entre', 'sort', 'pleure', 'rit', 'effraye', 'hausse', 'refuse', 'applaudit', 'salue_bas', 'sent', 'tend', 'porte', 'arrete', 'takbir', 'ruku']
+GESTES = ['', 'parle', 'salue', 'pointe', 'montre', 'donne', 'tient', 'mange', 'boit', 'telephone', 'consulte', 'photo', 'pense', 'priere', 'bras_croises', 'victoire', 'facepalm', 'danse', 'saute', 'court', 'marche', 'entre', 'sort', 'pleure', 'rit', 'effraye', 'hausse', 'refuse', 'applaudit', 'salue_bas', 'sent', 'tend', 'porte', 'arrete', 'takbir', 'ruku', 'frissonne']
 CADRAGES = ['', 'large', 'moyen', 'gros', 'tres_gros', 'plongee', 'contre_plongee', 'tour', 'zoom']
 EFFETS = ['', 'secousse', 'flash', 'souvenir', 'noir']; PARTICULES = ['', 'pluie', 'neige', 'petales', 'confettis', 'coeurs']; MOMENTS = ['', 'jour', 'matin', 'soir', 'nuit', 'gris']
 PLACES = ['gauche', 'centre', 'droite', 'comptoir', 'fond1', 'fond2']; JEUX = [k for k in EX if k not in ('reading', 'eating')]
@@ -73,7 +73,7 @@ MAINS = {'g': ((149, 150), (149, 252), 48, 54, (51, 150)), 'y': ((149, 150), (14
 def bras2d(g, t):
     """Cible des mains (droite, gauche) en dessin 2D pour chaque geste."""
     s = math.sin
-    return {'salue': ((176 + 10 * s(t * 11), 84), None), 'pointe': ((206, 168), None), 'montre': ((166, 150), None), 'donne': ((58, 186), None), 'tient': ((128, 204), None), 'mange': ((108, 120 + 3 * s(t * 10)), None), 'boit': ((108, 118), None), 'telephone': ((141, 100), None), 'consulte': ((126, 214), None), 'photo': ((124, 112), (76, 112)), 'pense': ((116, 132), None), 'sent': ((126, 150), None), 'tend': ((214, 132), None), 'porte': ((122, 176), None), 'arrete': ((30, 150), None), 'takbir': ((150, 96), (50, 96)), 'ruku': ((128, 262), (72, 262)),
+    return {'salue': ((176 + 10 * s(t * 11), 84), None), 'pointe': ((206, 168), None), 'montre': ((166, 150), None), 'donne': ((58, 186), None), 'tient': ((128, 204), None), 'mange': ((108, 120 + 3 * s(t * 10)), None), 'boit': ((108, 118), None), 'telephone': ((141, 100), None), 'consulte': ((126, 214), None), 'photo': ((124, 112), (76, 112)), 'pense': ((116, 132), None), 'sent': ((126, 150), None), 'tend': ((214, 132), None), 'porte': ((122, 176), None), 'arrete': ((30, 150), None), 'takbir': ((150, 96), (50, 96)), 'frissonne': ((66, 196), (134, 196)), 'ruku': ((128, 262), (72, 262)),
             'priere': ((104, 182), (96, 182)), 'bras_croises': ((82, 206), (118, 212)), 'victoire': ((178, 62), (22, 62)), 'facepalm': ((104, 88), None), 'danse': ((178, 150 - 50 * s(t * 6)), (22, 150 + 50 * s(t * 6))), 'pleure': ((114, 104), (86, 104)), 'effraye': ((142, 118), (58, 118)), 'hausse': ((196, 178), (4, 178)), 'applaudit': ((106 + 12 * abs(s(t * 12)), 184), (94 - 12 * abs(s(t * 12)), 184))}.get(g, (None, None))
 class Film:
     def __init__(s, film, tl):
@@ -242,7 +242,8 @@ class Film:
         if not (marche or g in ('court', 'marche', 'danse', 'saute')):
             upv += 1.6 * math.sin(t * .7 + ph); dX = 2.2 * math.sin(t * .7 + ph + .6)      # le poids passe d'une jambe à l'autre
         if g == 'salue_bas': dX -= fw * 34 * v
-        if g == 'ruku': dX -= fw * 70 * v      # en s'inclinant, on recule les hanches (vrai salut japonais) : la tête reste dans le cadre
+        if g == 'ruku': dX -= fw * 70 * v
+        if g == 'frissonne': dX += 1.6 * math.sin(t * 47) * v; hd += 1.5 * math.sin(t * 39) * v      # 1/01 : il grelotte (bras croisés, petits tremblements)      # en s'inclinant, on recule les hanches (vrai salut japonais) : la tête reste dans le cadre
         upv += fw * max(-3.5, min(3.5, lean * .5)); hd += fw * (tete + lean * .5); sq += A1['pop'] * pop; saut += A1['saut'] * max(0, pop) + bas * -1
         if g == 'sent' and v > .4:                   # 31/12 : « sniff sniff » — deux petits coups de nez, une pause, et on recommence
             ps = (t - deb) % 1.15; pul = abs(math.sin(ps / .5 * math.pi * 2)) ** 2 if ps < .5 else 0

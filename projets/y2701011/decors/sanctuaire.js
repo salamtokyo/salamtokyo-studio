@@ -40,8 +40,8 @@ export default ({T,s,r,M,add,B,RB,tex,spot})=>{
  add(new T.PlaneGeometry(1.1,.5),S(tex(220,100,g=>{g.fillStyle='#fbf4e4';g.fillRect(0,0,220,100);g.strokeStyle='#d2452a';g.lineWidth=8;g.strokeRect(4,4,212,92);g.fillStyle='#1d1a18';g.font=jp(70);g.textAlign='center';g.fillText('甘酒',110,78)})),0,1.95,.52,false,tente);
  const puff=tex(128,128,g=>{const gr=g.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)});
  const vap=[];
- [[-.42,'酒粕','#d2452a'],[.42,'米麹','#2f7a4f']].forEach(([x,lab,c])=>{add(new T.CylinderGeometry(.3,.27,.42,22),M('#8a8f96',{metalness:.55,roughness:.35}),x,1.11,-.15,false,tente);
-  add(new T.PlaneGeometry(.62,.31),new T.MeshBasicMaterial({map:tex(160,80,g=>{g.fillStyle='#ffffff';g.fillRect(0,0,160,80);g.fillStyle=c;g.fillRect(0,0,160,12);g.fillStyle='#1d1a18';g.font=jp(48);g.textAlign='center';g.fillText(lab,80,64)})}),x,1.12,.16,false,tente);
+ [[-.33,'酒粕','#d2452a'],[.33,'米麹','#2f7a4f']].forEach(([x,lab,c])=>{add(new T.CylinderGeometry(.25,.23,.4,22),M('#8a8f96',{metalness:.55,roughness:.35}),x,1.11,-.15,false,tente);
+  add(new T.PlaneGeometry(.5,.25),new T.MeshBasicMaterial({map:tex(160,80,g=>{g.fillStyle='#ffffff';g.fillRect(0,0,160,80);g.fillStyle=c;g.fillRect(0,0,160,12);g.fillStyle='#1d1a18';g.font=jp(48);g.textAlign='center';g.fillText(lab,80,64)})}),x,1.12,.16,false,tente);
   for(let k=0;k<4;k++){const sp=new T.Sprite(new T.SpriteMaterial({map:puff,transparent:true,depthWrite:false}));tente.add(sp);vap.push({sp,x,k})}});
  return {anime(t){
   vap.forEach(o=>{const u=((t*.4+o.k/4)%1);o.sp.position.set(o.x+Math.sin(u*6+o.k)*.06,1.35+u*.9,-.15);o.sp.material.opacity=(1-u)*.8;o.sp.scale.setScalar(.3+u*.6)});
