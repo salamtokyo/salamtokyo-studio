@@ -1,0 +1,78 @@
+{
+ "nom": "Sanctuaire au Nouvel An (hatsumōde)",
+ "description": "Allée d'un sanctuaire le matin du 1er janvier : torii vermillon, lanternes de pierre, shimenawa, banderoles 謹賀新年 et 初詣, file d'attente au fond, stand d'amazake (panneau 甘酒) avec deux marmites étiquetées 酒粕 et 米麹.",
+ "ambiance": "rue",
+ "interieur": false,
+ "emoji": "⛩️",
+ "stand": true,
+ "idees": "Nouvel An, hatsumode, amazake",
+ "nom_en": "Shrine on New Year's Day",
+ "plats": [],
+ "places": {
+  "yusuf": [
+   -0.75,
+   0,
+   -0.3
+  ],
+  "amira": [
+   -0.05,
+   0,
+   -0.35
+  ],
+  "marchand": [
+   1.05,
+   0,
+   -1.95
+  ],
+  "client1": [
+   -2.3,
+   0,
+   -1.6
+  ],
+  "client2": [
+   2.8,
+   0,
+   -1.2
+  ]
+ },
+ "comptoir": [
+  [
+   -0.25,
+   0.9,
+   -1.35
+  ],
+  [
+   2.35,
+   0.9,
+   -1.35
+  ],
+  [
+   2.35,
+   0,
+   -1.35
+  ],
+  [
+   -0.25,
+   0,
+   -1.35
+  ]
+ ],
+ "large": [
+  [
+   0.0,
+   1.6,
+   6.2,
+   0.2,
+   1.55,
+   -2.0
+  ],
+  [
+   0.0,
+   1.6,
+   5.9,
+   0.2,
+   1.55,
+   -2.0
+  ]
+ ]
+}

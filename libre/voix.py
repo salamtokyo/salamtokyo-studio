@@ -74,7 +74,7 @@ def gemini(ep, d):
     for q, l in [(q, l[k:k + 9]) for q, l in par.items() for k in range(0, len(l), 9)]:
         def prise(l, f):
             tete = f"Read these lines as {QUI.get(q, 'a friendly Japanese person')}, natural and expressive, out loud at a normal speaking volume (never whispering), at a relaxed conversational pace, with a clear two-second pause between lines. Words in square brackets are acting directions: never read them aloud.\n\n"
-            dis(tete + '\n\n'.join(f"[{JEU.get(r.get('jeu'), 'natural')}] {r['texte']}" for _, r in l), VOIX_GEMINI.get(q, 'Puck'), f); return vox.load(f)
+            dis(tete + '\n\n'.join(f"[{r.get('ton') or JEU.get(r.get('jeu'), 'natural')}] {r['texte']}" for _, r in l), VOIX_GEMINI.get(q, 'Puck'), f); return vox.load(f)
         y = prise(l, f'{d}/voix/prise_{q}.wav'); s = coupe(y, [r['texte'] for _, r in l]) or [None] * len(l)
         for (i, r), k in zip(l, s):
             seuil = SEUIL.get(r['langue'], .82); z = y[max(0, int((k[0] - .05) * SR)):int((k[1] + .15) * SR)] if k else None; c = bonne(z, r) if z is not None else 0

@@ -2,7 +2,7 @@
 Usage : python libre/voix_film.py gemini|secours|ranger <id>"""
 import sys, os, json, hashlib, subprocess, shutil, re
 import voix, film_son; from scenario import repare, VOIX, secondes; from film import dossier, travail, lit
-def cle(p, v): return hashlib.sha1(json.dumps([p['texte'], p['langue'], v, p.get('jeu') if p.get('jeu') in ('laugh', 'worried', 'stern', 'surprised', 'jealous') else '', int(p.get('prise') or 0)], ensure_ascii=False).encode()).hexdigest()[:14]
+def cle(p, v): return hashlib.sha1(json.dumps([p['texte'], p['langue'], v, p.get('jeu') if p.get('jeu') in ('laugh', 'worried', 'stern', 'surprised', 'jealous') else '', int(p.get('prise') or 0)] + ([p['ton']] if p.get('ton') else []), ensure_ascii=False).encode()).hexdigest()[:14]
 def liste(i):
     f, m = repare(lit(i)); V = {p['id']: p['voix'] for p in f['personnages']}; V[''] = f.get('voix_narration') if f.get('voix_narration') in VOIX else 'narratrice'
     return f, [(n, p, V[p['qui']], cle(p, V[p['qui']])) for n, p in enumerate(film_son.plans(f)) if p['texte']]
@@ -23,7 +23,7 @@ def main(mode, i):
     if mode == 'gemini' and not os.environ.get('GEMINI_API_KEY'): sys.exit(3)
     for v, (g, ref, desc) in VOIX.items(): voix.VOIX_GEMINI[v] = g; voix.QUI[v] = desc; voix.REF[v] = ref
     voix.VITESSE.update(jeune_homme=1.14, jeune_femme=1.1)
-    ep = dict(repliques=[dict(qui=v, texte=p['texte'], langue=p['langue'], jeu=p.get('jeu')) for n, p, v in R]); t = d + '/prises'; shutil.rmtree(t, ignore_errors=True); os.makedirs(t + '/voix')
+    ep = dict(repliques=[dict(qui=v, texte=p['texte'], langue=p['langue'], jeu=p.get('jeu'), ton=p.get('ton')) for n, p, v in R]); t = d + '/prises'; shutil.rmtree(t, ignore_errors=True); os.makedirs(t + '/voix')
     if mode == 'gemini':
         import signal
         def stop(*a): raise RuntimeError('trop long')

@@ -104,8 +104,16 @@ def hashi():
     return ('<path d="M-6 4 L30 -44" stroke="#8C5A2E" stroke-width="3.2" stroke-linecap="round"/><path d="M2 6 L36 -40" stroke="#A8703C" stroke-width="3.2" stroke-linecap="round"/>'
             + ''.join(f'<path d="M{20+k*2} -30 q{-4+k} 14 {-1+k*.5} 30 q{3-k} 10 {-2} 18" stroke="#8E7A5A" stroke-width="2.4" fill="none" stroke-linecap="round"/>' for k in range(5)))
 
+def amazake():
+    # gobelet en papier d'amazake chaud : boisson blanche et épaisse, vapeur
+    return ('<path d="M-16 -34 L16 -34 L12 4 L-12 4 Z" fill="#FBF7EF" stroke="#C9BFAE" stroke-width="1.6"/>'
+            '<path d="M-14 -18 L14 -18 L13 -10 L-13 -10 Z" fill="#D2452A"/>'
+            '<ellipse cx="0" cy="-34" rx="16" ry="4" fill="#F4EEE2" stroke="#C9BFAE" stroke-width="1.2"/>'
+            '<ellipse cx="0" cy="-34" rx="12" ry="2.6" fill="#FFFFFF"/>'
+            '<path d="M-6 -42 q-5 -7 0 -14 M5 -43 q-5 -7 0 -14" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="2.4" fill="none" stroke-linecap="round"/>')
+
 OBJETS = {'billet': lambda: billet(1), 'billets': lambda: billet(3), 'telephone': telephone, 'hijab': hijab, 'valise': valise, 'sac': sac,
-          'cadeau': cadeau, 'ticket': ticket, 'gobelet': gobelet, 'parapluie': parapluie, 'eventail': eventail, 'umeshu': umeshu, 'the': the, 'soba': soba, 'zaru': zaru, 'hashi': hashi}
+          'cadeau': cadeau, 'ticket': ticket, 'gobelet': gobelet, 'parapluie': parapluie, 'eventail': eventail, 'umeshu': umeshu, 'the': the, 'soba': soba, 'zaru': zaru, 'hashi': hashi, 'amazake': amazake}
 EMOJIS = {'💴': 'billet', '💵': 'billet', '💶': 'billet', '💷': 'billet', '💸': 'billets', '💰': 'billets', '📱': 'telephone', '📲': 'telephone',
           '🧕': 'hijab', '🧣': 'hijab', '🧳': 'valise', '🛍': 'sac', '🛍️': 'sac', '🎁': 'cadeau', '🎫': 'ticket', '🎟': 'ticket', '🎟️': 'ticket',
           '☕': 'gobelet', '🥤': 'gobelet', '🧋': 'gobelet', '☂': 'parapluie', '☂️': 'parapluie', '🌂': 'parapluie', '🪭': 'eventail', '🍹': 'umeshu', '🍸': 'umeshu', '🍷': 'umeshu', '🥃': 'umeshu', '🍵': 'the', '🍜': 'soba', '🥢': 'zaru'}
