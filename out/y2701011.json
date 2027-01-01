@@ -193,7 +193,8 @@
      "duree": 2.2,
      "pause": 0.25,
      "prise": 1,
-     "ton": "doubtful, slowing down, gently stopping him, not alarmed"
+     "ton": "doubtful, slowing down, gently stopping him, not alarmed",
+     "ecran_pos": "bas"
     },
     {
      "qui": "amira",
@@ -238,7 +239,8 @@
      "duree": 4.6,
      "pause": 0.25,
      "prise": 1,
-     "ton": "polite, clear and helpful, pointing at two pots one after the other"
+     "ton": "polite, clear and helpful, pointing at two pots one after the other",
+     "ecran_pos": "bas"
     },
     {
      "qui": "yusuf",
