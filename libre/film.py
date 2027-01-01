@@ -309,7 +309,7 @@ class Film:
         p = s.P[k]
         if p.get('ecran'):
             v = rebond(t, p['pre'], p['pre'] + .35) * (1 - seg(t, p['fin'] + .1, p['fin'] + .3)); x = e(p['ecran']); n = 64 if len(x) < 14 else 46 if len(x) < 30 else 34
-            if v > .02: o += s.boite(f'<div style="transform:scale({max(.01, v):.2f}) rotate(-2deg);font:700 {n}px/1.08 Fredoka,\'Noto Sans CJK JP\',PlexAr;color:#FFD84D;text-shadow:0 0 8px #0008,0 4px 0 #1F2A24,3px 0 0 #1F2A24,-3px 0 0 #1F2A24,0 -3px 0 #1F2A24">{x}</div>', s.H * .66 if p.get('ecran_pos') == 'bas' else s.H / 2 * (.5 if not s.large else .3), min(1, v))      # 1/01 : ecran_pos « bas » = sous les visages
+            if v > .02: o += s.boite(f'<div style="transform:scale({max(.01, v):.2f}) rotate(-2deg);font:700 {n}px/1.08 Fredoka,\'Noto Sans CJK JP\',PlexAr;color:#FFD84D;text-shadow:0 0 8px #0008,0 4px 0 #1F2A24,3px 0 0 #1F2A24,-3px 0 0 #1F2A24,0 -3px 0 #1F2A24">{x}</div>', s.H / 2 * .68 if p.get('ecran_pos') == 'bas' else s.H / 2 * (.5 if not s.large else .3), min(1, v))      # 1/01 : ecran_pos « bas » = sous les visages
         return o
     def image(s, t):
         k = s.plan(t)
