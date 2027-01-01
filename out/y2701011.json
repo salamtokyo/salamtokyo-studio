@@ -112,7 +112,7 @@
      "langue": "en",
      "trad": {},
      "jeu": "happy",
-     "geste": "parle",
+     "geste": "frissonne",
      "objet": "",
      "vers": "amira",
      "autres": {
@@ -130,7 +130,7 @@
     },
     {
      "qui": "miko",
-     "texte": "甘酒どうぞ！温まりますよ！",
+     "texte": "あまざけ、どうぞ！温まりますよ！",
      "langue": "ja",
      "trad": {
       "en": "Have some amazake! It'll warm you up!"
@@ -149,7 +149,7 @@
      "ecran": "",
      "duree": 2.6,
      "pause": 0.25,
-     "prise": 1,
+     "prise": 2,
      "ton": "bright, warm and welcoming, like a shrine volunteer greeting visitors on New Year's morning"
     },
     {
@@ -189,7 +189,7 @@
      "cadrage": "moyen",
      "effet": "",
      "son": "",
-     "ecran": "",
+     "ecran": "甘酒 = \"SWEET SAKE\"",
      "duree": 2.2,
      "pause": 0.25,
      "prise": 1,
@@ -231,7 +231,7 @@
       "yusuf": "surprised",
       "amira": "happy"
      },
-     "cadrage": "large",
+     "cadrage": "moyen",
      "effet": "",
      "son": "",
      "ecran": "酒粕 ✗   米麹 ✓",
