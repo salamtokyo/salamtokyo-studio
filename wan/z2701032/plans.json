@@ -1,0 +1,6 @@
+[
+ {"id":"tokyo","image":"tokyo.png","w":480,"h":848,"seeds":[7,42],
+  "prompt":"Soft 2D anime illustration, animated. The young woman in the pink hijab talks cheerfully to the camera, waving her hand and gesturing naturally, her mouth moving as she speaks, her coat and hijab moving gently in the breeze. Small passers-by walk across the plaza behind her with natural steps, cherry blossom petals drift in the wind, clouds slowly move. The camera slowly pulls back and rises. Same art style throughout, stable face."},
+ {"id":"paris","image":"paris.png","w":480,"h":848,"seeds":[7,42],
+  "prompt":"Soft 2D anime illustration, animated. The young woman in the pink hijab leans toward the camera and whispers a secret with one hand beside her mouth, playful smile, she raises her eyebrows and glances left and right. A pigeon pecks on the ground then flies away, small passers-by walk across the plaza behind her, leaves move in the breeze. The camera slowly pushes in toward her face. Same art style throughout, stable face."}
+]

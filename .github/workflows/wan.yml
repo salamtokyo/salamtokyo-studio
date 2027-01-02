@@ -1,0 +1,42 @@
+name: Wan 2.2 14B (Kaggle gratuit)
+on:
+  workflow_dispatch:
+    inputs:
+      lot:
+        description: 'Dossier du dépôt avec plans.json et les images (ex. wan/z2701032)'
+        required: true
+permissions:
+  contents: write
+jobs:
+  wan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || 'salamtokyo' }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      LOT: ${{ inputs.lot }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q kaggle
+      - name: Lancer Wan sur Kaggle
+        run: |
+          [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY; [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN
+          mkdir -p k
+          { echo "import os"; echo "os.environ.update(SALAM_REPO='https://raw.githubusercontent.com/${{ github.repository }}/main', SALAM_LOT='$LOT')"; cat kaggle/wan14b.py; } > k/run.py
+          python - <<PY
+          import json,os; u=os.environ['KAGGLE_USERNAME']
+          json.dump({"id":f"{u}/salam-wan14b","title":"salam-wan14b","code_file":"run.py","language":"python","kernel_type":"script","is_private":True,
+            "enable_gpu":True,"enable_internet":True,"dataset_sources":[],"competition_sources":[],"kernel_sources":[],"model_sources":[]},open('k/kernel-metadata.json','w'))
+          PY
+          KID=$(python -c "import json;print(json.load(open('k/kernel-metadata.json'))['id'])")
+          kaggle kernels push -p k 2>&1 | tee /tmp/push.log
+          if grep -qiE "error|too new" /tmp/push.log; then echo "::error::Kaggle a refusé le lancement"; exit 1; fi
+          for i in $(seq 1 170); do sleep 120; S=$(kaggle kernels status $KID || true); echo "$S"; echo "$S" | grep -qiE 'complete|error|cancel' && break; done
+          mkdir -p /tmp/gpu; kaggle kernels output $KID -p /tmp/gpu || true
+          python -c "import json,glob;[print(''.join(x.get('data','') for x in json.load(open(f)))[-6000:]) for f in glob.glob('/tmp/gpu/*.log')]" || true
+          mkdir -p $LOT/clips; cp /tmp/gpu/*.mp4 $LOT/clips/ 2>/dev/null || true; ls -la $LOT/clips
+      - name: Enregistrer
+        if: always()
+        run: |
+          git add $LOT || true; git -c user.name=studio-bot -c user.email=studio-bot@users.noreply.github.com commit -m "Wan : clips $LOT" || true; git pull --rebase -q; git push || true
